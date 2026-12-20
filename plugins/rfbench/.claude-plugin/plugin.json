@@ -1,0 +1,6 @@
+{
+  "name": "rfbench",
+  "version": "1.0.0",
+  "description": "Calculate VSWR and return loss from impedance or a Touchstone sweep for free. Matching networks and FCC checks are paid.",
+  "homepage": "https://github.com/raydeoliveira/rfbench"
+}

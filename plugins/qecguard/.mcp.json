@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qecguard": {
+      "type": "http",
+      "url": "https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp"
+    }
+  }
+}

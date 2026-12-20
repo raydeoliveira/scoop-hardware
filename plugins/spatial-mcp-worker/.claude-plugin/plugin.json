@@ -1,0 +1,6 @@
+{
+  "name": "spatial-mcp-worker",
+  "version": "1.0.0",
+  "description": "Check whether a video mode fits an HDMI, DisplayPort, or USB-C link. Bandwidth checks are free. EDID analysis and editing are paid.",
+  "homepage": "https://github.com/raydeoliveira/spatial-mcp-worker"
+}

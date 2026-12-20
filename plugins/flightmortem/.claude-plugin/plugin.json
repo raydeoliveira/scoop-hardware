@@ -1,0 +1,6 @@
+{
+  "name": "flightmortem",
+  "version": "1.0.0",
+  "description": "Estimate battery resistance from a flight log for free. Comparing two flights or two sets of tuning parameters costs extra.",
+  "homepage": "https://github.com/raydeoliveira/flightmortem"
+}

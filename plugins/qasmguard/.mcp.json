@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "qasmguard": {
+      "type": "http",
+      "url": "https://qasmguard-mcp.raymond-deoliveira.workers.dev/mcp"
+    }
+  }
+}

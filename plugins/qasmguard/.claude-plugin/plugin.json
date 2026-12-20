@@ -1,0 +1,6 @@
+{
+  "name": "qasmguard",
+  "version": "1.0.0",
+  "description": "Check OpenQASM syntax and simulate a small circuit for free. Routing, equivalence checks and resource estimates are paid.",
+  "homepage": "https://github.com/raydeoliveira/qasmguard"
+}

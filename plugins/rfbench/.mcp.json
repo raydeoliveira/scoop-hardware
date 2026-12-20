@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rfbench": {
+      "type": "http",
+      "url": "https://rfbench-mcp.raymond-deoliveira.workers.dev/mcp"
+    }
+  }
+}

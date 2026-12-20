@@ -1,0 +1,33 @@
+{
+  "name": "ray-hardware",
+  "owner": {
+    "name": "Raymond de Oliveira"
+  },
+  "plugins": [
+    {
+      "name": "spatial-mcp-worker",
+      "source": "./plugins/spatial-mcp-worker",
+      "description": "Check whether a video mode fits an HDMI, DisplayPort, or USB-C link. Bandwidth checks are free. EDID analysis and editing are paid."
+    },
+    {
+      "name": "rfbench",
+      "source": "./plugins/rfbench",
+      "description": "Calculate VSWR and return loss from impedance or a Touchstone sweep for free. Matching networks and FCC checks are paid."
+    },
+    {
+      "name": "flightmortem",
+      "source": "./plugins/flightmortem",
+      "description": "Estimate battery resistance from a flight log for free. Comparing two flights or two sets of tuning parameters costs extra."
+    },
+    {
+      "name": "qasmguard",
+      "source": "./plugins/qasmguard",
+      "description": "Check OpenQASM syntax and simulate a small circuit for free. Routing, equivalence checks and resource estimates are paid."
+    },
+    {
+      "name": "qecguard",
+      "source": "./plugins/qecguard",
+      "description": "Inspect a Stim detector error model and sample syndromes for free. Decoder benchmarks and threshold sweeps are paid."
+    }
+  ]
+}

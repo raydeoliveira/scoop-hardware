@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- Localized samples for the five hosted MCP services. -->
+<!-- Only an explicit click sends the fixed public input. Credentials are omitted. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://spatial-mcp-worker.raymond-deoliveira.workers.dev https://rfbench-mcp.raymond-deoliveira.workers.dev https://flightmortem-mcp.raymond-deoliveira.workers.dev https://qasmguard-mcp.raymond-deoliveira.workers.dev https://qecguard-mcp.raymond-deoliveira.workers.dev">
+<title>Raymond de Oliveira · MCP</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102b30;--muted:#446367;--bright:#dafe61;--rule:#cad7ce;--green:#125c51}
+body{margin:0 auto;padding:0 5vw 32px;max-width:1120px;background:#f6f7f0;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,nav,footer,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding:22px 0 18px;border-bottom:1px solid var(--rule)}
+bdi{font-weight:750;letter-spacing:-.025em}
+button,select{font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--rule);border-radius:9px;padding:9px 15px;background:transparent;color:inherit}
+button:hover,select:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+nav{margin:22px 0;gap:7px}
+nav button{flex:auto}
+:focus-visible{outline:3px solid #e58644;outline-offset:3px}
+article{border-radius:20px;background:var(--ink);color:#f8fbf6;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+article>div{padding:clamp(22px,4vw,46px)}
+h1{font-size:clamp(28px,4.1vw,42px);line-height:1.13;margin:18px 0;text-wrap:balance}
+:lang(ar) h1{line-height:1.48}
+p{margin:10px 0 16px;max-width:70ch;color:var(--muted)}
+article p{color:#c1d9d7;font-size:14px}
+#go{background:var(--bright);color:var(--ink);border-color:transparent;padding:12px 22px}
+#go:disabled{opacity:.7;cursor:wait}
+#label,#product,pre,code,output{font:500 14px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+#product{color:var(--bright);letter-spacing:.08em}
+aside{background:radial-gradient(#39545a 1px,transparent 1px) 0 0/14px 14px,#17373c;
+display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 15px;gap:6px}
+output{font-size:clamp(35px,5.8vw,62px);letter-spacing:-.07em;color:var(--bright);line-height:1.35}
+#unit{font-size:18px}
+#err{max-width:30ch;color:#ffcfb6}
+meter{width:min(86%,240px);height:22px;accent-color:var(--bright)}
+details{border-bottom:1px solid var(--rule);padding:15px 0}
+summary{cursor:pointer;font-weight:600}
+pre,code{background:#e8eee5;color:#163f3e;display:block;white-space:pre-wrap;padding:12px 16px;border-radius:8px;user-select:all}
+h2{font-size:23px;margin:20px 0 8px}
+footer{padding-top:20px;margin-top:24px;border-top:1px solid var(--rule);justify-content:space-between}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:3px;font-weight:600}
+.links{column-gap:22px;margin-top:16px}
+@media(max-width:680px){article{grid-template-columns:1fr}nav button{padding:7px 10px;font-size:14px}header{padding:15px 0}aside{padding:16px}h1{margin:12px 0}select{max-width:100%}}
+</style>
+<header><bdi dir="ltr">Raymond de Oliveira &nbsp; / &nbsp; MCP</bdi><select id="lang" aria-label="Language"></select></header>
+<main>
+<nav id="tools"></nav>
+<article>
+<div>
+<span id="product" dir="ltr"></span>
+<h1 id="question"></h1>
+<bdi id="label" dir="ltr"></bdi>
+<p id="privacy"></p>
+<button id="go"></button>
+</div>
+<aside aria-live="polite">
+<span id="unit"></span>
+<output id="value" dir="ltr">—</output>
+<meter id="meter" min="0" max="100" hidden></meter>
+<span id="err"></span>
+</aside>
+</article>
+<p id="caveat"></p>
+<a id="eyes" href="https://raydeoliveira.github.io/glassweave/"></a>
+<details><summary id="data"></summary><pre id="request" dir="ltr"></pre></details>
+<details id="answer" hidden><summary id="result"></summary><pre id="response" dir="ltr"></pre></details>
+<h2 id="connect"></h2>
+<p id="payment"></p>
+<code id="url" dir="ltr"></code>
+<div class="links"><a id="glama">Glama</a><a id="github">GitHub</a><a id="prices"></a><a id="polar"></a></div>
+</main>
+<footer><bdi dir="ltr">raydeoliveira</bdi><span id="heading"></span></footer>
+<script type="application/json" id="examples">
+[{"slug":"spatial-mcp-worker","title":"Spatial","label":"3840 × 1080  /  60 Hz  /  USB‑C 4× HBR3","url":"https://spatial-mcp-worker.raymond-deoliveira.workers.dev/mcp","polar":"https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74","params":{"name":"spatial_link_budget","arguments":{"width":3840,"height":1080,"refresh_hz":60,"link":"usbc-4lane-hbr3"}}},
+{"slug":"rfbench","title":"RFBench","label":"25 + j50 Ω  /  100 MHz","url":"https://rfbench-mcp.raymond-deoliveira.workers.dev/mcp","polar":"https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA","params":{"name":"rf_smith_transform","arguments":{"z":{"re":25,"im":50},"freq_hz":100000000}}},
+{"slug":"flightmortem","title":"FlightMortem","label":"25 → 24.25 V  /  0 → 30 A","url":"https://flightmortem-mcp.raymond-deoliveira.workers.dev/mcp","polar":"https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO","params":{"name":"fm_power_health","arguments":{"telemetry":{"battery":[{"t_s":0,"voltage_v":25,"current_a":0},{"t_s":1,"voltage_v":24.75,"current_a":10},{"t_s":2,"voltage_v":24.5,"current_a":20},{"t_s":3,"voltage_v":24.25,"current_a":30}]}}}},
+{"slug":"qasmguard","title":"Qasmguard","label":"OpenQASM 2.0  /  H → CX","url":"https://qasmguard-mcp.raymond-deoliveira.workers.dev/mcp","polar":"https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj","params":{"name":"q_lint_qasm","arguments":{"qasm":"OPENQASM 2.0;\ninclude \"qelib1.inc\";\nqreg q[2];\ncreg c[2];\nh q[0];\ncx q[0],q[1];\nmeasure q -> c;\n"}}},
+{"slug":"qecguard","title":"Qecguard","label":"Stim  /  D0 · D1 · L0","url":"https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp","polar":"https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9","params":{"name":"qec_inspect_dem","arguments":{"dem":"error(0.01) D0\nerror(0.01) D0 D1\nerror(0.01) D1 L0\ndetector(0, 0, 0) D0\ndetector(1, 0, 0) D1\nlogical_observable L0\n"}}}]
+</script>
+<script type="application/json" id="translations">
+{"en":{"name":"English","questions":["Can this USB‑C link carry a 3D movie?","Does the load match a 50 Ω line?","How much does the battery voltage drop?","Does this two-qubit circuit pass the check?","How many errors can this model represent?"],"go":"Run free check","privacy":"The check sends the example below to the selected service. No key or payment required.","retry":"Try again after checking your connection.","connect":"Connect an agent","data":"Sample data","polar":"Upgrade with Polar","heading":"Free checks","payment":"Use the URL below for Streamable HTTP. Paid tools also accept x402. Review the price in your client before paying.","labels":["3D glasses","Radio","Drone","Circuit","Detectors"],"result":"Result","prices":"Prices","caveat":"Cable bandwidth alone cannot confirm that a display accepts this mode.","eyes":"Check the eye order","units":["Link used","VSWR","Voltage drop","Errors","Error mechanisms"]},
+"es":{"name":"Español","questions":["¿Cabe la señal de vídeo 3D en este enlace USB‑C?","¿Está adaptada la carga a una línea de 50 Ω?","¿Cuánto cae la tensión de la batería?","¿Pasa la prueba este circuito de dos cúbits?","¿Cuántos errores puede representar este modelo?"],"go":"Probar gratis","privacy":"La prueba envía el ejemplo de abajo al servicio elegido. No necesitas clave ni pagar.","retry":"Comprueba la conexión y vuelve a intentarlo.","connect":"Conecta un agente","data":"Datos de ejemplo","polar":"Comprar licencia en Polar","heading":"Pruebas gratuitas","payment":"Usa la URL de abajo con Streamable HTTP. Las herramientas de pago también aceptan x402. Revisa el precio en tu cliente antes de pagar.","labels":["Gafas 3D","Radio","Dron","Circuito","Detectores"],"result":"Resultado","prices":"Precios","caveat":"Que haya suficiente ancho de banda no garantiza que la pantalla acepte este modo.","eyes":"Comprobar el orden de las vistas","units":["Uso del enlace","ROE","Caída de tensión","Errores","Mecanismos de error"]},
+"pt-BR":{"name":"Português (Brasil)","questions":["A conexão USB‑C dá conta de um filme em 3D?","A carga está casada com a linha de 50 Ω?","Quanto cai a tensão da bateria?","O circuito de dois qubits passa no teste?","Quantos erros este modelo pode representar?"],"go":"Testar grátis","privacy":"O teste envia o exemplo abaixo ao serviço escolhido. Você não precisa de chave nem de pagamento.","retry":"Confira a conexão e tente de novo.","connect":"Conecte um agente","data":"Dados de exemplo","polar":"Comprar licença no Polar","heading":"Testes gratuitos","payment":"Use o endereço abaixo com Streamable HTTP. As ferramentas pagas também aceitam x402. Confira o valor no cliente antes de pagar.","labels":["Óculos 3D","Rádio","Drone","Circuito","Detectores"],"result":"Resultado","prices":"Preços","caveat":"Mesmo com largura de banda suficiente, a tela precisa aceitar o modo escolhido.","eyes":"Verificar a ordem das imagens","units":["Uso do link","ROE","Queda de tensão","Erros","Mecanismos de erro"]},
+"fr":{"name":"Français","questions":["La liaison USB‑C suffit-elle pour ce film en 3D ?","La charge est-elle adaptée à une ligne de 50 Ω ?","De combien chute la tension de la batterie ?","Ce circuit à deux qubits passe-t-il le contrôle ?","Combien d’erreurs ce modèle peut-il représenter ?"],"go":"Tester gratuitement","privacy":"Le test envoie l’exemple ci-dessous au service sélectionné. Aucune clé ni aucun paiement requis.","retry":"Vérifiez la connexion et réessayez.","connect":"Connecter un agent","data":"Données d’exemple","polar":"Acheter une licence sur Polar","heading":"Tests gratuits","payment":"Utilisez cette URL avec Streamable HTTP. Les outils payants acceptent aussi x402. Vérifiez le prix dans votre client avant de payer.","labels":["Lunettes 3D","Radio","Drone","Circuit","Détecteurs"],"result":"Résultat","prices":"Tarifs","caveat":"Même si le débit suffit, l’écran doit accepter le mode choisi.","eyes":"Vérifier l’ordre des vues","units":["Débit utilisé","ROS","Chute de tension","Erreurs","Mécanismes d’erreur"]},
+"zh-CN":{"name":"简体中文","questions":["这条 USB‑C 连接的带宽够看 3D 电影吗？","负载与 50 Ω 传输线匹配吗？","电池电压下降了多少？","这个双量子比特电路能通过检查吗？","这个模型能表示多少种错误？"],"go":"免费测试","privacy":"测试时会将下方的示例数据发送给所选服务。无需密钥或付款。","retry":"请检查网络连接后重试。","connect":"连接智能体","data":"示例数据","polar":"通过 Polar 购买许可证","heading":"免费测试","payment":"请用下方网址配置 Streamable HTTP。付费工具也支持 x402。付款前请在客户端确认价格。","labels":["3D 眼镜","射频","无人机","电路","探测器"],"result":"结果","prices":"价格","caveat":"带宽足够也要确认显示器支持该模式。","eyes":"检查左右眼画面顺序","units":["带宽占用","电压驻波比","电压降","错误数","错误机制数"]},
+"ar":{"name":"العربية","questions":["هل يكفي عرض نطاق وصلة USB‑C لفيلم ثلاثي الأبعاد؟","هل يتطابق الحمل مع خط نقل بمعاوقة 50 أوم؟","كم ينخفض جهد البطارية؟","هل تجتاز هذه الدائرة المكوّنة من كيوبتين الفحص؟","كم نوعًا من الأخطاء يمكن أن يمثّل هذا النموذج؟"],"go":"جرّب مجانًا","privacy":"يرسل الاختبار بيانات المثال أدناه إلى الخدمة المختارة. لا تحتاج إلى مفتاح أو دفع أي مبلغ.","retry":"تحقّق من الاتصال وحاول مرة أخرى.","connect":"ربط وكيل ذكاء اصطناعي","data":"بيانات المثال","polar":"شراء ترخيص عبر Polar","heading":"اختبارات مجانية","payment":"استخدم الرابط أدناه مع Streamable HTTP. تقبل الأدوات المدفوعة أيضًا بروتوكول x402. راجع السعر في تطبيقك قبل الدفع.","labels":["نظارات ثلاثية الأبعاد","الراديو","طائرة مسيّرة","دائرة","كواشف"],"result":"النتيجة","prices":"الأسعار","caveat":"حتى إن كان عرض النطاق كافيًا، يجب أن تدعم الشاشة هذا الوضع.","eyes":"تحقّق من ترتيب صورتي العينين","units":["نسبة استخدام الوصلة","نسبة الموجة الواقفة","هبوط الجهد","الأخطاء","آليات الخطأ"]}}
+</script>
+<script>
+const get=id=>document.getElementById(id)
+const samples=JSON.parse(get("examples").textContent)
+const languages=JSON.parse(get("translations").textContent)
+const chooseLanguage=name=>Object.keys(languages).find(k=>k.split("-")[0]===name.toLowerCase().split("-")[0])
+let tag=chooseLanguage(location.hash.slice(1))||chooseLanguage(navigator.language)||"en"
+let active=0, pending
+for(const [key,words] of Object.entries(languages))get("lang").add(new Option(words.name,key))
+get("lang").value=tag
+get("lang").onchange=()=>{tag=get("lang").value;location.hash=tag;render(active)}
+window.addEventListener("hashchange",()=>{
+  const next=chooseLanguage(location.hash.slice(1))||"en"
+  if(next!==tag){tag=next;get("lang").value=tag;render(active)}
+})
+samples.forEach((sample,i)=>{
+  const button=document.createElement("button")
+  button.onclick=()=>render(i)
+  get("tools").append(button)
+})
+function render(i){
+  pending?.abort()
+  pending=undefined
+  active=i
+  const words=languages[tag], sample=samples[i]
+  document.documentElement.dir=tag==="ar"?"rtl":"ltr"
+  document.documentElement.lang=tag
+  document.title=words.questions[i]+" · "+sample.title
+  for(const id of ["privacy","go","data","result","connect","payment","prices","polar","caveat","eyes","heading"])
+    get(id).textContent=words[id]
+  words.labels.forEach((label,k)=>{
+    const b=get("tools").children[k]
+    b.textContent=label
+    b.setAttribute("aria-pressed",String(i===k))
+  })
+  get("unit").textContent=words.units[i]
+  get("product").textContent=sample.title+"  /  0"+(i+1)
+  get("question").textContent=words.questions[i]
+  get("label").textContent=sample.label
+  get("url").textContent=sample.url
+  get("request").textContent=JSON.stringify(sample.params,null,2)
+  get("go").disabled=false
+  get("value").textContent="—"
+  get("meter").hidden=get("answer").hidden=true
+  get("err").textContent=get("response").textContent=""
+  get("caveat").hidden=get("eyes").hidden=i!==0
+  get("glama").href="https://glama.ai/mcp/servers/raydeoliveira/"+sample.slug
+  get("github").href="https://github.com/raydeoliveira/"+sample.slug
+  get("prices").href=new URL("/.well-known/mcp/server-card.json",sample.url)
+  get("polar").href=sample.polar
+}
+function showResult(i,r){
+  const value=[r.utilizationPct,r.vswr,r.max_sag_v,r.summary?.errors,r.numErrors][i]
+  if(!Number.isFinite(value))throw new Error("Invalid response")
+  const suffix=["%",""," V","",""][i]
+  get("value").textContent=new Intl.NumberFormat(tag,{maximumFractionDigits:2}).format(value)+suffix
+  get("meter").hidden=i!==0
+  if(i===0)get("meter").value=value
+  get("response").textContent=JSON.stringify(r,null,2)
+  get("answer").hidden=false
+}
+get("go").onclick=async()=>{
+  const current=new AbortController(),i=active,sample=samples[i]
+  pending=current
+  get("go").disabled=true
+  get("value").textContent="…"
+  get("err").textContent=""
+  get("meter").hidden=get("answer").hidden=true
+  const timer=setTimeout(()=>current.abort(),15000)
+  try{
+    const response=await fetch(sample.url,{
+      method:"POST",signal:current.signal,credentials:"omit",redirect:"error",
+      headers:{"Content-Type":"application/json","Accept":"application/json, text/event-stream"},
+      body:JSON.stringify({jsonrpc:"2.0",id:1,method:"tools/call",params:sample.params})
+    })
+    if(!response.ok)throw new Error("No result")
+    const rpc=await response.json()
+    if(rpc.id!==1||rpc.error||rpc.result?.isError)throw new Error("Unexpected result")
+    if(pending===current)showResult(i,rpc.result.structuredContent)
+  }catch{
+    if(pending===current){get("err").textContent=languages[tag].retry;get("value").textContent="—"}
+  }finally{
+    clearTimeout(timer)
+    if(pending===current){get("go").disabled=false;pending=undefined}
+  }
+}
+render(0)
+</script>
+</html>

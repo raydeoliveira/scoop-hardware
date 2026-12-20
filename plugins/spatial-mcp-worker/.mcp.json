@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spatial-mcp-worker": {
+      "type": "http",
+      "url": "https://spatial-mcp-worker.raymond-deoliveira.workers.dev/mcp"
+    }
+  }
+}

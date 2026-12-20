@@ -1,0 +1,89 @@
+# Check the exact package manifests on a fresh Windows host.
+# Triggers on default-branch packaging changes or manual dispatch.
+# No personal credentials, attached hardware or paid calls.
+name: Windows installation checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['bucket/**', 'winget/**', '.github/workflows/windows.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  scoop:
+    runs-on: windows-2025
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: packages
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ScoopInstaller/Scoop
+          ref: e6aa3b366bdee8ed138c1e0f7b85192ebdd35d0f # v0.6.0
+          persist-credentials: false
+          path: tools/apps/scoop/current
+      - name: Install both packages and check the example outputs
+        shell: pwsh
+        run: |
+          $env:SCOOP = Join-Path $env:GITHUB_WORKSPACE 'tools'
+          $scoop = "$env:SCOOP/apps/scoop/current/bin/scoop.ps1"
+          $env:PATH = "$env:SCOOP/shims;$env:SCOOP/apps/scoop/current/bin;$env:PATH"
+          New-Item -ItemType Directory -Force "$env:SCOOP/buckets/ray" | Out-Null
+          Copy-Item -Recurse packages/bucket "$env:SCOOP/buckets/ray/bucket"
+          & $scoop install ray/uvcpipe ray/gcodeguard
+          if ($LASTEXITCODE -ne 0) { throw "Scoop failed" }
+          $probe = uvcpipe probe --sim --json | ConvertFrom-Json
+          if (!$probe.ok -or $probe.data.uvc_devices[0].device_id -ne 'sim-uvc-0') { throw 'Probe failed' }
+          $sample = Join-Path (& $scoop prefix gcodeguard) 'examples\wrong-printer.gcode'
+          $report = gcodeguard check $sample --machine ender3 --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 1 -or $report.data.summary.errors -ne 1 -or
+              $report.data.summary.warnings -ne 2) { throw 'Expected one error and two warnings' }
+          gcodeguard --version
+          if ($LASTEXITCODE -ne 0) { throw 'Version check failed' }
+
+  winget:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Microsoft package manager on this runner
+        shell: powershell
+        run: |
+          $base = 'https://github.com/microsoft/winget-cli/releases/download/v1.30.320'
+          function Get-VerifiedAsset($name, $hash) {
+            Invoke-WebRequest -UseBasicParsing "$base/$name" -OutFile $name
+            if ((Get-FileHash $name).Hash -ne $hash) { throw "Unexpected hash for $name" }
+          }
+          Get-VerifiedAsset 'DesktopAppInstaller_Dependencies.zip' '30201a7a84d2204ec2f22729794f86f726cde5c6f33437d1e54a2bc113b500a0'
+          Expand-Archive DesktopAppInstaller_Dependencies.zip -DestinationPath dependencies
+          $app = 'Microsoft.DesktopAppInstaller_8wekyb3d8bbwe.msixbundle'
+          Get-VerifiedAsset $app 'b2e5161a4e767b18965712a709ddb1b9c01e277a315deb0e125637fa2e627a3c'
+          $deps = Get-ChildItem dependencies -Recurse -File |
+            Where-Object { $_.FullName -match '[\\/]x64[\\/]' -and $_.Extension -in '.appx','.msix' }
+          if (!$deps) { throw 'Missing x64 dependencies' }
+          Add-AppxPackage -Path $app -DependencyPath $deps.FullName
+      - name: Validate and install the local manifests
+        shell: pwsh
+        run: |
+          $winget = Join-Path (Get-AppxPackage Microsoft.DesktopAppInstaller).InstallLocation 'winget.exe'
+          & $winget --version
+          & $winget settings --enable LocalManifestFiles
+          if ($LASTEXITCODE -ne 0) { throw 'Runner does not support local manifests' }
+          $env:PATH = "$env:LOCALAPPDATA/Microsoft/WinGet/Links;$env:PATH"
+          foreach ($app in 'UVCpipe','GCodeGuard') {
+            $path = (Get-Item "winget/manifests/r/raydeoliveira/$app/*").FullName
+            & $winget validate --manifest $path
+            if ($LASTEXITCODE -ne 0) { throw "Validation failed for $app" }
+            & $winget install --manifest $path --disable-interactivity --scope user
+            if ($LASTEXITCODE -ne 0) { throw "Install failed for $app" }
+          }
+          $probe = uvcpipe probe --sim --json | ConvertFrom-Json
+          if (!$probe.ok) { throw 'UVCpipe probe failed' }
+          gcodeguard machines
+          if ($LASTEXITCODE -ne 0) { throw 'GCodeGuard machine list failed' }

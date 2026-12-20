@@ -1,0 +1,18 @@
+{
+  "version": "0.3.1",
+  "description": "Preview an HDMI capture card over USB on Windows. Try the simulated input free. Sending keystrokes needs a CH9329 cable and a Pro license.",
+  "homepage": "https://github.com/raydeoliveira/uvcpipe",
+  "license": {
+    "identifier": "Proprietary",
+    "url": "https://github.com/raydeoliveira/uvcpipe/blob/main/COMMERCIAL_LICENSE.md"
+  },
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.1/uvcpipe-0.3.1-windows-x86_64.zip",
+      "hash": "3e9f5f1de73347d583cb61b3ccbe2b13546aa0691e18f6e1d2ebe6032b46ee60",
+      "extract_dir": "uvcpipe-0.3.1-windows-x86_64"
+    }
+  },
+  "bin": "uvcpipe.exe",
+  "checkver": "github"
+}

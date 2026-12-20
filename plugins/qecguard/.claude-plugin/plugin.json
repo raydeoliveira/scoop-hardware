@@ -1,0 +1,6 @@
+{
+  "name": "qecguard",
+  "version": "1.0.0",
+  "description": "Inspect a Stim detector error model and sample syndromes for free. Decoder benchmarks and threshold sweeps are paid.",
+  "homepage": "https://github.com/raydeoliveira/qecguard"
+}

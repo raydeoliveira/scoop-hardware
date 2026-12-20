@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "flightmortem": {
+      "type": "http",
+      "url": "https://flightmortem-mcp.raymond-deoliveira.workers.dev/mcp"
+    }
+  }
+}

@@ -4,7 +4,7 @@
 
 يمكنك محاكاة بطاقة التقاط على ويندوز أو فحص ملف G-code قبل الطباعة. لاختبار النظارات ثلاثية الأبعاد، اختر التنسيق نفسه على الشاشة وفي [صفحة الاختبار](https://raydeoliveira.github.io/glassweave/). غطِّ كل عين على حدة. يفترض أن ترى الحرف L بالعين اليسرى والحرف R باليمنى.
 
-[هل يمكنك إرسال ضغطة زر F2 إلى الحاسوب الآخر؟](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#ar/f2) · [هل يفيدك كابل بقدرة 5 أمبير مع شاحن شاومي أو سامسونج؟](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#ar)
+[هل يمكنك إرسال ضغطة زر F2 إلى الحاسوب الآخر؟](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#ar/f2) · [هل يفيدك كابل بقدرة 5 أمبير مع شاحن شاومي أو سامسونج؟](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#ar)
 
 ## تجربة الأدوات على ويندوز باستخدام Scoop
 
@@ -23,7 +23,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-يعرض UVCpipe أجهزة افتراضية من بينها بطاقة التقاط HDMI متصلة عبر USB. افتح العنوان المحلي الذي يظهر في الطرفية لرؤية أشرطة الألوان. للإيقاف اضغط Ctrl+C. العرض والتقاط الصور مجانيان. لإرسال ضغطات المفاتيح وحركات الفأرة تحتاج إلى كابل CH9329 وترخيص [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) بسعر 19 دولارًا أمريكيًا يُدفع مرة واحدة.
+يعرض UVCpipe أجهزة افتراضية من بينها بطاقة التقاط HDMI متصلة عبر USB. افتح العنوان المحلي الذي يظهر في الطرفية لرؤية أشرطة الألوان. للإيقاف اضغط Ctrl+C. العرض والتقاط الصور مجانيان. لإرسال ضغطات المفاتيح وحركات الفأرة تحتاج إلى كابل CH9329 وترخيص [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&utm_medium=listing&utm_campaign=uvcpipe&utm_content=catalog) بسعر 19 دولارًا أمريكيًا يُدفع مرة واحدة.
 
 ### [GCodeGuard](https://github.com/raydeoliveira/gcodeguard)
 

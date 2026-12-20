@@ -4,7 +4,7 @@
 
 Sous Windows, simulez une carte de capture ou vérifiez le G-code avant d’imprimer. Avec des lunettes 3D, sélectionnez le même format sur l’écran et dans le [test d’affichage](https://raydeoliveira.github.io/glassweave/). Fermez un œil à la fois. Vous devez voir L de l’œil gauche et R de l’œil droit.
 
-[Votre installation permet-elle d’envoyer la touche F2 ?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#fr/f2) · [Un câble de 5 A serait-il utile avec votre chargeur Xiaomi ou Samsung ?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#fr)
+[Votre installation permet-elle d’envoyer la touche F2 ?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#fr/f2) · [Un câble de 5 A serait-il utile avec votre chargeur Xiaomi ou Samsung ?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#fr)
 
 ## Essayer les outils avec Scoop sous Windows
 
@@ -23,7 +23,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-UVCpipe affiche une liste de périphériques simulés, dont une carte de capture HDMI sur USB. Ouvrez l’adresse locale indiquée par la visionneuse pour voir la mire de couleurs. Arrêtez-la avec Ctrl+C. La visualisation et la capture sont gratuites. Pour transmettre les frappes et les mouvements de la souris, il faut un câble CH9329 et [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c), vendu 19 USD en un seul paiement.
+UVCpipe affiche une liste de périphériques simulés, dont une carte de capture HDMI sur USB. Ouvrez l’adresse locale indiquée par la visionneuse pour voir la mire de couleurs. Arrêtez-la avec Ctrl+C. La visualisation et la capture sont gratuites. Pour transmettre les frappes et les mouvements de la souris, il faut un câble CH9329 et [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&utm_medium=listing&utm_campaign=uvcpipe&utm_content=catalog), vendu 19 USD en un seul paiement.
 
 ### [GCodeGuard](https://github.com/raydeoliveira/gcodeguard)
 

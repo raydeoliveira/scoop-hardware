@@ -25,7 +25,7 @@
 <section>
 <h1 id="como-testar-uma-placa-de-captura-hdmi-uma-tela-3d-ou-um-arquivo-de-impressão">Como testar uma placa de captura HDMI, uma tela 3D ou um arquivo de impressão</h1>
 <p>No Windows, simule uma placa de captura ou confira o código G antes de imprimir. Se usar óculos 3D, escolha o mesmo formato na tela e no <a href="https://raydeoliveira.github.io/glassweave/">teste de imagem</a>. Cubra um olho de cada vez. Você deve ver L com o esquerdo e R com o direito.</p>
-<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#pt-BR/f2">Dá para apertar F2 com o seu equipamento de captura?</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR">Vale a pena usar um cabo de 5 A com seu carregador Xiaomi ou Samsung?</a></p>
+<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#pt-BR/f2">Dá para apertar F2 com o seu equipamento de captura?</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#pt-BR">Vale a pena usar um cabo de 5 A com seu carregador Xiaomi ou Samsung?</a></p>
 <div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#pt-BR">Teste os exemplos grátis no navegador</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
 </section>
 <h2 id="teste-as-ferramentas-com-o-scoop-no-windows">Teste as ferramentas com o Scoop no Windows</h2>
@@ -36,7 +36,7 @@ scoop install ray/gcodeguard</code></pre>
 <h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
 <pre class="powershell"><code>uvcpipe probe --sim --json
 uvcpipe view --sim --port 0</code></pre>
-<p>O UVCpipe lista dispositivos simulados, entre eles uma placa de captura HDMI via USB. Abra o endereço local que aparece no terminal para ver as barras coloridas. Pressione Ctrl+C para sair. A visualização e a captura são gratuitas. Para enviar comandos de teclado ou mouse, você precisa de um cabo CH9329 e do <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c">UVCpipe Pro</a>, com pagamento único de US$ 19.</p>
+<p>O UVCpipe lista dispositivos simulados, entre eles uma placa de captura HDMI via USB. Abra o endereço local que aparece no terminal para ver as barras coloridas. Pressione Ctrl+C para sair. A visualização e a captura são gratuitas. Para enviar comandos de teclado ou mouse, você precisa de um cabo CH9329 e do <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog">UVCpipe Pro</a>, com pagamento único de US$ 19.</p>
 <h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>

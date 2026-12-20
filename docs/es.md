@@ -4,7 +4,7 @@
 
 En Windows puedes simular una capturadora o revisar el código G antes de imprimir. Si usas gafas 3D, elige el mismo formato en la pantalla y en la [prueba de imagen](https://raydeoliveira.github.io/glassweave/). Tápate un ojo y luego el otro. Debes ver la L con el izquierdo y la R con el derecho.
 
-[¿Puedes pulsar F2 con tu equipo de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#es/f2) · [¿Te conviene un cable de 5 A para tu cargador Xiaomi o Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#es)
+[¿Puedes pulsar F2 con tu equipo de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#es/f2) · [¿Te conviene un cable de 5 A para tu cargador Xiaomi o Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#es)
 
 ## Prueba las herramientas con Scoop en Windows
 
@@ -23,7 +23,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-UVCpipe muestra dispositivos simulados, entre ellos una capturadora HDMI por USB. Abre la dirección local que indica el visor para ver las barras de color. Pulsa Ctrl+C para salir. Ver y capturar imágenes es gratis. Para enviar pulsaciones o movimientos del ratón necesitas un cable CH9329 y [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c), con un pago único de 19 USD.
+UVCpipe muestra dispositivos simulados, entre ellos una capturadora HDMI por USB. Abre la dirección local que indica el visor para ver las barras de color. Pulsa Ctrl+C para salir. Ver y capturar imágenes es gratis. Para enviar pulsaciones o movimientos del ratón necesitas un cable CH9329 y [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&utm_medium=listing&utm_campaign=uvcpipe&utm_content=catalog), con un pago único de 19 USD.
 
 ### [GCodeGuard](https://github.com/raydeoliveira/gcodeguard)
 

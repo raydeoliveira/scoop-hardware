@@ -4,7 +4,7 @@
 
 在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。测试 3D 眼镜时，请在显示器和[立体测试页](https://raydeoliveira.github.io/glassweave/)上选择相同的格式。轮流遮住一只眼，左眼应看到 L，右眼应看到 R。
 
-[用现有的采集设备能给另一台电脑发送 F2 键吗？](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#zh-CN/f2) · [小米或三星充电器换用 5 A 线能提高充电功率吗？](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#zh-CN)
+[用现有的采集设备能给另一台电脑发送 F2 键吗？](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#zh-CN/f2) · [小米或三星充电器换用 5 A 线能提高充电功率吗？](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#zh-CN)
 
 ## 在 Windows 上用 Scoop 试用
 
@@ -23,7 +23,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c) 许可证，买断价为 19 美元。
+UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&utm_medium=listing&utm_campaign=uvcpipe&utm_content=catalog) 许可证，买断价为 19 美元。
 
 ### [GCodeGuard](https://github.com/raydeoliveira/gcodeguard)
 

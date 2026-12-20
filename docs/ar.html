@@ -25,7 +25,7 @@
 <section>
 <h1 id="اختبار-بطاقة-التقاط-hdmi-أو-شاشة-ثلاثية-الأبعاد-وفحص-ملفات-الطباعة">اختبار بطاقة التقاط HDMI أو شاشة ثلاثية الأبعاد وفحص ملفات الطباعة</h1>
 <p>يمكنك محاكاة بطاقة التقاط على ويندوز أو فحص ملف G-code قبل الطباعة. لاختبار النظارات ثلاثية الأبعاد، اختر التنسيق نفسه على الشاشة وفي <a href="https://raydeoliveira.github.io/glassweave/">صفحة الاختبار</a>. غطِّ كل عين على حدة. يفترض أن ترى الحرف L بالعين اليسرى والحرف R باليمنى.</p>
-<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#ar/f2">هل يمكنك إرسال ضغطة زر F2 إلى الحاسوب الآخر؟</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#ar">هل يفيدك كابل بقدرة 5 أمبير مع شاحن شاومي أو سامسونج؟</a></p>
+<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#ar/f2">هل يمكنك إرسال ضغطة زر F2 إلى الحاسوب الآخر؟</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#ar">هل يفيدك كابل بقدرة 5 أمبير مع شاحن شاومي أو سامسونج؟</a></p>
 <div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#ar">جرّب الأمثلة مجانًا في المتصفح</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
 </section>
 <h2 id="تجربة-الأدوات-على-ويندوز-باستخدام-scoop">تجربة الأدوات على ويندوز باستخدام Scoop</h2>
@@ -36,7 +36,7 @@ scoop install ray/gcodeguard</code></pre>
 <h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
 <pre class="powershell"><code>uvcpipe probe --sim --json
 uvcpipe view --sim --port 0</code></pre>
-<p>يعرض UVCpipe أجهزة افتراضية من بينها بطاقة التقاط HDMI متصلة عبر USB. افتح العنوان المحلي الذي يظهر في الطرفية لرؤية أشرطة الألوان. للإيقاف اضغط Ctrl+C. العرض والتقاط الصور مجانيان. لإرسال ضغطات المفاتيح وحركات الفأرة تحتاج إلى كابل CH9329 وترخيص <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c">UVCpipe Pro</a> بسعر 19 دولارًا أمريكيًا يُدفع مرة واحدة.</p>
+<p>يعرض UVCpipe أجهزة افتراضية من بينها بطاقة التقاط HDMI متصلة عبر USB. افتح العنوان المحلي الذي يظهر في الطرفية لرؤية أشرطة الألوان. للإيقاف اضغط Ctrl+C. العرض والتقاط الصور مجانيان. لإرسال ضغطات المفاتيح وحركات الفأرة تحتاج إلى كابل CH9329 وترخيص <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog">UVCpipe Pro</a> بسعر 19 دولارًا أمريكيًا يُدفع مرة واحدة.</p>
 <h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>

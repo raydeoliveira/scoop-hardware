@@ -4,7 +4,7 @@
 
 No Windows, simule uma placa de captura ou confira o código G antes de imprimir. Se usar óculos 3D, escolha o mesmo formato na tela e no [teste de imagem](https://raydeoliveira.github.io/glassweave/). Cubra um olho de cada vez. Você deve ver L com o esquerdo e R com o direito.
 
-[Dá para apertar F2 com o seu equipamento de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#pt-BR/f2) · [Vale a pena usar um cabo de 5 A com seu carregador Xiaomi ou Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR)
+[Dá para apertar F2 com o seu equipamento de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#pt-BR/f2) · [Vale a pena usar um cabo de 5 A com seu carregador Xiaomi ou Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#pt-BR)
 
 ## Teste as ferramentas com o Scoop no Windows
 
@@ -23,7 +23,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-O UVCpipe lista dispositivos simulados, entre eles uma placa de captura HDMI via USB. Abra o endereço local que aparece no terminal para ver as barras coloridas. Pressione Ctrl+C para sair. A visualização e a captura são gratuitas. Para enviar comandos de teclado ou mouse, você precisa de um cabo CH9329 e do [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c), com pagamento único de US$ 19.
+O UVCpipe lista dispositivos simulados, entre eles uma placa de captura HDMI via USB. Abra o endereço local que aparece no terminal para ver as barras coloridas. Pressione Ctrl+C para sair. A visualização e a captura são gratuitas. Para enviar comandos de teclado ou mouse, você precisa de um cabo CH9329 e do [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&utm_medium=listing&utm_campaign=uvcpipe&utm_content=catalog), com pagamento único de US$ 19.
 
 ### [GCodeGuard](https://github.com/raydeoliveira/gcodeguard)
 

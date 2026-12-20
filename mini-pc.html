@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Headless mini PC recovery. Two independent cable paths. -->
+<!-- Standalone guide. No software installation, device access or network calls. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>See a headless mini PC’s boot screen on a laptop with an HDMI capture card</title>
+<meta name="description" content="Trace HDMI video and USB keyboard input separately. Get a picture before SSH starts and check why a mini PC shows a black screen.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;margin:auto;padding:clamp(18px,5vw,52px);background:#f6f7f0;color:#102b30;font:17px/1.55 system-ui,sans-serif}
+header,footer{font-size:.86rem;font-weight:650;color:#305d55;border-block-end:1px solid #b3c9c2;padding-bottom:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px}
+h2{margin-top:1.4em}
+figure{margin:26px 0;padding:clamp(16px,4vw,30px);border-radius:16px;background:#102b30;color:#f5ffe9}
+figcaption{color:#dafe61;font-weight:750}
+figure p{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.97rem}
+figure p:last-child{margin-bottom:0}
+b{padding:.6em .8em;border:1px solid #618885;border-radius:8px}
+span{color:#dafe61;font-size:1.4em}
+hr{border:0;border-top:1px solid #39605c;margin:20px 0}
+li{margin-bottom:.75em;padding-inline-start:.25em}
+a{color:#125c51;text-underline-offset:3px}
+footer{border:0;border-top:1px solid #b3c9c2;margin-top:32px;padding-top:16px}
+@media(max-width:570px){figure p{flex-direction:column;gap:1px}span{transform:rotate(90deg)}b{width:100%}}
+@media print{body,figure,figcaption,span{color:black;background:white}figure{border:1px solid}}
+</style>
+</head>
+<body>
+<header>Raymond de Oliveira &nbsp; / &nbsp; Homelab field notes</header>
+<main>
+<h1>See a mini PC’s boot screen on your laptop</h1>
+<p>The machine was supposed to come back up after a reboot. You still can’t reach it over SSH. Before hauling a monitor over to the rack, try a USB HDMI capture card. Your laptop can open it as a camera.</p>
+<figure>
+<figcaption>To see the boot screen</figcaption>
+<p><b>Mini PC<br>HDMI out</b><span>→</span><b>Capture card<br>HDMI in</b><span>→</span><b>Laptop<br>USB port</b></p>
+<hr>
+<figcaption>To press a setup key</figcaption>
+<p><b>Spare USB keyboard</b><span>→</span><b>Mini PC USB port</b></p>
+</figure>
+<h2>Find the picture first</h2>
+<ol>
+<li>Run an HDMI cable from the mini PC to the input on the capture card. Plug the card into the laptop. Most laptop HDMI sockets only send video out.</li>
+<li>Open a camera app that lets you choose a source. On a Mac, open QuickTime Player, choose File → New Movie Recording and select the card from the menu beside the record button. The preview is enough.</li>
+<li>Look at the screen before restarting anything. The machine might be waiting for a disk password, checking a drive or installing an update. Leave a running update alone.</li>
+</ol>
+<h2>Why doesn’t F2 work?</h2>
+<p>The laptop receives video. Its keyboard still types on the laptop. Plug a spare keyboard into the mini PC and use the key shown at startup. It varies by model. If you only need to get past one prompt, you can stop here.</p>
+<h2>Still looking at a black screen?</h2>
+<p><strong>No camera listed.</strong> Check camera permissions and close any other app using the card. Try a direct USB port. Some cards appear under a generic name such as USB Video.</p>
+<p><strong>Camera listed, no picture.</strong> Check that the HDMI cable goes to the card’s input. Try a second HDMI source with a known picture. If you see the operating system but miss the first few seconds, open the preview before the next planned restart. Some cards lose the signal when the display mode changes.</p>
+<p><strong>No room for a second keyboard?</strong> A programmable USB keyboard bridge takes a separate path back to the mini PC. This <a href="uvcpipe.html?src=homelab#en/f2">free wiring check</a> explains what a CH9329 adds and when a capture card alone will do.</p>
+</main>
+<footer>This guide works with a local camera preview and a wired keyboard. I publish UVCpipe, which offers optional paid control through a CH9329 bridge.</footer>
+</body>
+</html>

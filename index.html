@@ -25,7 +25,7 @@
 <section>
 <h1 id="check-an-hdmi-capture-card-a-3d-display-or-a-print-file">Check an HDMI capture card, a 3D display or a print file</h1>
 <p>On Windows, try a simulated capture card or check a G-code file before it reaches your printer. For 3D glasses, match the format on the display and the <a href="https://raydeoliveira.github.io/glassweave/">stereo test</a>. Cover one eye at a time. Look for L on the left and R on the right.</p>
-<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#en/f2">Can you press F2 with your capture setup?</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en">Would a 5 A cable help your Xiaomi or Samsung charger?</a></p>
+<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#en/f2">Can you press F2 with your capture setup?</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#en">Would a 5 A cable help your Xiaomi or Samsung charger?</a></p>
 <div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#en">Try the free examples in your browser</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
 </section>
 <h2 id="try-the-windows-tools-with-scoop">Try the Windows tools with Scoop</h2>
@@ -36,7 +36,7 @@ scoop install ray/gcodeguard</code></pre>
 <h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
 <pre class="powershell"><code>uvcpipe probe --sim --json
 uvcpipe view --sim --port 0</code></pre>
-<p>UVCpipe lists simulated devices, including a USB HDMI capture card. Open the local address printed by the viewer to see color bars. Press Ctrl+C to stop. Viewing and capture are free. Sending keystrokes or mouse input requires a CH9329 cable and <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c">UVCpipe Pro</a>, USD 19 once.</p>
+<p>UVCpipe lists simulated devices, including a USB HDMI capture card. Open the local address printed by the viewer to see color bars. Press Ctrl+C to stop. Viewing and capture are free. Sending keystrokes or mouse input requires a CH9329 cable and <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog">UVCpipe Pro</a>, USD 19 once.</p>
 <h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>

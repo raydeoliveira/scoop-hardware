@@ -25,7 +25,7 @@
 <section>
 <h1 id="测试-hdmi-采集卡3d-显示器和打印文件">测试 HDMI 采集卡、3D 显示器和打印文件</h1>
 <p>在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。测试 3D 眼镜时，请在显示器和<a href="https://raydeoliveira.github.io/glassweave/">立体测试页</a>上选择相同的格式。轮流遮住一只眼，左眼应看到 L，右眼应看到 R。</p>
-<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#zh-CN/f2">用现有的采集设备能给另一台电脑发送 F2 键吗？</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#zh-CN">小米或三星充电器换用 5 A 线能提高充电功率吗？</a></p>
+<p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#zh-CN/f2">用现有的采集设备能给另一台电脑发送 F2 键吗？</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#zh-CN">小米或三星充电器换用 5 A 线能提高充电功率吗？</a></p>
 <div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#zh-CN">在浏览器中免费试用示例</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
 </section>
 <h2 id="在-windows-上用-scoop-试用">在 Windows 上用 Scoop 试用</h2>
@@ -36,7 +36,7 @@ scoop install ray/gcodeguard</code></pre>
 <h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
 <pre class="powershell"><code>uvcpipe probe --sim --json
 uvcpipe view --sim --port 0</code></pre>
-<p>UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c">UVCpipe Pro</a> 许可证，买断价为 19 美元。</p>
+<p>UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog">UVCpipe Pro</a> 许可证，买断价为 19 美元。</p>
 <h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>

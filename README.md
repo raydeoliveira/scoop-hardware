@@ -4,7 +4,7 @@
 
 On Windows, try a simulated capture card or check a G-code file before it reaches your printer. For 3D glasses, match the format on the display and the [stereo test](https://raydeoliveira.github.io/glassweave/). Cover one eye at a time. Look for L on the left and R on the right.
 
-[Can you press F2 with your capture setup?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#en/f2) · [Would a 5 A cable help your Xiaomi or Samsung charger?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en)
+[Can you press F2 with your capture setup?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#en/f2) · [Would a 5 A cable help your Xiaomi or Samsung charger?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#en)
 
 ## Try the Windows tools with Scoop
 
@@ -23,7 +23,7 @@ uvcpipe probe --sim --json
 uvcpipe view --sim --port 0
 ```
 
-UVCpipe lists simulated devices, including a USB HDMI capture card. Open the local address printed by the viewer to see color bars. Press Ctrl+C to stop. Viewing and capture are free. Sending keystrokes or mouse input requires a CH9329 cable and [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c), USD 19 once.
+UVCpipe lists simulated devices, including a USB HDMI capture card. Open the local address printed by the viewer to see color bars. Press Ctrl+C to stop. Viewing and capture are free. Sending keystrokes or mouse input requires a CH9329 cable and [UVCpipe Pro](https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&utm_medium=listing&utm_campaign=uvcpipe&utm_content=catalog), USD 19 once.
 
 ### [GCodeGuard](https://github.com/raydeoliveira/gcodeguard)
 

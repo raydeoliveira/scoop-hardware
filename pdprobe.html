@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-VSxBhp7LbzXQO4IChkT463xsaAt25wSZjxumxkDXYc4='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-6IPqW0CNZ+mZ9N1Cm+E5xS+rIXL0KvRc/eYlvl3lVrs='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -143,6 +143,16 @@ const byId = id => document.getElementById(id)
 const lang = byId("lang"), model = byId("model"), voltage = byId("mv")
 const translated = ["question","intro","charger","voltage","source","share","note","free","install","host","download","bench","pro","buy"]
 translations.en.push(...translated.map(id => byId(id).textContent))
+// Only a known listing label goes to checkout. Shared links stay free of query parameters.
+function checkoutQuery(){
+  const codes = new URLSearchParams(location.search).getAll("src")
+  const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown"]
+  let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
+  if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
+    source = "glama"
+  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=pdprobe&utm_content=checker"
+}
+byId("buy").href += checkoutQuery()
 const englishTitle = document.title
 for(const [sku,item] of Object.entries(labels))model.add(new Option(item.brand+" "+sku,sku))
 function start(){

@@ -78,7 +78,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Runner does not support local manifests' }
           $env:PATH = "$env:LOCALAPPDATA/Microsoft/WinGet/Links;$env:PATH"
           foreach ($app in 'UVCpipe','GCodeGuard') {
-            $path = (Get-Item "winget/manifests/r/raydeoliveira/$app/*").FullName
+            $slug = $app.ToLowerInvariant()
+            $version = (Get-Content -LiteralPath "bucket/$slug.json" -Raw | ConvertFrom-Json).version
+            if ([string]::IsNullOrWhiteSpace($version)) { throw "Missing Scoop version for $app" }
+            $path = (Get-Item -LiteralPath "winget/manifests/r/raydeoliveira/$app/$version" -ErrorAction Stop).FullName
             & $winget validate --manifest $path
             if ($LASTEXITCODE -ne 0) { throw "Validation failed for $app" }
             & $winget install --manifest $path --disable-interactivity --scope user

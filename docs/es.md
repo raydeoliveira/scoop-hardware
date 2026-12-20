@@ -4,6 +4,8 @@
 
 En Windows puedes simular una capturadora o revisar el código G antes de imprimir. Si usas gafas 3D, elige el mismo formato en la pantalla y en la [prueba de imagen](https://raydeoliveira.github.io/glassweave/). Tápate un ojo y luego el otro. Debes ver la L con el izquierdo y la R con el derecho.
 
+[¿Puedes pulsar F2 con tu equipo de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#es) · [¿Te conviene un cable de 5 A para tu cargador Xiaomi o Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#es)
+
 ## Prueba las herramientas con Scoop en Windows
 
 En un equipo Windows de 64 bits con [Scoop](https://scoop.sh/), abre PowerShell. Puedes omitir la instalación que no necesites.

@@ -1,0 +1,243 @@
+<!doctype html>
+<!-- UVCpipe 0.3.2 setup guide. Choose a task and confirm the visible and input paths. -->
+<!-- No device access. The fragment can select language and task, never a hardware check. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-uTgLho8wtaTNDwnvzt33bvisJzxWPxN6tjJHRDlHNS8='">
+<title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
+<meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102b30;--lime:#dafe61;--rule:#cad7ce;--green:#125c51}
+body{margin:0 auto;padding:0 5vw 32px;max-width:1120px;background:#f6f7f0;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,footer,.links,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{padding:18px 0}
+header a{color:inherit;letter-spacing:-.025em;font-weight:750;text-decoration:none}
+a{color:var(--green);font-weight:650;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:9px;padding:8px 12px;max-width:100%;min-height:44px}
+button,select{cursor:pointer;background:transparent;font-weight:600}
+:focus-visible{outline:3px solid #e58644;outline-offset:4px}
+section,article{min-width:0;overflow-wrap:anywhere}
+section{border-radius:20px;background:var(--ink);color:#f8fbf6;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden}
+section>div{padding:clamp(22px,3.4vw,40px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:23px;line-height:1.25}
+:lang(ar) h1,:lang(ar) h2{line-height:1.45;letter-spacing:0}
+p{margin-top:12px;color:#425f60}
+section p,label{color:#c1d9d7}
+label{font-size:15px;display:block;margin-top:14px}
+label select{display:block;width:100%;background:#21494c;border-color:#658783;color:white;margin-top:5px;font:600 15px system-ui,sans-serif}
+#readout{background:radial-gradient(#39545a 1px,transparent 1px) 0 0/14px 14px,#17373c;display:flex;flex-direction:column;justify-content:center}
+#route{font:600 16px/1.6 ui-monospace,monospace;color:#e8f3ed;align-self:flex-start;letter-spacing:.025em}
+#route::before{content:"";display:block;height:16px;border-radius:3px;margin-bottom:12px;background:linear-gradient(to right,#fff 14%,#fbee6a 14% 28%,#68ede3 28% 42%,#89e391 42% 57%,#e886c8 57% 71%,#f07868 71% 85%,#7893ff 85%)}
+#decision{color:var(--lime);font-size:clamp(25px,3.2vw,34px);margin-top:21px}
+#detail{color:#f3f7f5;font-size:17px;max-width:42ch}
+.actions{justify-content:flex-start;margin-top:20px}
+.actions a{color:var(--lime)}
+#buy{display:inline-block;padding:11px 18px;background:var(--lime);color:var(--ink);text-decoration:none;border-radius:9px}
+#buy:hover{background:#e5fda0}
+.links{margin-top:15px}
+button:hover,select:hover{border-color:#99a985}
+#link{width:100%;margin-top:8px;background:white}
+.columns{margin-top:23px;border-top:1px solid var(--rule);padding:24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,45px)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e5eee5;color:#163f3e;padding:13px 15px;border-radius:9px;font:500 14px/1.6 ui-monospace,monospace;user-select:all}
+code{font:inherit}
+footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:850px){section,.columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){header{padding:12px 0}section>div{padding:19px}#lang{font-size:14px}label select{font-size:14px;padding:9px 5px}}
+</style>
+</head>
+<body>
+<header>
+<a id="home" dir="ltr" href="./">Raymond de Oliveira &nbsp; / &nbsp; UVCpipe</a>
+<select id="lang" aria-label="Language" hidden>
+<option lang="en" value="en">English</option><option lang="es" value="es">Español</option>
+<option lang="pt-BR" value="pt-BR">Português (Brasil)</option><option lang="fr" value="fr">Français</option>
+<option lang="ar" value="ar">العربية</option><option lang="zh-CN" value="zh-CN">简体中文</option>
+</select>
+</header>
+<main>
+<section aria-labelledby="title">
+<div>
+<h1 id="title">Is the capture card enough?</h1>
+<p id="intro">UVCpipe shows another computer’s boot screen for free through a USB HDMI capture card.</p>
+<div id="options" hidden>
+<label><span id="goal">What do you want to do?</span>
+<select id="task">
+<option id="boot" value="boot">See the boot screen</option>
+<option id="f2" value="f2">Press F2 on the other computer</option>
+<option id="mouse" value="mouse">Move the mouse pointer</option>
+</select></label>
+<label><span id="picture">Where can you see the other computer?</span>
+<select id="video">
+<option id="unknown" value="unknown">I have no picture yet</option>
+<option id="uvc" value="uvc">Through a USB capture card (UVC)</option>
+<option id="screen" value="screen">On a separate monitor</option>
+</select></label>
+<label id="cableRow" hidden><span id="serial">Have you checked your CH9329 cable?</span>
+<select id="cable">
+<option id="none" value="none">I don’t have one</option>
+<option id="check" value="check">I still need to check it</option>
+<option id="verified" value="verified">Both checks passed on my real cable</option>
+</select></label>
+</div>
+</div>
+<div id="readout" aria-live="polite" aria-atomic="true">
+<div id="route" dir="ltr">HDMI → UVC → USB</div>
+<h2 id="decision">Video is free</h2>
+<p id="detail">Connect the other computer’s HDMI output to the card. Plug its USB end into your computer and allow camera access.</p>
+<div class="actions">
+<a id="buy" hidden>UVCpipe Pro · $19 once</a>
+<a id="existing" hidden href="https://github.com/raydeoliveira/uvcpipe#preview-a-key-before-buying-pro">Already have a key?</a>
+<a id="guide" href="https://www.raymonddeoliveira.com/software/uvcpipe">Setup guide</a>
+</div>
+</div>
+</section>
+<div class="links">
+<a id="download" href="https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.2">Download UVCpipe 0.3.2</a>
+<button type="button" id="share" hidden>Copy task link</button>
+</div>
+<input id="link" readonly dir="ltr" hidden aria-label="Link">
+<p id="privacy">This page reads no hardware. A shared link includes the language and task only.</p>
+<noscript>
+<p>The capture card carries video. Sending a key or moving the mouse takes a separate CH9329 cable. Check both values below on the real cable. A simulated result doesn’t count. Pro costs $19 once. The free F2 simulation sends no packets.</p>
+<pre dir="ltr"><code>uvcpipe key --keys f2 --sim --dry-run --json</code></pre>
+</noscript>
+<div class="columns">
+<article>
+<h2 id="demo">Try a free simulation</h2>
+<p id="platform">Run this in a terminal on an Apple Silicon Mac with macOS 14 or later, or on x86-64 Linux or Windows.</p>
+<pre dir="ltr"><code id="command">uvcpipe probe --sim --json</code></pre>
+<p id="excerpt">Part of the simulated result</p>
+<pre dir="ltr"><code id="sample">"device_id":"sim-uvc-0"</code></pre>
+</article>
+<article>
+<h2 id="verify">Check the cable</h2>
+<p id="wiring">Connect the serial end to the computer running UVCpipe. The HID end goes to the computer you control.</p>
+<p id="test">Confirm the serial port before requesting device information. Look for both values on the same real cable.</p>
+<pre dir="ltr"><code>"usb_connected":true,"verified":true</code></pre>
+<a id="instructions" href="https://github.com/raydeoliveira/uvcpipe#preview-a-key-before-buying-pro">How to verify a CH9329</a>
+</article>
+</div>
+</main>
+<footer><a dir="ltr" href="https://github.com/raydeoliveira/uvcpipe">UVCpipe 0.3.2 · GitHub</a><a dir="ltr" href="https://glama.ai/mcp/servers/raydeoliveira/uvcpipe">Glama · MCP</a></footer>
+<script>
+"use strict"
+// Only built-in language and task names are shareable. Cable readiness is local to this page.
+const languages = ["en","es","pt-BR","fr","ar","zh-CN"]
+const words = {
+  title: ["Is the capture card enough?","¿Basta con la capturadora?","A placa de captura é suficiente?","La carte de capture suffit-elle ?","هل تكفي بطاقة الالتقاط؟","有采集卡就够了吗？"],
+  intro: ["UVCpipe shows another computer’s boot screen for free through a USB HDMI capture card.","Con una capturadora HDMI por USB, UVCpipe te muestra gratis la pantalla de arranque de otro equipo.","Com uma placa de captura HDMI via USB, o UVCpipe mostra de graça a tela de inicialização de outro computador.","Avec une carte de capture HDMI sur USB, UVCpipe affiche gratuitement l’écran de démarrage d’un autre ordinateur.","يعرض UVCpipe شاشة إقلاع كمبيوتر آخر مجانًا عبر بطاقة التقاط HDMI موصولة بمنفذ USB.","用 USB HDMI 采集卡连接另一台电脑，UVCpipe 可以免费显示它的开机画面。"],
+  goal: ["What do you want to do?","¿Qué quieres hacer?","O que você quer fazer?","Que voulez-vous faire ?","ماذا تريد أن تفعل؟","你想做什么？"],
+  boot: ["See the boot screen","Ver la pantalla de arranque","Ver a tela de inicialização","Voir l’écran de démarrage","رؤية شاشة الإقلاع","查看开机画面"],
+  f2: ["Press F2 on the other computer","Pulsar F2 en el otro equipo","Pressionar F2 no outro computador","Appuyer sur F2 sur l’autre ordinateur","الضغط على F2 على الكمبيوتر الآخر","在另一台电脑上按 F2"],
+  mouse: ["Move the mouse pointer","Mover el puntero del ratón","Mover o ponteiro do mouse","Déplacer le pointeur de la souris","تحريك مؤشر الفأرة","移动鼠标指针"],
+  picture: ["Where can you see the other computer?","¿Dónde ves la imagen del otro equipo?","Onde você vê a imagem do outro computador?","Où voyez-vous l’image de l’autre ordinateur ?","أين ترى صورة الكمبيوتر الآخر؟","你在哪里看到另一台电脑的画面？"],
+  unknown: ["I have no picture yet","Todavía no veo la imagen","Ainda não aparece a imagem","Je n’ai pas encore d’image","لا تظهر الصورة بعد","还没有画面"],
+  uvc: ["Through a USB capture card (UVC)","En una capturadora USB (UVC)","Pela placa de captura USB (UVC)","Via la carte de capture USB (UVC)","عبر بطاقة التقاط USB ‏(UVC)","通过 USB 采集卡（UVC）"],
+  screen: ["On a separate monitor","En un monitor aparte","Em um monitor separado","Sur un écran séparé","على شاشة منفصلة","在单独的显示器上"],
+  serial: ["Have you checked your CH9329 cable?","¿Has comprobado el cable CH9329?","Já testou o cabo CH9329?","Avez-vous vérifié le câble CH9329 ?","هل تحققت من كابل CH9329؟","你检查过 CH9329 线缆吗？"],
+  none: ["I don’t have one","No tengo ese cable","Não tenho esse cabo","Je n’ai pas ce câble","ليس لديّ هذا الكابل","没有这条线缆"],
+  check: ["I still need to check it","Me falta comprobarlo","Ainda preciso testar","Je dois encore le vérifier","لم أتحقق منه بعد","还没检查"],
+  verified: ["Both checks passed on my real cable","Mi cable real pasó ambas pruebas","Meu cabo real passou nos dois testes","Les deux tests ont réussi sur mon câble réel","نجح الاختباران على الكابل الفعلي","实际线缆的两项检查都通过了"],
+  free: ["Video is free","El vídeo es gratis","O vídeo é gratuito","La vidéo est gratuite","عرض الفيديو مجاني","查看画面免费"],
+  first: ["Check before buying","Comprueba antes de comprar","Confira antes de comprar","À vérifier avant l’achat","تحقّق قبل الشراء","购买前先检查"],
+  camera: ["Connect the other computer’s HDMI output to the card. Plug its USB end into your computer and allow camera access.","Conecta la salida HDMI del otro equipo a la capturadora. Enchúfala al USB de tu equipo y dale acceso a la cámara.","Ligue a saída HDMI do outro computador à placa. Conecte a placa à porta USB do seu computador e permita o acesso à câmera.","Reliez la sortie HDMI de l’autre ordinateur à la carte. Branchez la carte en USB sur votre ordinateur et autorisez l’accès à la caméra.","صِل مخرج HDMI في الكمبيوتر الآخر بالبطاقة. صِل البطاقة بمنفذ USB في جهازك واسمح بالوصول إلى الكاميرا.","把另一台电脑的 HDMI 输出接到采集卡。将采集卡插入这台电脑的 USB 接口，允许访问摄像头。"],
+  watch: ["Keep using the viewer for free. You can save a frame without a license.","Sigue usando el visor gratis. Puedes guardar una imagen sin licencia.","Continue usando o visualizador de graça. Você pode salvar uma imagem sem licença.","Vous pouvez continuer à regarder la vidéo et enregistrer une image gratuitement.","يمكنك متابعة العرض مجانًا وحفظ لقطة بلا ترخيص.","可以继续免费查看画面，保存单帧也无需许可证。"],
+  monitor: ["You can watch the boot screen on that monitor without buying anything.","Puedes ver el arranque en ese monitor sin comprar nada.","Dá para acompanhar a inicialização nesse monitor sem comprar nada.","Vous pouvez suivre le démarrage sur cet écran sans rien acheter.","يمكنك مشاهدة الإقلاع على تلك الشاشة دون شراء أي شيء.","直接用这台显示器看开机画面即可，无需购买软件。"],
+  blind: ["Before you send anything, make sure you can see which computer will receive it. Use a monitor or a UVC capture card.","Antes de enviar una orden, comprueba en un monitor o una capturadora UVC qué equipo la recibirá.","Antes de enviar um comando, confira em um monitor ou na placa UVC qual computador vai recebê-lo.","Avant tout envoi, vérifiez sur un écran ou une carte UVC quel ordinateur recevra la commande.","قبل إرسال أي أمر، تأكد من الجهاز الذي سيستقبله باستخدام شاشة أو بطاقة التقاط UVC.","发送操作前，先用显示器或 UVC 采集卡确认接收操作的是哪台电脑。"],
+  need: ["The capture card carries video. Sending a key or moving the mouse takes a separate CH9329 cable.","La capturadora transmite vídeo. Para enviar una pulsación o mover el ratón hace falta un cable CH9329 aparte.","A placa de captura transmite vídeo. Para enviar uma tecla ou mover o mouse, você precisa de um cabo CH9329 separado.","La carte transmet l’image. Pour envoyer une touche ou déplacer la souris, il faut un câble CH9329 distinct.","تنقل بطاقة الالتقاط الفيديو. تحتاج إلى كابل CH9329 منفصل لإرسال ضغطة مفتاح أو تحريك الفأرة.","采集卡负责传输画面。发送按键或移动鼠标还需要一条单独的 CH9329 线缆。"],
+  inspect: ["Check both values below on the real cable. A simulated result doesn’t count.","Comprueba los dos valores de abajo con el cable real. La simulación no sirve para verificarlo.","Confira os dois valores abaixo com o cabo real. A simulação não confirma a conexão.","Vérifiez les deux valeurs ci-dessous avec le câble branché. Une simulation ne permet pas de vérifier le câble.","تحقّق من القيمتين أدناه على الكابل الفعلي. نتيجة المحاكاة لا تثبت أن الكابل يعمل.","用实际线缆核对下列两个值。模拟结果无法验证线缆。"],
+  f2Ready: ["If the other computer uses F2 for setup, Pro can send that key. Check the startup prompt for the right key.","Si el otro equipo usa F2 para abrir la configuración, Pro puede enviar esa tecla. Confírmala en la pantalla de arranque.","Se o outro computador usa F2 para entrar na configuração, o Pro pode enviar essa tecla. Confira o aviso na inicialização.","Si la touche F2 donne accès aux réglages de l’autre ordinateur, Pro peut l’envoyer. Vérifiez la touche indiquée au démarrage.","إذا كان الكمبيوتر الآخر يستخدم F2 لفتح الإعدادات، يمكنك إرسال هذا المفتاح عبر Pro. تأكّد من المفتاح المطلوب عند الإقلاع.","先看开机提示。如果另一台电脑用 F2 进入设置，Pro 就能发送这个按键。"],
+  mouseReady: ["Pro can move the pointer on the other computer. The preview below only plans the movement.","Pro puede mover el puntero en el otro equipo. La simulación de abajo solo prepara el movimiento.","O Pro pode mover o ponteiro no outro computador. A prévia abaixo apenas calcula o movimento.","Pro peut déplacer le pointeur sur l’autre ordinateur. La simulation ci-dessous prépare seulement le mouvement.","يمكن لنسخة Pro تحريك المؤشر على الكمبيوتر الآخر. المعاينة أدناه تحسب الحركة فقط.","Pro 可以移动另一台电脑上的指针。下方预览只计算移动指令。"],
+  buy: ["UVCpipe Pro · $19 once","UVCpipe Pro · 19 USD, pago único","UVCpipe Pro · US$ 19, pagamento único","UVCpipe Pro · 19 $ US en une fois","UVCpipe Pro · ‏19 دولارًا لمرة واحدة","UVCpipe Pro · 一次性支付 19 美元"],
+  guide: ["Setup guide","Guía de instalación","Guia de instalação","Guide d’installation","دليل الإعداد","安装指南"],
+  share: ["Copy task link","Copiar enlace de la tarea","Copiar link da tarefa","Copier le lien de cette tâche","نسخ رابط المهمة","复制任务链接"],
+  copied: ["Link copied","Enlace copiado","Link copiado","Lien copié","تم نسخ الرابط","链接已复制"],
+  privacy: ["This page reads no hardware. A shared link includes the language and task only.","Esta página no accede a tus dispositivos. El enlace solo incluye el idioma y la tarea.","Esta página não acessa seus dispositivos. O link só inclui o idioma e a tarefa.","Cette page n’accède à aucun appareil. Le lien contient uniquement la langue et la tâche.","لا تصل هذه الصفحة إلى أجهزتك. يحتوي الرابط على اللغة والمهمة فقط.","本页不会读取硬件信息。分享链接只包含语言和任务。"],
+  demo: ["Try a free simulation","Prueba la simulación gratis","Teste a simulação gratuita","Essayer la simulation gratuite","جرّب المحاكاة مجانًا","免费模拟"],
+  platform: ["Run this in a terminal on an Apple Silicon Mac with macOS 14 or later, or on x86-64 Linux or Windows.","Ejecuta el comando en una terminal en un Mac con chip de Apple y macOS 14 o posterior, o en Linux o Windows x86-64.","Use o terminal em um Mac com chip da Apple e macOS 14 ou mais recente, ou no Linux ou Windows x86-64.","Exécutez cette commande dans un terminal sur un Mac à puce Apple sous macOS 14 ou ultérieur, ou sous Linux ou Windows x86-64.","شغّل الأمر في الطرفية على جهاز Mac بمعالج Apple ونظام macOS 14 أو أحدث، أو على Linux أو Windows بمعمارية x86-64.","可在搭载 Apple 芯片且运行 macOS 14 或更高版本的 Mac，或 x86-64 版 Linux、Windows 上用终端运行。"],
+  excerpt: ["Part of the simulated result","Fragmento del resultado simulado","Trecho do resultado da simulação","Extrait du résultat simulé","جزء من نتيجة المحاكاة","模拟输出节选"],
+  download: ["Download UVCpipe 0.3.2","Descargar UVCpipe 0.3.2","Baixar UVCpipe 0.3.2","Télécharger UVCpipe 0.3.2","تنزيل UVCpipe 0.3.2","下载 UVCpipe 0.3.2"],
+  verify: ["Check the cable","Comprueba el cable","Teste o cabo","Vérifier le câble","تحقّق من الكابل","检查线缆"],
+  wiring: ["Connect the serial end to the computer running UVCpipe. The HID end goes to the computer you control.","Conecta el extremo serie al equipo que ejecuta UVCpipe y el extremo HID al que quieres controlar.","Ligue a ponta serial ao computador que roda o UVCpipe e a ponta HID ao computador que você quer controlar.","Branchez le côté série sur l’ordinateur qui exécute UVCpipe et le côté HID sur celui que vous voulez contrôler.","صِل الطرف التسلسلي بالجهاز الذي يشغّل UVCpipe وطرف HID بالجهاز الذي تريد التحكم فيه.","串口端接运行 UVCpipe 的电脑，HID 端接要控制的电脑。"],
+  test: ["Confirm the serial port before requesting device information. Look for both values on the same real cable.","Confirma el puerto serie antes de pedir los datos del dispositivo. Busca ambos valores en el mismo cable real.","Confirme a porta serial antes de consultar o dispositivo. Confira os dois valores no mesmo cabo físico.","Vérifiez le port série avant de demander les informations de l’appareil. Les deux valeurs doivent concerner le même câble physique.","تأكّد من المنفذ التسلسلي قبل طلب معلومات الجهاز. ابحث عن القيمتين على الكابل الفعلي نفسه.","查询设备信息前先核对串口。下列两个值必须来自同一条实际线缆。"],
+  instructions: ["How to verify a CH9329","Cómo comprobar un CH9329","Como testar o CH9329","Comment vérifier le CH9329","طريقة التحقق من CH9329","如何验证 CH9329"],
+  language: ["Language","Idioma","Idioma","Langue","اللغة","语言"],
+  pro: ["Live input requires Pro","El control en directo requiere Pro","O controle ao vivo exige o Pro","Le contrôle en direct nécessite Pro","التحكم المباشر يتطلب Pro","实际操控需要 Pro"],
+  existing: ["Already have a key?","¿Ya tienes una clave?","Já tem uma chave?","Vous avez déjà une clé ?","هل لديك مفتاح ترخيص؟","已有许可证密钥？"],
+}
+const byId = id => document.getElementById(id)
+const lang = byId("lang"), task = byId("task"), video = byId("video"), cable = byId("cable")
+const text = id => words[id][languages.indexOf(lang.value)]
+const commands = {
+  boot: "uvcpipe probe --sim --json",
+  f2: "uvcpipe key --keys f2 --sim --dry-run --json",
+  mouse: "uvcpipe mouse --rel 12,0 --sim --dry-run --json"
+}
+const englishTitle = document.title
+function render(){
+  const tag = lang.value
+  const view = task.value === "boot"
+  const visible = ["uvc","screen"].includes(video.value)
+  const ready = !view && visible && cable.value === "verified"
+  document.documentElement.lang = tag
+  document.documentElement.dir = tag === "ar" ? "rtl" : "ltr"
+  document.title = tag === "en" ? englishTitle : text("title") + " · UVCpipe"
+  lang.setAttribute("aria-label",text("language"))
+  for(const id of Object.keys(words)){
+    const element = byId(id)
+    if(element) element.textContent = text(id)
+  }
+  byId("home").href = tag === "en" ? "./" : "docs/" + tag + ".html"
+  byId("cableRow").hidden = view
+  byId("route").textContent = view ? "HDMI → UVC → USB" : "USB → CH9329 → HID"
+  byId("decision").textContent = text(view ? "free" : ready ? "pro" : "first")
+  const state = view ? {unknown:"camera",uvc:"watch",screen:"monitor"}[video.value]
+    : !visible ? "blind" : cable.value === "none" ? "need" : ready ? task.value + "Ready" : "inspect"
+  byId("detail").textContent = text(state)
+  byId("command").textContent = commands[task.value]
+  byId("sample").textContent = view ? '"device_id":"sim-uvc-0"' : '"tx_packets_written":0,"tx_bytes":0'
+  const buy = byId("buy")
+  if(ready)buy.href = "https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c"
+  else buy.removeAttribute("href")
+  buy.hidden = byId("existing").hidden = !ready
+  byId("guide").hidden = ready
+  const hash = "#" + tag + "/" + task.value
+  const link = byId("link")
+  link.value = document.querySelector('link[rel="canonical"]').href + hash
+  link.setAttribute("aria-label",text("share"))
+  link.hidden = true
+  if(location.hash !== hash && (location.hash || tag !== "en" || !view)) history.replaceState(null,"",hash)
+}
+function start(){
+  const [tag,goal] = location.hash.slice(1).split("/")
+  lang.value = languages.includes(tag) ? tag : "en"
+  task.value = Object.hasOwn(commands,goal) ? goal : "boot"
+  video.value = "unknown"
+  cable.value = "none"
+  render()
+}
+byId("share").onclick = async () => {
+  const link = byId("link"), url = link.value
+  try{
+    await navigator.clipboard.writeText(url)
+    if(url === link.value)byId("share").textContent = text("copied")
+  }catch{
+    link.hidden = false
+    link.select()
+  }
+}
+for(const element of [lang,task,video,cable])element.onchange = render
+window.addEventListener("hashchange",start)
+start()
+for(const id of ["lang","options","share"])byId(id).hidden = false
+</script>
+</body>
+</html>

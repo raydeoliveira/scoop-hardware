@@ -4,6 +4,8 @@
 
 On Windows, try a simulated capture card or check a G-code file before it reaches your printer. For 3D glasses, match the format on the display and the [stereo test](https://raydeoliveira.github.io/glassweave/). Cover one eye at a time. Look for L on the left and R on the right.
 
+[Can you press F2 with your capture setup?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#en) · [Would a 5 A cable help your Xiaomi or Samsung charger?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en)
+
 ## Try the Windows tools with Scoop
 
 On a 64-bit Windows PC with [Scoop](https://scoop.sh/), run these commands in PowerShell. You can skip either install command.

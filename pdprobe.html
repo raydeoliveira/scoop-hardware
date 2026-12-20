@@ -1,0 +1,209 @@
+<!doctype html>
+<!-- PDProbe 0.3.3 charger labels. Render the selected USB-C ratings without making requests. -->
+<!-- Static fallback uses the Xiaomi AD652G at 20 V. A fragment selects a language, SKU and millivolts. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-iggs8aliI576BfPUJHBHQyw/AUSnOVkFhHHF6GRyWIU='">
+<title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
+<meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102b30;--lime:#dafe61;--rule:#cad7ce;--green:#125c51}
+body{margin:0 auto;padding:0 5vw 32px;max-width:1120px;background:#f6f7f0;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header,footer,.links,.line,h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0}
+header a{color:inherit;letter-spacing:-.025em;font-weight:750;text-decoration:none}
+a{color:var(--green);font-weight:650;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit;border:1px solid var(--rule);border-radius:9px;padding:8px 12px;max-width:100%;min-height:44px}
+button,select{cursor:pointer;background:transparent;font-weight:600}
+:focus-visible{outline:3px solid #e58644;outline-offset:4px}
+section,article{min-width:0;overflow-wrap:anywhere}
+section{border-radius:20px;background:var(--ink);color:#f8fbf6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden}
+section>div{padding:clamp(22px,3.4vw,40px)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
+h2{font-size:23px;line-height:1.25}
+:lang(ar) h1,:lang(ar) h2{line-height:1.45;letter-spacing:0}
+p{margin-top:12px;color:#425f60}
+section p,label span{color:#c1d9d7}
+.controls{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(90px,1fr);gap:12px;margin-top:21px}
+select[dir]{display:block;width:100%;background:#21494c;border-color:#658783;color:white;margin-top:5px;font:600 14px system-ui,sans-serif;padding:8px}
+label span{font-size:14px}
+#readout{background:radial-gradient(#39545a 1px,transparent 1px) 0 0/14px 14px,#17373c;display:flex;flex-direction:column;justify-content:center;gap:19px}
+#sku{color:var(--lime);font:600 15px/1.45 ui-monospace,monospace}
+h3{font-size:15px}
+h3 bdi{font-weight:500;color:#c1d9d7}
+.line{margin-top:6px;display:grid;grid-template-columns:2.6em 1fr 5em;font:500 16px/1.35 ui-monospace,monospace}
+.line:last-child{color:var(--lime)}
+.line strong{text-align:right}
+progress{appearance:none;width:100%;height:9px;background:#36575a;border:0;border-radius:9px;overflow:hidden;accent-color:currentColor}
+progress::-webkit-progress-bar{background:#36575a}
+progress::-webkit-progress-value{background:currentColor;border-radius:9px}
+progress::-moz-progress-bar{background:currentColor;border-radius:9px}
+.links{margin-top:15px}
+button:hover,select:hover{border-color:#99a985}
+#link{width:100%;margin-top:8px;background:white}
+#note{max-width:80ch}
+.columns{margin-top:23px;border-top:1px solid var(--rule);padding:24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,45px)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e5eee5;color:#163f3e;padding:13px 15px;border-radius:9px;font:500 13px/1.6 ui-monospace,monospace;font-variant-ligatures:none;user-select:all}
+.buy{display:inline-block;padding:11px 18px;background:var(--lime);color:var(--ink);text-decoration:none;border-radius:9px}
+.buy:hover{background:#e5fda0}
+footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:850px){section,.columns{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.controls{grid-template-columns:minmax(0,1fr)}header{padding:12px 0}section>div{padding:19px}#lang{font-size:14px}.line{font-size:14px}}
+</style>
+<noscript><style>#intro{display:none}</style></noscript>
+</head>
+<body>
+<header>
+<a dir="ltr" href="./">Raymond de Oliveira &nbsp; / &nbsp; PDProbe</a>
+<select id="lang" aria-label="Language" hidden>
+<option lang="en" value="en">English</option><option lang="es" value="es">Español</option>
+<option lang="pt-BR" value="pt-BR">Português (Brasil)</option><option lang="fr" value="fr">Français</option>
+<option lang="ar" value="ar">العربية</option><option lang="zh-CN" value="zh-CN">简体中文</option>
+</select>
+</header>
+<main>
+<section aria-labelledby="question">
+<div>
+<h1 id="question">Would a 5 A USB‑C cable help?</h1>
+<p id="intro">Pick a Xiaomi or Samsung charger and a voltage. Compare the power limits for both cables.</p>
+<div id="options" class="controls" hidden>
+<label><span id="charger">Charger</span><select id="model" dir="ltr"></select></label>
+<label><span id="voltage">Voltage</span><select id="mv" dir="ltr"></select></label>
+</div>
+</div>
+<div id="readout" aria-live="polite" aria-atomic="true">
+<h2 id="sku" dir="ltr">Xiaomi AD652G · 20 V</h2>
+<div id="primary">
+<h3><span>USB-C alone</span><bdi dir="ltr">3.25 A</bdi></h3>
+<div class="line" dir="ltr">3 A <progress aria-hidden="true" value="60" max="65"></progress><strong>60 W</strong></div>
+<div class="line" dir="ltr">5 A <progress aria-hidden="true" value="65" max="65"></progress><strong>65 W</strong></div>
+</div>
+<div id="secondary">
+<h3><span>USB-C + USB-A</span><bdi dir="ltr">2.25 A</bdi></h3>
+<div class="line" dir="ltr">3 A <progress aria-hidden="true" value="45" max="65"></progress><strong>45 W</strong></div>
+<div class="line" dir="ltr">5 A <progress aria-hidden="true" value="45" max="65"></progress><strong>45 W</strong></div>
+</div>
+</div>
+</section>
+<div class="links">
+<a id="source" href="https://www.mi.com/uk/product/xiaomi-65w-gan-charger-type-a-type-c-uk/specs/">Manufacturer specs</a>
+<button type="button" id="share" aria-live="polite" hidden>Copy link</button>
+</div>
+<input id="link" readonly dir="ltr" hidden aria-label="Link">
+<p id="note">The figures come from the charger label. Actual charging depends on the device, cable and protocol. This page works offline and reads no hardware.</p>
+<noscript><p>On the Xiaomi AD652G at 20 V, a 5 A cable raises the ceiling from 60 W to 65 W. Plug something into USB-A as well and both cables top out at 45 W.</p></noscript>
+<div class="columns">
+<article>
+<h2 id="free">Check it on your computer</h2>
+<p id="install">Run the same comparison for free on an Apple Silicon Mac or x86-64 Linux PC.</p>
+<pre dir="ltr"><code>brew install raydeoliveira/tap/pdprobe
+<span id="command">pdprobe audit --charger AD652G --at-mv 20000 --json</span></code></pre>
+<p id="host">To see the contract your computer negotiated, run this command.</p>
+<pre dir="ltr"><code>pdprobe audit --device host</code></pre>
+<a id="download" href="https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3">Free CLI</a>
+</article>
+<article>
+<h2 id="bench">Running a test bench?</h2>
+<p id="pro">Pro adds programmable voltage requests and automation on compatible meters. You can preview a request for free.</p>
+<pre dir="ltr"><code>pdprobe trigger --voltage-mv 9000 --sim --dry-run --json</code></pre>
+<a class="buy" id="buy" href="https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz">PDProbe Pro · US$29 once</a>
+</article>
+</div>
+</main>
+<footer><a dir="ltr" href="https://github.com/raydeoliveira/pdprobe">PDProbe 0.3.3 · GitHub</a><a dir="ltr" href="https://glama.ai/mcp/servers/raydeoliveira/pdprobe">MCP · Glama</a></footer>
+<script>
+"use strict"
+// pdprobe audit --charger SKU --at-mv MV --json. Each row holds mode, mA, 3 A mW and 5 A mW.
+// Shared means the CLI's usb_a_in_use flag. Both fixed and PPS rows survive a voltage match.
+const labels = {
+  "AD652G":{"brand":"Xiaomi","url":"https://www.mi.com/uk/product/xiaomi-65w-gan-charger-type-a-type-c-uk/specs/","ratings":{"5000":[["listed",3000,15000,15000],["shared",3000,15000,15000]],"9000":[["listed",3000,27000,27000],["shared",3000,27000,27000]],"10000":[["listed",5000,30000,50000],["shared",3000,30000,30000]],"12000":[["listed",3000,36000,36000],["shared",3000,36000,36000]],"15000":[["listed",3000,45000,45000],["shared",3000,45000,45000]],"20000":[["listed",3250,60000,65000],["shared",2250,45000,45000]]}},
+  "AD65GEU":{"brand":"Xiaomi","url":"https://www.mi.com/global/product/mi-65w-fast-charger-with-gan-tech/specs/","ratings":{"5000":[["listed",3000,15000,15000]],"9000":[["listed",3000,27000,27000]],"10000":[["listed",5000,30000,50000]],"12000":[["listed",3000,36000,36000]],"15000":[["listed",3000,45000,45000]],"20000":[["listed",3250,60000,65000]]}},
+  "EP-T4510XBEGCA":{"brand":"Samsung","url":"https://www.samsung.com/pe/mobile-accessories/45w-power-adapter-black-ep-t4510xbegca/","ratings":{"5000":[["normal",3000,15000,15000],["pps",4050,15000,20250]],"9000":[["fixed",3000,27000,27000],["pps",4050,27000,36450]],"11000":[["pps",4050,33000,44550]],"15000":[["fixed",3000,45000,45000],["pps",2800,42000,42000]],"16000":[["pps",2800,44800,44800]],"20000":[["fixed",2250,45000,45000],["pps",2100,42000,42000]],"21000":[["pps",2100,44100,44100]]}},
+  "EP-T4510XBEGAE":{"brand":"Samsung","url":"https://www.samsung.com/ae/mobile-accessories/45w-power-adapter-black-ep-t4510xbegae/","ratings":{"5000":[["normal",3000,15000,15000],["pps",4050,15000,20250]],"9000":[["fixed",3000,27000,27000],["pps",4050,27000,36450]],"11000":[["pps",4050,33000,44550]],"15000":[["fixed",3000,45000,45000],["pps",2800,42000,42000]],"16000":[["pps",2800,44800,44800]],"20000":[["fixed",2250,45000,45000],["pps",2100,42000,42000]],"21000":[["pps",2100,44100,44100]]}},
+  "EP-T4510XBEGWW":{"brand":"Samsung","url":"https://www.samsung.com/africa_en/business/mobile-accessories/45w-power-adapter-ep-t4510xbegww/","ratings":{"5000":[["normal",3000,15000,15000],["pps",4050,15000,20250]],"9000":[["fixed",3000,27000,27000],["pps",4050,27000,36450]],"11000":[["pps",4050,33000,44550]],"15000":[["fixed",3000,45000,45000],["pps",2800,42000,42000]],"16000":[["pps",2800,44800,44800]],"20000":[["fixed",2250,45000,45000],["pps",2100,42000,42000]],"21000":[["pps",2100,44100,44100]]}},
+  "EP-T2510NBPGBR":{"brand":"Samsung","url":"https://www.samsung.com/br/mobile-accessories/25w-power-adapter-black-ep-t2510nbpgbr/","ratings":{"5000":[["normal",3000,15000,15000],["pps",3000,15000,15000]],"5900":[["pps",3000,17700,17700]],"5920":[["pps",2250,13320,13320]],"9000":[["fixed",2770,24930,24930],["pps",2250,20250,20250]],"11000":[["pps",2250,24750,24750]]}}
+}
+const translations = {
+  "en":["Language","USB-C alone","Fixed","Standard","Copied"],
+  "es":["Idioma","Solo USB-C","Fijo","Normal","Enlace copiado","¿Te conviene un cable USB-C de 5 A?","Elige un cargador Xiaomi o Samsung y un voltaje. Compara la potencia máxima de cada cable.","Cargador","Voltaje","Ficha del fabricante","Copiar enlace","El cálculo usa los valores de la etiqueta. La carga real depende del dispositivo, el cable y el protocolo. Esta página funciona sin conexión y no accede a tus equipos.","Compruébalo en tu computadora","Haz la misma comparación gratis en un Mac con chip de Apple o en Linux x86-64.","Para consultar lo que negoció tu computadora, ejecuta","Descargar gratis","¿Trabajas en un banco de pruebas?","Con Pro puedes programar y automatizar solicitudes de voltaje en medidores compatibles. Prueba gratis una simulación.","PDProbe Pro · 29 USD en un solo pago"],
+  "pt-BR":["Idioma","Só USB-C","Fixo","Normal","Link copiado","Vale a pena usar um cabo USB-C de 5 A?","Escolha um carregador Xiaomi ou Samsung e uma tensão. Compare a potência máxima de cada cabo.","Carregador","Tensão","Ficha do fabricante","Copiar link","Os valores vêm da etiqueta do carregador. A potência real depende do aparelho, do cabo e do protocolo. A página funciona offline e não acessa seu equipamento.","Confira no computador","Faça a mesma comparação de graça no Mac com chip da Apple ou no Linux x86-64.","Para saber o que o computador negociou, execute","Baixar grátis","Trabalha com testes de bancada?","Com o Pro, você programa e automatiza pedidos de tensão em medidores compatíveis. Simule um pedido de graça.","PDProbe Pro · US$ 29 em pagamento único"],
+  "fr":["Langue","USB-C seul","Fixe","Standard","Lien copié","Un câble USB-C de 5 A serait-il utile ?","Choisissez un chargeur Xiaomi ou Samsung et une tension. Comparez la puissance maximale de chaque câble.","Chargeur","Tension","Fiche du fabricant","Copier le lien","Le calcul reprend les valeurs de l’étiquette. La puissance réelle dépend de l’appareil, du câble et du protocole. Cette page fonctionne hors ligne, sans accéder au matériel.","Vérifiez sur votre ordinateur","Refaites le calcul gratuitement sur un Mac avec puce Apple ou un PC sous Linux x86-64.","Pour consulter le contrat négocié par votre ordinateur, lancez","Télécharger gratuitement","Vous utilisez un banc d’essai ?","Avec Pro, vous pouvez programmer et automatiser les demandes de tension sur un testeur compatible. La simulation est gratuite.","PDProbe Pro · 29 USD en un seul paiement"],
+  "ar":["اللغة","USB-C فقط","ثابت","عادي","نُسخ الرابط","هل يفيدك كابل USB-C بتيار 5 أمبير؟","اختر شاحن شاومي أو سامسونج وحدد الجهد. قارن القدرة القصوى مع كل كابل.","الشاحن","الجهد","مواصفات الشركة المصنّعة","نسخ الرابط","يعتمد الحساب على ملصق الشاحن. وتتوقف قدرة الشحن الفعلية على الجهاز والكابل والبروتوكول. تعمل هذه الصفحة دون اتصال ولا تقرأ بيانات أجهزتك.","جرّب على حاسوبك","أجرِ المقارنة مجانًا على جهاز Mac بمعالج Apple أو حاسوب يعمل بنظام Linux x86-64.","لمعرفة ما اتفق عليه الحاسوب والشاحن، شغّل الأمر التالي","تنزيل مجاني","هل تختبر الشواحن في المختبر؟","تتيح لك نسخة Pro برمجة طلبات الجهد وأتمتتها باستخدام أجهزة قياس متوافقة. يمكنك محاكاة الطلب مجانًا.","PDProbe Pro · 29 دولارًا أمريكيًا دفعة واحدة"],
+  "zh-CN":["语言","仅用 USB-C","固定电压","普通","已复制链接","换用 5 A USB‑C 线有用吗？","选择小米或三星充电器及输出电压，比较两种线材的功率上限。","充电器","电压","厂商规格","复制链接","计算依据是充电器铭牌上的参数。实际充电功率取决于设备、线材和协议。此页面可离线使用，不会读取硬件数据。","在电脑上验证","在搭载 Apple 芯片的 Mac 或 x86-64 Linux 电脑上免费进行同样的比较。","查看电脑与充电器协商的供电参数，请运行以下命令。","免费下载命令行工具","在测试台上使用？","Pro 版支持通过兼容的测试仪发出可编程电压请求，也能自动执行测试。你可以先免费模拟一次请求。","PDProbe Pro · 一次性支付 29 美元"]
+}
+const byId = id => document.getElementById(id)
+const lang = byId("lang"), model = byId("model"), voltage = byId("mv")
+const translated = ["question","intro","charger","voltage","source","share","note","free","install","host","download","bench","pro","buy"]
+translations.en.push(...translated.map(id => byId(id).textContent))
+const englishTitle = document.title
+for(const [sku,item] of Object.entries(labels))model.add(new Option(item.brand+" "+sku,sku))
+function start(){
+  const [tag,sku,mv]=location.hash.slice(1).split("/")
+  lang.value=Object.hasOwn(translations,tag)?tag:"en"
+  model.value=Object.hasOwn(labels,sku)?sku:"AD652G"
+  render(mv)
+}
+function updateRow(id,rating,mode,units){
+  const group=byId(id)
+  group.hidden=!rating
+  if(!rating)return
+  const [kind,ma,w3,w5]=rating
+  group.querySelector("span").textContent=mode[kind]
+  group.querySelector("bdi").textContent=units(ma,"A")
+  group.querySelectorAll(".line").forEach((line,i)=>{
+    const mw=i===0?w3:w5
+    line.querySelector("progress").value=mw/1000
+    line.querySelector("strong").textContent=units(mw,"W")
+  })
+}
+function render(mv){
+  const tag=lang.value,sku=model.value,item=labels[sku],words=translations[tag]
+  document.documentElement.lang=tag
+  document.documentElement.dir=tag==="ar"?"rtl":"ltr"
+  translated.forEach((id,i)=>{byId(id).textContent=words[i+5]})
+  lang.setAttribute("aria-label",words[0])
+  const numbers=new Intl.NumberFormat(tag,{maximumFractionDigits:3})
+  const units=(n,u)=>numbers.format(n/1000)+" "+u
+  const mode={listed:words[1],shared:"USB-C + USB-A",fixed:words[2],normal:words[3],pps:"PPS"}
+  voltage.replaceChildren(...Object.keys(item.ratings).map(k=>new Option(units(k,"V"),k)))
+  voltage.value=Object.hasOwn(item.ratings,mv)?mv:sku.startsWith("EP-T2510")?"5900":sku.startsWith("EP-")?"11000":"20000"
+  const key=voltage.value, rows=item.ratings[key]
+  byId("sku").textContent=item.brand+" "+sku+" · "+units(key,"V")
+  updateRow("primary",rows[0],mode,units)
+  updateRow("secondary",rows[1],mode,units)
+  byId("command").textContent="pdprobe audit --charger "+sku+" --at-mv "+key+" --json"
+  byId("source").href=item.url
+  const hash="#"+[tag,sku,key].join("/")
+  byId("link").value=document.querySelector('link[rel="canonical"]').href+hash
+  byId("link").hidden=true
+  byId("link").setAttribute("aria-label",byId("share").textContent)
+  if(location.hash!==hash && (location.hash || tag!=="en" || sku!=="AD652G" || key!=="20000"))
+    try { history.replaceState(null,"",hash) }
+    catch { /* The copy button also works in restricted local viewers. */ }
+  document.title=location.hash?sku+" · "+units(key,"V")+" · "+byId("question").textContent+" · PDProbe":englishTitle
+}
+byId("share").onclick=async()=>{
+  const link=byId("link"),value=link.value
+  try{
+    await navigator.clipboard.writeText(value)
+    if(link.value===value)byId("share").textContent=translations[lang.value][4]
+  }catch{
+    link.hidden=false
+    link.select()
+  }
+}
+model.onchange=()=>render()
+voltage.onchange=lang.onchange=()=>render(voltage.value)
+window.addEventListener("hashchange",start)
+start()
+for(const id of ["lang","options","share"])byId(id).hidden=false
+</script>
+</body>
+</html>

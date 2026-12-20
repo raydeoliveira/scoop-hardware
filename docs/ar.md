@@ -4,7 +4,7 @@
 
 يمكنك محاكاة بطاقة التقاط على ويندوز أو فحص ملف G-code قبل الطباعة. لاختبار النظارات ثلاثية الأبعاد، اختر التنسيق نفسه على الشاشة وفي [صفحة الاختبار](https://raydeoliveira.github.io/glassweave/). غطِّ كل عين على حدة. يفترض أن ترى الحرف L بالعين اليسرى والحرف R باليمنى.
 
-[هل يمكنك إرسال ضغطة زر F2 إلى الحاسوب الآخر؟](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#ar) · [هل يفيدك كابل بقدرة 5 أمبير مع شاحن شاومي أو سامسونج؟](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#ar)
+[هل يمكنك إرسال ضغطة زر F2 إلى الحاسوب الآخر؟](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#ar/f2) · [هل يفيدك كابل بقدرة 5 أمبير مع شاحن شاومي أو سامسونج؟](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#ar)
 
 ## تجربة الأدوات على ويندوز باستخدام Scoop
 

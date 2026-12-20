@@ -4,7 +4,7 @@
 
 Sous Windows, simulez une carte de capture ou vérifiez le G-code avant d’imprimer. Avec des lunettes 3D, sélectionnez le même format sur l’écran et dans le [test d’affichage](https://raydeoliveira.github.io/glassweave/). Fermez un œil à la fois. Vous devez voir L de l’œil gauche et R de l’œil droit.
 
-[Votre installation permet-elle d’envoyer la touche F2 ?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#fr) · [Un câble de 5 A serait-il utile avec votre chargeur Xiaomi ou Samsung ?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#fr)
+[Votre installation permet-elle d’envoyer la touche F2 ?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#fr/f2) · [Un câble de 5 A serait-il utile avec votre chargeur Xiaomi ou Samsung ?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#fr)
 
 ## Essayer les outils avec Scoop sous Windows
 

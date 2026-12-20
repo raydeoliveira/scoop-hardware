@@ -4,7 +4,7 @@
 
 在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。测试 3D 眼镜时，请在显示器和[立体测试页](https://raydeoliveira.github.io/glassweave/)上选择相同的格式。轮流遮住一只眼，左眼应看到 L，右眼应看到 R。
 
-[用现有的采集设备能给另一台电脑发送 F2 键吗？](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#zh-CN) · [小米或三星充电器换用 5 A 线能提高充电功率吗？](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#zh-CN)
+[用现有的采集设备能给另一台电脑发送 F2 键吗？](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#zh-CN/f2) · [小米或三星充电器换用 5 A 线能提高充电功率吗？](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#zh-CN)
 
 ## 在 Windows 上用 Scoop 试用
 

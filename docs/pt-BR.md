@@ -4,7 +4,7 @@
 
 No Windows, simule uma placa de captura ou confira o código G antes de imprimir. Se usar óculos 3D, escolha o mesmo formato na tela e no [teste de imagem](https://raydeoliveira.github.io/glassweave/). Cubra um olho de cada vez. Você deve ver L com o esquerdo e R com o direito.
 
-[Dá para apertar F2 com o seu equipamento de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#pt-BR) · [Vale a pena usar um cabo de 5 A com seu carregador Xiaomi ou Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR)
+[Dá para apertar F2 com o seu equipamento de captura?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html#pt-BR/f2) · [Vale a pena usar um cabo de 5 A com seu carregador Xiaomi ou Samsung?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR)
 
 ## Teste as ferramentas com o Scoop no Windows
 

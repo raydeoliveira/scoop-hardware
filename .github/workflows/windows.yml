@@ -32,7 +32,7 @@ jobs:
           $env:SCOOP = Join-Path $env:GITHUB_WORKSPACE 'tools'
           $scoop = "$env:SCOOP/apps/scoop/current/bin/scoop.ps1"
           $env:PATH = "$env:SCOOP/shims;$env:SCOOP/apps/scoop/current/bin;$env:PATH"
-          New-Item -ItemType Directory -Force "$env:SCOOP/buckets/ray" | Out-Null
+          New-Item -ItemType Directory -Force -Path "$env:SCOOP/shims","$env:SCOOP/cache","$env:SCOOP/buckets/ray" | Out-Null
           Copy-Item -Recurse packages/bucket "$env:SCOOP/buckets/ray/bucket"
           & $scoop install ray/uvcpipe ray/gcodeguard
           if ($LASTEXITCODE -ne 0) { throw "Scoop failed" }
@@ -55,6 +55,7 @@ jobs:
       - name: Install the pinned Microsoft package manager on this runner
         shell: powershell
         run: |
+          $ProgressPreference = 'SilentlyContinue'
           $base = 'https://github.com/microsoft/winget-cli/releases/download/v1.30.320'
           function Get-VerifiedAsset($name, $hash) {
             Invoke-WebRequest -UseBasicParsing "$base/$name" -OutFile $name

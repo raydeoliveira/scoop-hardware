@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Catalog guide for ar. Source: ar.md. -->
+<!-- Links use the same archives and checkout pages as the Markdown guide. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>اختبار بطاقة التقاط HDMI أو شاشة ثلاثية الأبعاد وفحص ملفات الطباعة · UVCpipe + GCodeGuard</title>
+<meta name="description" content="يمكنك محاكاة بطاقة التقاط على ويندوز أو فحص ملف G-code قبل الطباعة.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/docs/ar.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/docs/es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/docs/pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/docs/fr.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/docs/zh-CN.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/docs/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><a href="https://github.com/raydeoliveira/scoop-hardware" dir="ltr">Raymond de Oliveira &nbsp; / &nbsp; MCP</a><nav><a lang="en" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/">English</a> <a lang="es" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/docs/es.html">Español</a> <a lang="pt-BR" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/docs/pt-BR.html">Português (Brasil)</a> <a lang="fr" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/docs/fr.html">Français</a> <a lang="zh-CN" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/docs/zh-CN.html">简体中文</a></nav></header>
+<main>
+<section>
+<h1 id="اختبار-بطاقة-التقاط-hdmi-أو-شاشة-ثلاثية-الأبعاد-وفحص-ملفات-الطباعة">اختبار بطاقة التقاط HDMI أو شاشة ثلاثية الأبعاد وفحص ملفات الطباعة</h1>
+<p>يمكنك محاكاة بطاقة التقاط على ويندوز أو فحص ملف G-code قبل الطباعة. لاختبار النظارات ثلاثية الأبعاد، اختر التنسيق نفسه على الشاشة وفي <a href="https://raydeoliveira.github.io/glassweave/">صفحة الاختبار</a>. غطِّ كل عين على حدة. يفترض أن ترى الحرف L بالعين اليسرى والحرف R باليمنى.</p>
+<div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#ar">جرّب الأمثلة مجانًا في المتصفح</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
+</section>
+<h2 id="تجربة-الأدوات-على-ويندوز-باستخدام-scoop">تجربة الأدوات على ويندوز باستخدام Scoop</h2>
+<p>افتح PowerShell على جهاز يعمل بنظام ويندوز 64 بت ومثبّت عليه <a href="https://scoop.sh/">Scoop</a>. يمكنك تخطي أمر تثبيت الأداة التي لا تحتاج إليها.</p>
+<pre class="powershell"><code>scoop bucket add ray https://github.com/raydeoliveira/scoop-hardware
+scoop install ray/uvcpipe
+scoop install ray/gcodeguard</code></pre>
+<h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
+<pre class="powershell"><code>uvcpipe probe --sim --json
+uvcpipe view --sim --port 0</code></pre>
+<p>يعرض UVCpipe أجهزة افتراضية من بينها بطاقة التقاط HDMI متصلة عبر USB. افتح العنوان المحلي الذي يظهر في الطرفية لرؤية أشرطة الألوان. للإيقاف اضغط Ctrl+C. العرض والتقاط الصور مجانيان. لإرسال ضغطات المفاتيح وحركات الفأرة تحتاج إلى كابل CH9329 وترخيص <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c">UVCpipe Pro</a> بسعر 19 دولارًا أمريكيًا يُدفع مرة واحدة.</p>
+<h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
+<pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
+gcodeguard check $sample --machine ender3 --json</code></pre>
+<p>أُعد ملف المثال لطابعة MK4S. عند فحصه وفق حدود حركة طابعة Ender-3 سترى خطأ واحدًا وتحذيرين. يعني رمز الخروج 1 أن GCodeGuard اكتشف عدم التطابق. يبقى الملف على جهازك ولا يتصل البرنامج بالطابعة.</p>
+<h2 id="ربط-خدمة-بوكيل-الذكاء-الاصطناعي">ربط خدمة بوكيل الذكاء الاصطناعي</h2>
+<p>ثبّت الإضافة التي تحتاج إليها فقط. يضيف المثال حاسبة عرض النطاق الترددي إلى Claude Code أو Codex. في التطبيقات الأخرى انسخ الرابط من عمود HTTP واختر Streamable HTTP.</p>
+<p><strong>Codex</strong></p>
+<pre class="sh"><code>codex plugin marketplace add raydeoliveira/scoop-hardware
+codex plugin add spatial-mcp-worker@ray-hardware</code></pre>
+<p><strong>Claude Code</strong></p>
+<pre class="sh"><code>claude plugin marketplace add raydeoliveira/scoop-hardware
+claude plugin install spatial-mcp-worker@ray-hardware</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>تجربة مجانية</th>
+<th>HTTP</th>
+<th>سعر الطلب المدفوع بالدولار الأمريكي</th>
+<th>الترخيص</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/raydeoliveira/spatial-mcp-worker">حساب عرض نطاق HDMI أو USB-C</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/spatial-mcp-worker/.mcp.json"><code>spatial-mcp-worker</code></a></td>
+<td><code>https://spatial-mcp-worker.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://spatial-mcp-worker.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.01</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/rfbench">حساب نسبة الموجة الواقفة من المعاوقة</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/rfbench/.mcp.json"><code>rfbench</code></a></td>
+<td><code>https://rfbench-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://rfbench-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.02</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/flightmortem">تقدير المقاومة الداخلية لبطارية الطائرة المسيّرة</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/flightmortem/.mcp.json"><code>flightmortem</code></a></td>
+<td><code>https://flightmortem-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://flightmortem-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.015</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/qasmguard">فحص صياغة OpenQASM</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qasmguard/.mcp.json"><code>qasmguard</code></a></td>
+<td><code>https://qasmguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://qasmguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.02</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/qecguard">فحص نموذج أخطاء الكواشف في Stim</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qecguard/.mcp.json"><code>qecguard</code></a></td>
+<td><code>https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://qecguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.015</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9">Polar</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>اسأل الوكيل إن كان اتصال USB-C بأربعة مسارات HBR3 يكفي لنقل صورة بدقة 3840 × 1080 وتردد 60 هرتز. باستخدام القيم أدناه، تُظهر الحاسبة المجانية أن الإشارة تشغل 24.2٪ من السعة. يجب أن تدعم الشاشة هذا الوضع أيضًا.</p>
+<p><code>spatial_link_budget</code></p>
+<pre class="json"><code>{&quot;width&quot;:3840,&quot;height&quot;:1080,&quot;refresh_hz&quot;:60,&quot;link&quot;:&quot;usbc-4lane-hbr3&quot;}</code></pre>
+<p>تتلقى الخدمات عبر الإنترنت البيانات التي ترسلها. ابدأ ببيانات المثال. لا تتطلب الأدوات المجانية مفتاحًا. تحقّق من السعر قبل أي طلب مدفوع. استخدم ترخيص Polar يشمل الأداة أو وافق على المبلغ في تطبيق يدعم x402. احفظ المفتاح في إعدادات التطبيق السرية ضمن ترويسة <code>X-Polar-License-Key</code>. لا تتضمن الإضافات محفظة أو بيانات اعتماد.</p>
+<h2 id="إزالة-الأدوات-المثبّتة">إزالة الأدوات المثبّتة</h2>
+<pre class="powershell"><code>scoop uninstall uvcpipe
+scoop uninstall gcodeguard
+scoop bucket rm ray</code></pre>
+<p><strong>Codex</strong></p>
+<pre class="sh"><code>codex plugin remove spatial-mcp-worker@ray-hardware
+codex plugin marketplace remove ray-hardware</code></pre>
+<p><strong>Claude Code</strong></p>
+<pre class="sh"><code>claude plugin uninstall spatial-mcp-worker@ray-hardware
+claude plugin marketplace remove ray-hardware</code></pre>
+<h2 id="أدلة-أخرى">أدلة أخرى</h2>
+<p><a href="https://github.com/raydeoliveira/stereoweave">فيديو ثلاثي الأبعاد</a> · <a href="https://github.com/raydeoliveira/pdprobe">شواحن USB-C</a> · <a href="https://github.com/raydeoliveira/xrctl">نظارات ثلاثية الأبعاد</a></p>
+</main>
+<footer><a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/docs/ar.md">GitHub</a> &nbsp; / &nbsp; <a href="https://github.com/raydeoliveira/scoop-hardware/releases">ZIP</a></footer>
+</body>
+</html>

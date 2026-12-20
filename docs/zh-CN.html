@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Catalog guide for zh-CN. Source: zh-CN.md. -->
+<!-- Links use the same archives and checkout pages as the Markdown guide. -->
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<title>测试 HDMI 采集卡、3D 显示器和打印文件 · UVCpipe + GCodeGuard</title>
+<meta name="description" content="在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/docs/zh-CN.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/docs/es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/docs/pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/docs/fr.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/docs/zh-CN.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/docs/ar.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<header><a href="https://github.com/raydeoliveira/scoop-hardware" dir="ltr">Raymond de Oliveira &nbsp; / &nbsp; MCP</a><nav><a lang="en" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/">English</a> <a lang="es" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/docs/es.html">Español</a> <a lang="pt-BR" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/docs/pt-BR.html">Português (Brasil)</a> <a lang="fr" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/docs/fr.html">Français</a> <a lang="ar" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/docs/ar.html">العربية</a></nav></header>
+<main>
+<section>
+<h1 id="测试-hdmi-采集卡3d-显示器和打印文件">测试 HDMI 采集卡、3D 显示器和打印文件</h1>
+<p>在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。测试 3D 眼镜时，请在显示器和<a href="https://raydeoliveira.github.io/glassweave/">立体测试页</a>上选择相同的格式。轮流遮住一只眼，左眼应看到 L，右眼应看到 R。</p>
+<div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#zh-CN">在浏览器中免费试用示例</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
+</section>
+<h2 id="在-windows-上用-scoop-试用">在 Windows 上用 Scoop 试用</h2>
+<p>在已安装 <a href="https://scoop.sh/">Scoop</a> 的 64 位 Windows 电脑上打开 PowerShell。只需运行所需工具的安装命令。</p>
+<pre class="powershell"><code>scoop bucket add ray https://github.com/raydeoliveira/scoop-hardware
+scoop install ray/uvcpipe
+scoop install ray/gcodeguard</code></pre>
+<h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
+<pre class="powershell"><code>uvcpipe probe --sim --json
+uvcpipe view --sim --port 0</code></pre>
+<p>UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c">UVCpipe Pro</a> 许可证，买断价为 19 美元。</p>
+<h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
+<pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
+gcodeguard check $sample --machine ender3 --json</code></pre>
+<p>示例文件是为 MK4S 切片的。用 Ender-3 的行程范围检查时，GCodeGuard 会报告一个错误和两条警告。退出码 1 表示发现了不匹配。文件保留在本机，程序不会连接打印机。</p>
+<h2 id="为智能体接入一项服务">为智能体接入一项服务</h2>
+<p>按需安装插件。下面以在 Claude Code 或 Codex 中添加显示带宽计算器为例。使用其他客户端时，请复制 HTTP 栏中的地址，选择 Streamable HTTP。</p>
+<p><strong>Codex</strong></p>
+<pre class="sh"><code>codex plugin marketplace add raydeoliveira/scoop-hardware
+codex plugin add spatial-mcp-worker@ray-hardware</code></pre>
+<p><strong>Claude Code</strong></p>
+<pre class="sh"><code>claude plugin marketplace add raydeoliveira/scoop-hardware
+claude plugin install spatial-mcp-worker@ray-hardware</code></pre>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>免费功能</th>
+<th>HTTP</th>
+<th>每次付费调用的美元价格</th>
+<th>许可证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/raydeoliveira/spatial-mcp-worker">计算 HDMI 或 USB-C 带宽</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/spatial-mcp-worker/.mcp.json"><code>spatial-mcp-worker</code></a></td>
+<td><code>https://spatial-mcp-worker.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://spatial-mcp-worker.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.01</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/rfbench">根据阻抗计算电压驻波比</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/rfbench/.mcp.json"><code>rfbench</code></a></td>
+<td><code>https://rfbench-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://rfbench-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.02</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/flightmortem">估算无人机电池内阻</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/flightmortem/.mcp.json"><code>flightmortem</code></a></td>
+<td><code>https://flightmortem-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://flightmortem-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.015</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/qasmguard">检查 OpenQASM 语法</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qasmguard/.mcp.json"><code>qasmguard</code></a></td>
+<td><code>https://qasmguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://qasmguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.02</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj">Polar</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/raydeoliveira/qecguard">检查 Stim 探测器错误模型</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qecguard/.mcp.json"><code>qecguard</code></a></td>
+<td><code>https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
+<td><a href="https://qecguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.015</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9">Polar</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>可以问智能体，四通道 HBR3 USB-C 连接能否传输 3840 × 1080、60 Hz 的画面。用下列参数免费计算，结果显示带宽足够，占用率为 24.2%。显示器本身也必须支持该模式。</p>
+<p><code>spatial_link_budget</code></p>
+<pre class="json"><code>{&quot;width&quot;:3840,&quot;height&quot;:1080,&quot;refresh_hz&quot;:60,&quot;link&quot;:&quot;usbc-4lane-hbr3&quot;}</code></pre>
+<p>在线服务会收到你提交的数据。建议先用示例测试。免费功能无需密钥。付费调用前请核对当前价格，使用适用的 Polar 许可证，或在支持 x402 的客户端中确认金额。请将许可证密钥保存在客户端的机密请求头 <code>X-Polar-License-Key</code> 中。插件不含钱包或凭据。</p>
+<h2 id="卸载已安装的工具">卸载已安装的工具</h2>
+<pre class="powershell"><code>scoop uninstall uvcpipe
+scoop uninstall gcodeguard
+scoop bucket rm ray</code></pre>
+<p><strong>Codex</strong></p>
+<pre class="sh"><code>codex plugin remove spatial-mcp-worker@ray-hardware
+codex plugin marketplace remove ray-hardware</code></pre>
+<p><strong>Claude Code</strong></p>
+<pre class="sh"><code>claude plugin uninstall spatial-mcp-worker@ray-hardware
+claude plugin marketplace remove ray-hardware</code></pre>
+<h2 id="相关指南">相关指南</h2>
+<p><a href="https://github.com/raydeoliveira/stereoweave">3D 视频</a> · <a href="https://github.com/raydeoliveira/pdprobe">USB-C 充电器</a> · <a href="https://github.com/raydeoliveira/xrctl">3D 眼镜</a></p>
+</main>
+<footer><a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/docs/zh-CN.md">GitHub</a> &nbsp; / &nbsp; <a href="https://github.com/raydeoliveira/scoop-hardware/releases">ZIP</a></footer>
+</body>
+</html>

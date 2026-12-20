@@ -136,7 +136,8 @@ function render(i){
   get("glama").href="https://glama.ai/mcp/servers/raydeoliveira/"+sample.slug
   get("github").href="https://github.com/raydeoliveira/"+sample.slug
   get("prices").href=new URL("/.well-known/mcp/server-card.json",sample.url)
-  get("polar").href=sample.polar
+  const campaign = sample.slug === "spatial-mcp-worker" ? "spatial-bundle" : sample.slug
+  get("polar").href=sample.polar+"?utm_source=scoop&utm_medium=listing&utm_campaign="+campaign+"&utm_content=example&utm_term="+tag
 }
 function showResult(i,r){
   const value=[r.utilizationPct,r.vswr,r.max_sag_v,r.summary?.errors,r.numErrors][i]

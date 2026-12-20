@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-6IPqW0CNZ+mZ9N1Cm+E5xS+rIXL0KvRc/eYlvl3lVrs='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-pVRjqcDKsQn0JXhc06Nhj7X+BHoLBlAZMzG2JJ8Qc1c='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -114,7 +114,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <p id="pro">Compare cables and simulate a 9 V PPS request for free. Pro lets you send the request through a Power-Z KM003C meter to a charger that supports 9 V PPS.</p>
 <pre dir="ltr"><code>pdprobe trigger --device km003c --sim --voltage-mv 9000 --mode pps --dry-run --json</code></pre>
 <pre dir="ltr"><samp>"mode":"pps" … "applied":false</samp></pre>
-<a class="buy" id="buy" href="https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz">PDProbe Pro · US$29 once</a>
+<a class="buy" id="buy" href="https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=direct&amp;utm_medium=referral&amp;utm_campaign=pdprobe&amp;utm_content=checker&amp;utm_term=en">PDProbe Pro · US$29 once</a>
 </article>
 </div>
 </main>
@@ -144,15 +144,25 @@ const lang = byId("lang"), model = byId("model"), voltage = byId("mv")
 const translated = ["question","intro","charger","voltage","source","share","note","free","install","host","download","bench","pro","buy"]
 translations.en.push(...translated.map(id => byId(id).textContent))
 // Only a known listing label goes to checkout. Shared links stay free of query parameters.
-function checkoutQuery(){
+function checkoutQuery(language){
   const codes = new URLSearchParams(location.search).getAll("src")
-  const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown"]
+  const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
+    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory",
+    "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
     source = "glama"
-  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=pdprobe&utm_content=checker"
+  if(source === "direct" && document.referrer){
+    const hosts = new Map([["www.google.com","google"],["www.bing.com","bing"],["www.baidu.com","baidu"],
+      ["yandex.ru","yandex"],["duckduckgo.com","duckduckgo"],["search.yahoo.com","yahoo"],
+      ["search.naver.com","naver"],["search.brave.com","brave"],["chatgpt.com","chatgpt"],["www.perplexity.ai","perplexity"]])
+    try {source = hosts.get(new URL(document.referrer).hostname) ?? source}
+    catch { /* No recognized source. */ }
+  }
+  const tag = ["en","es","pt-BR","zh-CN","fr","ar"].includes(language) ? language : "en"
+  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=pdprobe&utm_content=checker&utm_term=" + tag
 }
-byId("buy").href += checkoutQuery()
+const checkoutBase = byId("buy").href.split("?")[0]
 const englishTitle = document.title
 for(const [sku,item] of Object.entries(labels))model.add(new Option(item.brand+" "+sku,sku))
 function start(){
@@ -177,6 +187,7 @@ function updateRow(id,rating,mode,units){
 function render(mv){
   const tag=lang.value,sku=model.value,item=labels[sku],words=translations[tag]
   document.documentElement.lang=tag
+  byId("buy").href = checkoutBase + checkoutQuery(tag)
   document.documentElement.dir=tag==="ar"?"rtl":"ltr"
   translated.forEach((id,i)=>{byId(id).textContent=words[i+5]})
   lang.setAttribute("aria-label",words[0])

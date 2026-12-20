@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-5xFqzztrf67ywrlQTZBArq/hqamJXsrdfq9CjGnIcM0='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-nnQYEK8E16vTIWdSXoIU/l+JZvAS9rmPC1eTBOOcF6w='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -182,13 +182,23 @@ const commands = {
   mouse: "uvcpipe mouse --rel 12,0 --sim --dry-run --json"
 }
 // Only a known listing label goes to checkout. Shared links stay free of query parameters.
-function checkoutQuery(){
+function checkoutQuery(language){
   const codes = new URLSearchParams(location.search).getAll("src")
-  const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown"]
+  const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
+    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory",
+    "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
     source = "glama"
-  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=uvcpipe&utm_content=checker"
+  if(source === "direct" && document.referrer){
+    const hosts = new Map([["www.google.com","google"],["www.bing.com","bing"],["www.baidu.com","baidu"],
+      ["yandex.ru","yandex"],["duckduckgo.com","duckduckgo"],["search.yahoo.com","yahoo"],
+      ["search.naver.com","naver"],["search.brave.com","brave"],["chatgpt.com","chatgpt"],["www.perplexity.ai","perplexity"]])
+    try {source = hosts.get(new URL(document.referrer).hostname) ?? source}
+    catch { /* No recognized source. */ }
+  }
+  const tag = ["en","es","pt-BR","zh-CN","fr","ar"].includes(language) ? language : "en"
+  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=uvcpipe&utm_content=checker&utm_term=" + tag
 }
 const englishTitle = document.title
 function render(){
@@ -214,7 +224,7 @@ function render(){
   byId("command").textContent = commands[task.value]
   byId("sample").textContent = view ? '"device_id":"sim-uvc-0"' : '"tx_packets_written":0,"tx_bytes":0'
   const buy = byId("buy")
-  if(ready)buy.href = "https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c" + checkoutQuery()
+  if(ready)buy.href = "https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c" + checkoutQuery(tag)
   else buy.removeAttribute("href")
   buy.hidden = byId("existing").hidden = !ready
   byId("guide").hidden = ready

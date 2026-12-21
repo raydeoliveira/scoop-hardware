@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Headless mini PC recovery. Two independent cable paths. -->
+<!-- Standalone guide. No software installation, device access or network calls. -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>モニターのないミニPCの起動画面をHDMIキャプチャーボードでノートPCに映す方法</title>
+<meta name="description" content="HDMIの映像とUSBキーボードの入力を別々に確認します。SSHが使えるようになる前の起動画面を映して、ミニPCの画面が真っ黒な原因を探ります。">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ja.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-fr.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ar.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;margin:auto;padding:clamp(18px,5vw,52px);background:#f6f7f0;color:#102b30;font:17px/1.55 system-ui,sans-serif}
+header,footer{font-size:.86rem;font-weight:650;color:#305d55;border-block-end:1px solid #b3c9c2;padding-bottom:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px}
+h2{margin-top:1.4em}
+figure{margin:26px 0;padding:clamp(16px,4vw,30px);border-radius:16px;background:#102b30;color:#f5ffe9}
+figcaption{color:#dafe61;font-weight:750}
+figure p{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.97rem}
+figure p:last-child{margin-bottom:0}
+b{padding:.6em .8em;border:1px solid #618885;border-radius:8px}
+span{color:#dafe61;font-size:1.4em}
+hr{border:0;border-top:1px solid #39605c;margin:20px 0}
+li{margin-bottom:.75em;padding-inline-start:.25em}
+a{color:#125c51;text-underline-offset:3px}
+footer{border:0;border-top:1px solid #b3c9c2;margin-top:32px;padding-top:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px;font-size:.93rem;line-height:1.5}
+nav a{padding:6px 0;text-decoration-thickness:1px}
+nav [aria-current]{color:#102b30;text-decoration:none;font-weight:800}
+a:focus-visible{outline:3px solid #bd5708;outline-offset:3px}
+:lang(ar) h1,:lang(ar) h2,:lang(ja) h1,:lang(ja) h2,:lang(zh) h1,:lang(zh) h2{letter-spacing:normal;line-height:1.4}
+b{overflow-wrap:anywhere}
+@media(max-width:720px){figure p{flex-direction:column;gap:1px}span{transform:rotate(90deg)}[dir=rtl] span{transform:rotate(-90deg)}b{width:100%}}
+@media print{nav{display:none}}
+@media print{body,figure,figcaption,span{color:black;background:white}figure{border:1px solid}}
+</style>
+</head>
+<body>
+<header>Raymond de Oliveira   /   自宅ラボの作業メモ
+<nav dir="ltr">
+<a lang="en" hreflang="en" href="mini-pc.html">English</a>
+<a lang="es" hreflang="es" href="mini-pc-es.html">Español</a>
+<a lang="pt-BR" hreflang="pt-BR" href="mini-pc-pt-BR.html">Português do Brasil</a>
+<a lang="fr" hreflang="fr" href="mini-pc-fr.html">Français</a>
+<a lang="ar" hreflang="ar" href="mini-pc-ar.html">العربية</a>
+<a lang="zh-CN" hreflang="zh-CN" href="mini-pc-zh-CN.html">简体中文</a>
+<a lang="ja" hreflang="ja" href="mini-pc-ja.html" aria-current="page">日本語</a>
+</nav>
+</header>
+<main>
+<h1>ミニPCの起動画面をノートPCに映すには</h1>
+<p>ミニPCを再起動して、もう立ち上がっているはずなのに、まだSSHで接続できません。ラックまでモニターを運ぶ前に、USB接続のHDMIキャプチャーボードを試してみてください。ノートPCではカメラとして扱えます。</p>
+<figure>
+<figcaption>起動画面を映す</figcaption>
+<p><b>ミニPC<br>HDMI出力</b><span>→</span><b>キャプチャーボード<br>HDMI入力</b><span>→</span><b>ノートPC<br>USBポート</b></p>
+<hr>
+<figcaption>設定画面に入るキーを押す</figcaption>
+<p><b>予備のUSBキーボード</b><span>→</span><b>ミニPCのUSBポート</b></p>
+</figure>
+<h2>まず映像を確認する</h2>
+<ol>
+<li>ミニPCからHDMIケーブルをキャプチャーボードの入力端子につなぎます。ボードはノートPCのUSBポートに接続します。ノートPCのHDMI端子は、ほとんどが映像出力専用です。</li>
+<li>映像の入力元を選べるカメラアプリを開きます。MacならQuickTime Playerを開き、「ファイル」→「新規ムービー収録」を選びます。収録ボタンの横にあるメニューからキャプチャーボードを選んでください。プレビューだけで十分です。</li>
+<li>再起動する前に、まず画面を見てください。ディスクのパスワード入力を待っているか、ドライブをチェックしているかもしれません。アップデートのインストール中なら、終わるまでそのまま待ちます。</li>
+</ol>
+<h2>F2キーを押しても反応しないのはなぜ？</h2>
+<p>ノートPCには映像が届きますが、内蔵キーボードの入力はミニPCに届きません。予備のキーボードをミニPCにつなぎ、起動時に画面に表示されるキーを押します。キーは機種によって異なります。画面の指示に一度応じるだけなら、ここまでで十分です。</p>
+<h2>まだ画面が真っ黒なら</h2>
+<p><strong>カメラが一覧に出てこない。</strong>カメラのアクセス許可を確認し、キャプチャーボードを使っているほかのアプリを閉じます。ノートPCのUSBポートに直接つないでみてください。機種によっては「USB Video」などの一般的な名前で表示されます。</p>
+<p><strong>カメラは一覧にあるのに映像が出ない。</strong>HDMIケーブルがキャプチャーボードの入力端子につながっているか確認します。映像が出ると分かっている別のHDMI機器でも試してみてください。OSの画面は映るのに起動直後の数秒が見えない場合は、次に再起動するときに先にプレビューを開いておきます。表示モードの切り替え時に信号を見失うボードもあります。</p>
+<p><strong>もう1台のキーボードを置く場所がない場合は？</strong>USBキーボードとして動作するプログラム可能な変換器を使えば、映像とは別の経路でミニPCにキー入力を送れます。<a href="uvcpipe.html?src=homelab#ja/f2">無料の配線チェック</a>で、CH9329を追加すると何ができるか、キャプチャーボードだけで足りるのはどんな場合かを確認できます。</p>
+</main>
+<footer>ここまでの手順には、手元のカメラアプリのプレビューと有線キーボードがあれば十分です。私が公開しているUVCpipeでは、CH9329変換ケーブルを使った操作を有料オプションとして提供しています。</footer>
+</body>
+</html>

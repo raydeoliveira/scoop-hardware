@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Headless mini PC recovery. Two independent cable paths. -->
+<!-- Standalone guide. No software installation, device access or network calls. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>عرض شاشة إقلاع كمبيوتر مصغّر بلا شاشة على حاسوب محمول ببطاقة التقاط HDMI</title>
+<meta name="description" content="افحص توصيلات فيديو HDMI ولوحة مفاتيح USB كلًّا على حدة. شاهد شاشة الإقلاع قبل بدء خدمة SSH وتتبّع سبب بقاء الشاشة سوداء.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ar.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-fr.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ar.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;margin:auto;padding:clamp(18px,5vw,52px);background:#f6f7f0;color:#102b30;font:17px/1.55 system-ui,sans-serif}
+header,footer{font-size:.86rem;font-weight:650;color:#305d55;border-block-end:1px solid #b3c9c2;padding-bottom:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px}
+h2{margin-top:1.4em}
+figure{margin:26px 0;padding:clamp(16px,4vw,30px);border-radius:16px;background:#102b30;color:#f5ffe9}
+figcaption{color:#dafe61;font-weight:750}
+figure p{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.97rem}
+figure p:last-child{margin-bottom:0}
+b{padding:.6em .8em;border:1px solid #618885;border-radius:8px}
+span{color:#dafe61;font-size:1.4em}
+hr{border:0;border-top:1px solid #39605c;margin:20px 0}
+li{margin-bottom:.75em;padding-inline-start:.25em}
+a{color:#125c51;text-underline-offset:3px}
+footer{border:0;border-top:1px solid #b3c9c2;margin-top:32px;padding-top:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px;font-size:.93rem;line-height:1.5}
+nav a{padding:6px 0;text-decoration-thickness:1px}
+nav [aria-current]{color:#102b30;text-decoration:none;font-weight:800}
+a:focus-visible{outline:3px solid #bd5708;outline-offset:3px}
+:lang(ar) h1,:lang(ar) h2,:lang(ja) h1,:lang(ja) h2,:lang(zh) h1,:lang(zh) h2{letter-spacing:normal;line-height:1.4}
+b{overflow-wrap:anywhere}
+@media(max-width:720px){figure p{flex-direction:column;gap:1px}span{transform:rotate(90deg)}[dir=rtl] span{transform:rotate(-90deg)}b{width:100%}}
+@media print{nav{display:none}}
+@media print{body,figure,figcaption,span{color:black;background:white}figure{border:1px solid}}
+</style>
+</head>
+<body>
+<header>Raymond de Oliveira   /   من دفتر المختبر المنزلي
+<nav dir="ltr">
+<a lang="en" hreflang="en" href="mini-pc.html">English</a>
+<a lang="es" hreflang="es" href="mini-pc-es.html">Español</a>
+<a lang="pt-BR" hreflang="pt-BR" href="mini-pc-pt-BR.html">Português do Brasil</a>
+<a lang="fr" hreflang="fr" href="mini-pc-fr.html">Français</a>
+<a lang="ar" hreflang="ar" href="mini-pc-ar.html" aria-current="page">العربية</a>
+<a lang="zh-CN" hreflang="zh-CN" href="mini-pc-zh-CN.html">简体中文</a>
+<a lang="ja" hreflang="ja" href="mini-pc-ja.html">日本語</a>
+</nav>
+</header>
+<main>
+<h1>كيف تعرض شاشة إقلاع الكمبيوتر المصغّر على حاسوبك المحمول؟</h1>
+<p>أعدت تشغيل الكمبيوتر المصغّر وكان من المفترض أن يعود إلى العمل، لكن الاتصال به لا يزال متعذرًا عبر SSH. قبل أن تنقل شاشة إلى خزانة الأجهزة، جرّب بطاقة التقاط HDMI تتصل بمنفذ USB. يستطيع حاسوبك المحمول استخدامها ككاميرا.</p>
+<figure>
+<figcaption>لعرض شاشة الإقلاع</figcaption>
+<p><b>الكمبيوتر المصغّر<br>مخرج HDMI</b><span>←</span><b>بطاقة الالتقاط<br>مدخل HDMI</b><span>←</span><b>الحاسوب المحمول<br>منفذ USB</b></p>
+<hr>
+<figcaption>للضغط على مفتاح الدخول إلى الإعدادات</figcaption>
+<p><b>لوحة مفاتيح USB احتياطية</b><span>←</span><b>منفذ USB في الكمبيوتر المصغّر</b></p>
+</figure>
+<h2>تأكّد أولًا من ظهور الصورة</h2>
+<ol>
+<li>صِل كابل HDMI من الكمبيوتر المصغّر إلى مدخل بطاقة الالتقاط. ثم صِل البطاقة بمنفذ USB في الحاسوب المحمول. في معظم الحواسيب المحمولة، يقتصر دور منفذ HDMI على إخراج الفيديو.</li>
+<li>افتح تطبيق كاميرا يتيح لك اختيار مصدر الفيديو. على جهاز Mac، افتح QuickTime Player واختر «تسجيل فيلم جديد» من قائمة «ملف». حدّد بطاقة الالتقاط من القائمة بجوار زر التسجيل. تكفي المعاينة.</li>
+<li>انظر إلى الشاشة قبل إعادة تشغيل أي جهاز. قد يكون الكمبيوتر بانتظار كلمة سر القرص أو بصدد فحص أحد الأقراص أو تثبيت تحديث. إذا كان التحديث جاريًا، فدعه يكتمل.</li>
+</ol>
+<h2>لماذا لا يعمل مفتاح F2؟</h2>
+<p>يتلقّى الحاسوب المحمول الفيديو، لكن لوحة مفاتيحه تظلّ تتحكم فيه وحده. صِل لوحة مفاتيح احتياطية بالكمبيوتر المصغّر واضغط على المفتاح الذي يظهر عند الإقلاع. يختلف المفتاح من طراز إلى آخر. إذا كنت تحتاج فقط إلى الرد على رسالة واحدة على الشاشة، يمكنك الاكتفاء بذلك.</p>
+<h2>هل ما زالت الشاشة سوداء؟</h2>
+<p><strong>الكاميرا لا تظهر في القائمة.</strong> راجع أذونات الكاميرا وأغلق أي تطبيق آخر يستخدم البطاقة. جرّب توصيلها مباشرة بمنفذ USB في الحاسوب المحمول. قد تظهر بعض البطاقات باسم عام مثل USB Video.</p>
+<p><strong>الكاميرا في القائمة لكن الصورة لا تظهر.</strong> تأكّد من توصيل كابل HDMI بمدخل البطاقة. جرّب مصدر HDMI آخر سبق أن تأكّدت من ظهور صورته. إذا ظهر نظام التشغيل وفاتتك الثواني الأولى، فافتح المعاينة قبل موعد إعادة التشغيل التالي. تفقد بعض البطاقات الإشارة عند تغيّر وضع العرض.</p>
+<p><strong>لا توجد مساحة للوحة مفاتيح ثانية؟</strong> يمكن لمحوّل قابل للبرمجة يحاكي لوحة مفاتيح USB أن يرسل ضغطات المفاتيح إلى الكمبيوتر المصغّر عبر وصلة منفصلة. يوضّح لك <a href="uvcpipe.html?src=homelab#ar/f2">فحص التوصيلات المجاني</a> ما يضيفه محوّل CH9329 ومتى تكفي بطاقة الالتقاط وحدها.</p>
+</main>
+<footer>تكفيك معاينة الكاميرا على الحاسوب المحمول ولوحة مفاتيح سلكية لاتّباع هذا الدليل. أنشر برنامج UVCpipe، وفيه ميزة اختيارية مدفوعة تتيح التحكم في الكمبيوتر عبر محوّل CH9329.</footer>
+</body>
+</html>

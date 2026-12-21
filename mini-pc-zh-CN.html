@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Headless mini PC recovery. Two independent cable paths. -->
+<!-- Standalone guide. No software installation, device access or network calls. -->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>迷你主机没接显示器？用 HDMI 采集卡在笔记本上看开机画面</title>
+<meta name="description" content="分别检查 HDMI 视频和 USB 键盘的接线。在 SSH 服务启动前查看迷你主机的开机画面，排查黑屏原因。">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-fr.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ar.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;margin:auto;padding:clamp(18px,5vw,52px);background:#f6f7f0;color:#102b30;font:17px/1.55 system-ui,sans-serif}
+header,footer{font-size:.86rem;font-weight:650;color:#305d55;border-block-end:1px solid #b3c9c2;padding-bottom:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px}
+h2{margin-top:1.4em}
+figure{margin:26px 0;padding:clamp(16px,4vw,30px);border-radius:16px;background:#102b30;color:#f5ffe9}
+figcaption{color:#dafe61;font-weight:750}
+figure p{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.97rem}
+figure p:last-child{margin-bottom:0}
+b{padding:.6em .8em;border:1px solid #618885;border-radius:8px}
+span{color:#dafe61;font-size:1.4em}
+hr{border:0;border-top:1px solid #39605c;margin:20px 0}
+li{margin-bottom:.75em;padding-inline-start:.25em}
+a{color:#125c51;text-underline-offset:3px}
+footer{border:0;border-top:1px solid #b3c9c2;margin-top:32px;padding-top:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px;font-size:.93rem;line-height:1.5}
+nav a{padding:6px 0;text-decoration-thickness:1px}
+nav [aria-current]{color:#102b30;text-decoration:none;font-weight:800}
+a:focus-visible{outline:3px solid #bd5708;outline-offset:3px}
+:lang(ar) h1,:lang(ar) h2,:lang(ja) h1,:lang(ja) h2,:lang(zh) h1,:lang(zh) h2{letter-spacing:normal;line-height:1.4}
+b{overflow-wrap:anywhere}
+@media(max-width:720px){figure p{flex-direction:column;gap:1px}span{transform:rotate(90deg)}[dir=rtl] span{transform:rotate(-90deg)}b{width:100%}}
+@media print{nav{display:none}}
+@media print{body,figure,figcaption,span{color:black;background:white}figure{border:1px solid}}
+</style>
+</head>
+<body>
+<header>Raymond de Oliveira   /   家庭实验室笔记
+<nav dir="ltr">
+<a lang="en" hreflang="en" href="mini-pc.html">English</a>
+<a lang="es" hreflang="es" href="mini-pc-es.html">Español</a>
+<a lang="pt-BR" hreflang="pt-BR" href="mini-pc-pt-BR.html">Português do Brasil</a>
+<a lang="fr" hreflang="fr" href="mini-pc-fr.html">Français</a>
+<a lang="ar" hreflang="ar" href="mini-pc-ar.html">العربية</a>
+<a lang="zh-CN" hreflang="zh-CN" href="mini-pc-zh-CN.html" aria-current="page">简体中文</a>
+<a lang="ja" hreflang="ja" href="mini-pc-ja.html">日本語</a>
+</nav>
+</header>
+<main>
+<h1>在笔记本上查看迷你主机的开机画面</h1>
+<p>迷你主机重启后，按说已经恢复运行了，可 SSH 还是连不上。先别急着把显示器搬到机架旁，试试 USB 接口的 HDMI 采集卡。笔记本可以把它当作摄像头来用。</p>
+<figure>
+<figcaption>查看开机画面</figcaption>
+<p><b>迷你主机<br>HDMI 输出</b><span>→</span><b>采集卡<br>HDMI 输入</b><span>→</span><b>笔记本<br>USB 接口</b></p>
+<hr>
+<figcaption>按键进入设置界面</figcaption>
+<p><b>备用 USB 键盘</b><span>→</span><b>迷你主机的 USB 接口</b></p>
+</figure>
+<h2>先让画面显示出来</h2>
+<ol>
+<li>用 HDMI 线把迷你主机接到采集卡的输入端，再把采集卡插到笔记本的 USB 接口上。大多数笔记本的 HDMI 接口只能输出视频。</li>
+<li>打开可以选择视频来源的相机应用。在 Mac 上，打开 QuickTime Player，选取“文件”→“新建影片录制”，再从录制按钮旁的菜单中选择采集卡。看预览就够了。</li>
+<li>重启任何设备之前，先看看屏幕上显示了什么。主机可能在等你输入磁盘密码，也可能正在检查磁盘或安装更新。如果正在更新，请等它完成。</li>
+</ol>
+<h2>按 F2 为什么没反应？</h2>
+<p>笔记本收到了视频，但它的键盘控制的还是笔记本。把备用键盘接到迷你主机上，按开机画面提示的键。不同机型用的键可能不同。如果只需回应一次提示，做到这一步就够了。</p>
+<h2>还是黑屏？</h2>
+<p><strong>列表中没有摄像头。</strong>检查摄像头权限，关闭其他占用采集卡的应用。试试把采集卡直接插到笔记本的 USB 接口上。有些采集卡显示的是 USB Video 之类的通用名称。</p>
+<p><strong>摄像头在列表里，但没有画面。</strong>确认 HDMI 线接在采集卡的输入端。换一个确定能正常输出画面的 HDMI 信号源试试。如果能看到操作系统的界面，却看不到开机最初几秒的画面，下次计划重启时先打开预览。有些采集卡会在显示模式切换时丢失信号。</p>
+<p><strong>放不下第二个键盘？</strong>可编程 USB 键盘模拟器可以通过单独的线路把按键输入传给迷你主机。用这个<a href="uvcpipe.html?src=homelab#zh-CN/f2">免费接线检查工具</a>看看 CH9329 能多做什么，以及什么时候只用采集卡就够了。</p>
+</main>
+<footer>按本指南操作，只需在本机预览摄像头画面，再接一个有线键盘。我发布的 UVCpipe 另有一项可选的付费功能，可以通过 CH9329 转接器控制另一台电脑。</footer>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Headless mini PC recovery. Two independent cable paths. -->
+<!-- Standalone guide. No software installation, device access or network calls. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>Voir le démarrage d’un mini PC sans écran sur un portable avec une carte de capture HDMI</title>
+<meta name="description" content="Vérifiez séparément la vidéo HDMI et le clavier USB. Voyez ce qui se passe avant le démarrage de SSH et cherchez pourquoi l’écran du mini PC reste noir.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-fr.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-fr.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ar.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;margin:auto;padding:clamp(18px,5vw,52px);background:#f6f7f0;color:#102b30;font:17px/1.55 system-ui,sans-serif}
+header,footer{font-size:.86rem;font-weight:650;color:#305d55;border-block-end:1px solid #b3c9c2;padding-bottom:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px}
+h2{margin-top:1.4em}
+figure{margin:26px 0;padding:clamp(16px,4vw,30px);border-radius:16px;background:#102b30;color:#f5ffe9}
+figcaption{color:#dafe61;font-weight:750}
+figure p{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.97rem}
+figure p:last-child{margin-bottom:0}
+b{padding:.6em .8em;border:1px solid #618885;border-radius:8px}
+span{color:#dafe61;font-size:1.4em}
+hr{border:0;border-top:1px solid #39605c;margin:20px 0}
+li{margin-bottom:.75em;padding-inline-start:.25em}
+a{color:#125c51;text-underline-offset:3px}
+footer{border:0;border-top:1px solid #b3c9c2;margin-top:32px;padding-top:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px;font-size:.93rem;line-height:1.5}
+nav a{padding:6px 0;text-decoration-thickness:1px}
+nav [aria-current]{color:#102b30;text-decoration:none;font-weight:800}
+a:focus-visible{outline:3px solid #bd5708;outline-offset:3px}
+:lang(ar) h1,:lang(ar) h2,:lang(ja) h1,:lang(ja) h2,:lang(zh) h1,:lang(zh) h2{letter-spacing:normal;line-height:1.4}
+b{overflow-wrap:anywhere}
+@media(max-width:720px){figure p{flex-direction:column;gap:1px}span{transform:rotate(90deg)}[dir=rtl] span{transform:rotate(-90deg)}b{width:100%}}
+@media print{nav{display:none}}
+@media print{body,figure,figcaption,span{color:black;background:white}figure{border:1px solid}}
+</style>
+</head>
+<body>
+<header>Raymond de Oliveira   /   Carnet du labo à la maison
+<nav dir="ltr">
+<a lang="en" hreflang="en" href="mini-pc.html">English</a>
+<a lang="es" hreflang="es" href="mini-pc-es.html">Español</a>
+<a lang="pt-BR" hreflang="pt-BR" href="mini-pc-pt-BR.html">Português do Brasil</a>
+<a lang="fr" hreflang="fr" href="mini-pc-fr.html" aria-current="page">Français</a>
+<a lang="ar" hreflang="ar" href="mini-pc-ar.html">العربية</a>
+<a lang="zh-CN" hreflang="zh-CN" href="mini-pc-zh-CN.html">简体中文</a>
+<a lang="ja" hreflang="ja" href="mini-pc-ja.html">日本語</a>
+</nav>
+</header>
+<main>
+<h1>Voir l’écran de démarrage d’un mini PC sur votre portable</h1>
+<p>Vous avez redémarré le mini PC. Il devrait être de nouveau accessible, mais la connexion SSH ne passe toujours pas. Avant de transporter un écran jusqu’à la baie, essayez une carte de capture HDMI sur USB. Votre portable peut l’utiliser comme caméra.</p>
+<figure>
+<figcaption>Pour voir l’écran de démarrage</figcaption>
+<p><b>Mini PC<br>Sortie HDMI</b><span>→</span><b>Carte de capture<br>Entrée HDMI</b><span>→</span><b>Portable<br>Port USB</b></p>
+<hr>
+<figcaption>Pour appuyer sur la touche de configuration</figcaption>
+<p><b>Clavier USB de secours</b><span>→</span><b>Port USB du mini PC</b></p>
+</figure>
+<h2>Cherchez d’abord à obtenir une image</h2>
+<ol>
+<li>Reliez le mini PC à l’entrée de la carte de capture avec un câble HDMI. Branchez la carte sur le portable en USB. Sur la plupart des portables, le port HDMI sert uniquement de sortie vidéo.</li>
+<li>Ouvrez une application de caméra qui permet de choisir la source. Sur Mac, ouvrez QuickTime Player et choisissez Fichier → Nouvel enregistrement vidéo. Sélectionnez la carte dans le menu à côté du bouton d’enregistrement. L’aperçu suffit.</li>
+<li>Regardez l’écran avant de redémarrer quoi que ce soit. Le mini PC attend peut-être le mot de passe du disque, vérifie un lecteur ou installe une mise à jour. Si une mise à jour est en cours, laissez-la se terminer.</li>
+</ol>
+<h2>Pourquoi la touche F2 ne fonctionne-t-elle pas ?</h2>
+<p>Le portable reçoit la vidéo, mais son clavier commande toujours le portable. Branchez un clavier de secours sur le mini PC et appuyez sur la touche indiquée au démarrage. Elle varie selon le modèle. Si vous aviez juste besoin de répondre à une invite, vous pouvez vous arrêter là.</p>
+<h2>L’écran reste noir ?</h2>
+<p><strong>La caméra ne figure pas dans la liste.</strong> Vérifiez les autorisations d’accès à la caméra et fermez les autres applications qui utilisent la carte. Essayez de brancher la carte directement sur un port USB du portable. Certaines cartes portent un nom générique comme USB Video.</p>
+<p><strong>La caméra apparaît, mais l’écran reste noir.</strong> Vérifiez que le câble HDMI arrive bien sur l’entrée de la carte. Essayez une autre source HDMI dont vous avez déjà vérifié l’image. Si vous voyez le système d’exploitation mais manquez les premières secondes, ouvrez l’aperçu avant le prochain redémarrage prévu. Certaines cartes perdent le signal au changement de mode vidéo.</p>
+<p><strong>Pas de place pour un deuxième clavier ?</strong> Un adaptateur programmable qui émule un clavier USB transmet les frappes au mini PC par une liaison séparée. Cette <a href="uvcpipe.html?src=homelab#fr/f2">vérification gratuite du câblage</a> explique à quoi sert le CH9329 et quand la carte de capture suffit.</p>
+</main>
+<footer>Pour suivre ce guide, il suffit de l’aperçu de la caméra sur le portable et d’un clavier filaire. Je publie UVCpipe, qui propose en option payante le contrôle via un adaptateur CH9329.</footer>
+</body>
+</html>

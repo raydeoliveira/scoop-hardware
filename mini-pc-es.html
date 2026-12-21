@@ -1,0 +1,86 @@
+<!doctype html>
+<!-- Headless mini PC recovery. Two independent cable paths. -->
+<!-- Standalone guide. No software installation, device access or network calls. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'">
+<title>Cómo ver el arranque de un mini PC sin monitor en tu portátil con una capturadora HDMI</title>
+<meta name="description" content="Comprueba por separado el vídeo por HDMI y el teclado USB. Aprende a ver el arranque antes de que responda SSH y a averiguar por qué la pantalla sigue en negro.">
+<link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-es.html">
+<link rel="alternate" hreflang="en" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<link rel="alternate" hreflang="es" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-es.html">
+<link rel="alternate" hreflang="pt-BR" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-pt-BR.html">
+<link rel="alternate" hreflang="fr" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-fr.html">
+<link rel="alternate" hreflang="ar" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ar.html">
+<link rel="alternate" hreflang="zh-CN" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">
+<link rel="alternate" hreflang="ja" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">
+<style>
+*{box-sizing:border-box}
+body{max-width:860px;margin:auto;padding:clamp(18px,5vw,52px);background:#f6f7f0;color:#102b30;font:17px/1.55 system-ui,sans-serif}
+header,footer{font-size:.86rem;font-weight:650;color:#305d55;border-block-end:1px solid #b3c9c2;padding-bottom:12px}
+h1,h2{letter-spacing:-.04em;line-height:1.09;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,3.3rem);margin-bottom:16px}
+h2{margin-top:1.4em}
+figure{margin:26px 0;padding:clamp(16px,4vw,30px);border-radius:16px;background:#102b30;color:#f5ffe9}
+figcaption{color:#dafe61;font-weight:750}
+figure p{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:center;font-size:.97rem}
+figure p:last-child{margin-bottom:0}
+b{padding:.6em .8em;border:1px solid #618885;border-radius:8px}
+span{color:#dafe61;font-size:1.4em}
+hr{border:0;border-top:1px solid #39605c;margin:20px 0}
+li{margin-bottom:.75em;padding-inline-start:.25em}
+a{color:#125c51;text-underline-offset:3px}
+footer{border:0;border-top:1px solid #b3c9c2;margin-top:32px;padding-top:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px;font-size:.93rem;line-height:1.5}
+nav a{padding:6px 0;text-decoration-thickness:1px}
+nav [aria-current]{color:#102b30;text-decoration:none;font-weight:800}
+a:focus-visible{outline:3px solid #bd5708;outline-offset:3px}
+:lang(ar) h1,:lang(ar) h2,:lang(ja) h1,:lang(ja) h2,:lang(zh) h1,:lang(zh) h2{letter-spacing:normal;line-height:1.4}
+b{overflow-wrap:anywhere}
+@media(max-width:720px){figure p{flex-direction:column;gap:1px}span{transform:rotate(90deg)}[dir=rtl] span{transform:rotate(-90deg)}b{width:100%}}
+@media print{nav{display:none}}
+@media print{body,figure,figcaption,span{color:black;background:white}figure{border:1px solid}}
+</style>
+</head>
+<body>
+<header>Raymond de Oliveira   /   Notas del laboratorio en casa
+<nav dir="ltr">
+<a lang="en" hreflang="en" href="mini-pc.html">English</a>
+<a lang="es" hreflang="es" href="mini-pc-es.html" aria-current="page">Español</a>
+<a lang="pt-BR" hreflang="pt-BR" href="mini-pc-pt-BR.html">Português do Brasil</a>
+<a lang="fr" hreflang="fr" href="mini-pc-fr.html">Français</a>
+<a lang="ar" hreflang="ar" href="mini-pc-ar.html">العربية</a>
+<a lang="zh-CN" hreflang="zh-CN" href="mini-pc-zh-CN.html">简体中文</a>
+<a lang="ja" hreflang="ja" href="mini-pc-ja.html">日本語</a>
+</nav>
+</header>
+<main>
+<h1>Cómo ver en tu portátil el arranque de un mini PC</h1>
+<p>Reiniciaste el mini PC y ya debería estar funcionando, pero sigues sin poder conectarte por SSH. Antes de llevar un monitor al rack, prueba una capturadora HDMI por USB. El portátil puede usarla como cámara.</p>
+<figure>
+<figcaption>Para ver la pantalla de arranque</figcaption>
+<p><b>Mini PC<br>Salida HDMI</b><span>→</span><b>Capturadora<br>Entrada HDMI</b><span>→</span><b>Portátil<br>Puerto USB</b></p>
+<hr>
+<figcaption>Para pulsar la tecla de configuración</figcaption>
+<p><b>Teclado USB de repuesto</b><span>→</span><b>Puerto USB del mini PC</b></p>
+</figure>
+<h2>Primero, busca la imagen</h2>
+<ol>
+<li>Conecta un cable HDMI desde el mini PC a la entrada de la capturadora. Conecta la capturadora al portátil por USB. En la mayoría de los portátiles, el puerto HDMI solo sirve como salida de vídeo.</li>
+<li>Abre una aplicación de cámara que te permita elegir la fuente. En un Mac, abre QuickTime Player y elige Archivo → Nueva grabación de vídeo. Selecciona la capturadora en el menú junto al botón de grabación. Basta con la vista previa.</li>
+<li>Mira la pantalla antes de reiniciar nada. Puede que el equipo espere la contraseña del disco, esté comprobando una unidad o esté instalando una actualización. Si hay una actualización en curso, deja que termine.</li>
+</ol>
+<h2>¿Por qué no funciona F2?</h2>
+<p>El portátil recibe el vídeo, pero lo que escribes en su teclado se queda en el portátil. Conecta otro teclado al mini PC y pulsa la tecla que aparece al arrancar. Varía según el modelo. Si solo necesitabas responder a un aviso, ya está.</p>
+<h2>¿La pantalla sigue en negro?</h2>
+<p><strong>La cámara no aparece en la lista.</strong> Revisa los permisos de la cámara y cierra cualquier otra aplicación que use la capturadora. Prueba a conectarla directamente a un puerto USB del portátil. Algunas aparecen con un nombre genérico como USB Video.</p>
+<p><strong>La cámara aparece, pero no hay imagen.</strong> Comprueba que el cable HDMI esté conectado a la entrada de la capturadora. Prueba otra fuente HDMI que sepas que da imagen. Si ves el sistema operativo pero te pierdes los primeros segundos, abre la vista previa antes del próximo reinicio previsto. Algunas capturadoras pierden la señal cuando cambia el modo de vídeo.</p>
+<p><strong>¿No tienes sitio para otro teclado?</strong> Un adaptador programable que emula un teclado USB permite enviar pulsaciones al mini PC por una conexión independiente. Esta <a href="uvcpipe.html?src=homelab#es/f2">comprobación gratuita del cableado</a> explica qué aporta un CH9329 y cuándo basta con la capturadora.</p>
+</main>
+<footer>Para seguir esta guía basta con la vista previa de la cámara en el portátil y un teclado con cable. Soy el autor de UVCpipe, que ofrece como opción de pago el control mediante un adaptador CH9329.</footer>
+</body>
+</html>

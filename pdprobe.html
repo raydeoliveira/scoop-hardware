@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-uMHpvW0k2vB4KF2WzPkLV8STGQMUcd0x5Bc2HqT/OlA='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-bhkTkDnbkirds3KAzhFi0vwwr8kUT4VtyQZ9V5fiuiA='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -27,7 +27,7 @@ section>div{padding:clamp(22px,3.4vw,40px)}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(29px,4vw,43px);line-height:1.1;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:23px;line-height:1.25}
-:lang(ar) h1,:lang(ar) h2{line-height:1.45;letter-spacing:0}
+:lang(ar) h1,:lang(ar) h2,:lang(ja) h1,:lang(ja) h2{line-height:1.45;letter-spacing:0}
 p{margin-top:12px;color:#425f60}
 section p,label span{color:#c1d9d7}
 .controls{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(90px,1fr);gap:12px;margin-top:21px}
@@ -61,11 +61,12 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 </head>
 <body>
 <header>
-<a dir="ltr" href="./">Raymond de Oliveira &nbsp; / &nbsp; PDProbe</a>
+<a id="home" dir="ltr" href="./">Raymond de Oliveira &nbsp; / &nbsp; PDProbe</a>
 <select id="lang" aria-label="Language" hidden>
 <option lang="en" value="en">English</option><option lang="es" value="es">Español</option>
 <option lang="pt-BR" value="pt-BR">Português (Brasil)</option><option lang="fr" value="fr">Français</option>
 <option lang="ar" value="ar">العربية</option><option lang="zh-CN" value="zh-CN">简体中文</option>
+<option lang="ja" value="ja">日本語</option>
 </select>
 </header>
 <main>
@@ -137,14 +138,15 @@ const translations = {
   "pt-BR":["Idioma","Só USB-C","Fixo","Normal","Link copiado","Vale a pena usar um cabo USB-C de 5 A?","Escolha um carregador Xiaomi ou Samsung e uma tensão. Compare a potência máxima de cada cabo.","Carregador","Tensão","Ficha do fabricante","Copiar link","Os valores vêm da etiqueta do carregador. A potência real depende do aparelho, do cabo e do protocolo. A página funciona offline e não acessa seu equipamento.","Confira no computador","Faça a mesma comparação de graça no Mac com chip da Apple ou no Linux x86-64.","Para saber o que o computador negociou, execute","Baixar grátis","Trabalha com testes de bancada?","Compare cabos e simule um pedido de 9 V via PPS de graça. Com o Pro, você pode usar o medidor Power-Z KM003C para enviar o pedido a um carregador que aceite 9 V via PPS.","PDProbe Pro · US$ 29 em pagamento único"],
   "fr":["Langue","USB-C seul","Fixe","Standard","Lien copié","Un câble USB-C de 5 A serait-il utile ?","Choisissez un chargeur Xiaomi ou Samsung et une tension. Comparez la puissance maximale de chaque câble.","Chargeur","Tension","Fiche du fabricant","Copier le lien","Le calcul reprend les valeurs de l’étiquette. La puissance réelle dépend de l’appareil, du câble et du protocole. Cette page fonctionne hors ligne, sans accéder au matériel.","Vérifiez sur votre ordinateur","Refaites le calcul gratuitement sur un Mac avec puce Apple ou un PC sous Linux x86-64.","Pour consulter le contrat négocié par votre ordinateur, lancez","Télécharger gratuitement","Vous utilisez un banc d’essai ?","La comparaison des câbles et la simulation d’une demande PPS de 9 V sont gratuites. Avec Pro, vous pouvez utiliser un testeur Power-Z KM003C pour envoyer la demande à un chargeur qui prend en charge le PPS à 9 V.","PDProbe Pro · 29 USD en un seul paiement"],
   "ar":["اللغة","USB-C فقط","ثابت","عادي","نُسخ الرابط","هل يفيدك كابل USB-C بتيار 5 أمبير؟","اختر شاحن شاومي أو سامسونج وحدد الجهد. قارن القدرة القصوى مع كل كابل.","الشاحن","الجهد","مواصفات الشركة المصنّعة","نسخ الرابط","يعتمد الحساب على ملصق الشاحن. وتتوقف قدرة الشحن الفعلية على الجهاز والكابل والبروتوكول. تعمل هذه الصفحة دون اتصال ولا تقرأ بيانات أجهزتك.","جرّب على حاسوبك","أجرِ المقارنة مجانًا على جهاز Mac بمعالج Apple أو حاسوب يعمل بنظام Linux x86-64.","لمعرفة ما اتفق عليه الحاسوب والشاحن، شغّل الأمر التالي","تنزيل مجاني","هل تختبر الشواحن في المختبر؟","يمكنك مقارنة الكابلات ومحاكاة طلب جهد 9 فولت عبر PPS مجانًا. تتيح لك نسخة Pro إرسال الطلب عبر جهاز القياس Power-Z KM003C إلى شاحن يدعم PPS بجهد 9 فولت.","PDProbe Pro · 29 دولارًا أمريكيًا دفعة واحدة"],
-  "zh-CN":["语言","仅用 USB-C","固定电压","普通","已复制链接","换用 5 A USB‑C 线有用吗？","选择小米或三星充电器及输出电压，比较两种线材的功率上限。","充电器","电压","厂商规格","复制链接","计算依据是充电器铭牌上的参数。实际充电功率取决于设备、线材和协议。此页面可离线使用，不会读取硬件数据。","在电脑上验证","在搭载 Apple 芯片的 Mac 或 x86-64 Linux 电脑上免费进行同样的比较。","查看电脑与充电器协商的供电参数，请运行以下命令。","免费下载命令行工具","在测试台上使用？","比较线材和模拟 9 V PPS 请求都免费。使用 Pro 版，你可以通过 Power-Z KM003C 测试仪向支持 9 V PPS 的充电器发送这条请求。","PDProbe Pro · 一次性支付 29 美元"]
+  "zh-CN":["语言","仅用 USB-C","固定电压","普通","已复制链接","换用 5 A USB‑C 线有用吗？","选择小米或三星充电器及输出电压，比较两种线材的功率上限。","充电器","电压","厂商规格","复制链接","计算依据是充电器铭牌上的参数。实际充电功率取决于设备、线材和协议。此页面可离线使用，不会读取硬件数据。","在电脑上验证","在搭载 Apple 芯片的 Mac 或 x86-64 Linux 电脑上免费进行同样的比较。","查看电脑与充电器协商的供电参数，请运行以下命令。","免费下载命令行工具","在测试台上使用？","比较线材和模拟 9 V PPS 请求都免费。使用 Pro 版，你可以通过 Power-Z KM003C 测试仪向支持 9 V PPS 的充电器发送这条请求。","PDProbe Pro · 一次性支付 29 美元"],
+  "ja":["言語","USB-Cのみ","固定電圧","標準","コピーしました","5 AのUSB-Cケーブルに替えると出力は上がる？","XiaomiまたはSamsungの充電器と電圧を選ぶと、3 Aと5 Aのケーブルで出力の上限を比較できます。","充電器","電圧","メーカーの仕様表","リンクをコピー","表示値は充電器に記載された定格に基づく計算値です。実際の充電電力は機器、ケーブル、充電規格によって変わります。このページはオフラインで動作し、機器にアクセスしません。","パソコンで確認する","Appleシリコン搭載Macまたはx86-64版Linuxのパソコンでも、同じ比較を無料で行えます。","パソコンと充電器の間で決まった電圧と電流は、次のコマンドで確認できます。","無料のCLIをダウンロード","テスターで試すには","ケーブルの比較と、PPSで9 Vを要求するシミュレーションは無料です。Pro版では、Power-Z KM003Cを介して、9 VのPPS出力に対応した充電器に実際に要求を送れます。","PDProbe Pro · 29米ドル（買い切り）"]
 }
 const byId = id => document.getElementById(id)
 const lang = byId("lang"), model = byId("model"), voltage = byId("mv")
 const translated = ["question","intro","charger","voltage","source","share","note","free","install","host","download","bench","pro","buy"]
 translations.en.push(...translated.map(id => byId(id).textContent))
 // Only a known listing label goes to checkout. Shared links stay free of query parameters.
-function checkoutQuery(language){
+function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
     "softonic","freesoft100","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
@@ -153,18 +155,36 @@ function checkoutQuery(language){
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
     source = "glama"
   if(source === "direct" && document.referrer){
-    const hosts = new Map([["www.google.com","google"],["www.bing.com","bing"],["www.baidu.com","baidu"],
-      ["www.dxzone.com","dxzone"],["www.slunecnice.cz","slunecnice"],
-      ["yandex.ru","yandex"],["duckduckgo.com","duckduckgo"],["search.yahoo.com","yahoo"],
-      ["search.naver.com","naver"],["search.brave.com","brave"],["chatgpt.com","chatgpt"],["www.perplexity.ai","perplexity"]])
-    try {source = hosts.get(new URL(document.referrer).hostname) ?? source}
+    const hosts = {
+      "www.google.com":"google","www.google.co.uk":"google","www.google.com.br":"google","www.google.es":"google",
+      "www.google.ca":"google","www.google.de":"google","www.google.co.jp":"google","www.google.com.au":"google",
+      "www.bing.com":"bing","cn.bing.com":"bing","duckduckgo.com":"duckduckgo","www.baidu.com":"baidu",
+      "m.baidu.com":"baidu","yandex.com":"yandex","yandex.ru":"yandex","search.yahoo.com":"yahoo",
+      "search.yahoo.co.jp":"yahoo","search.naver.com":"naver","search.brave.com":"brave",
+      "www.perplexity.ai":"perplexity","chatgpt.com":"chatgpt","glama.ai":"glama","github.com":"github",
+      "www.dxzone.com":"dxzone","dxzone.com":"dxzone","www.slunecnice.cz":"slunecnice","slunecnice.cz":"slunecnice",
+      "www.solution.directory":"solution_directory","solution.directory":"solution_directory",
+      "forest.watch.impress.co.jp":"impress","www.majorgeeks.com":"majorgeeks","freesoft-100.com":"freesoft100"
+    }
+    try {
+      const host = new URL(document.referrer).hostname
+      if(Object.hasOwn(hosts,host)) source = hosts[host]
+      else if(host === "softonic.com" || host.endsWith(".softonic.com")) source = "softonic"
+      else if(host === "uptodown.com" || host.endsWith(".uptodown.com")) source = "uptodown"
+    }
     catch { /* No recognized source. */ }
   }
-  const tag = ["en","es","pt-BR","zh-CN","fr","ar"].includes(language) ? language : "en"
+  return source
+}
+function checkoutQuery(language){
+  const source = channel()
+  const tag = ["en","es","pt-BR","zh-CN","fr","ar","ja"].includes(language) ? language : "en"
   return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=pdprobe&utm_content=checker&utm_term=" + tag
 }
 const checkoutBase = byId("buy").href.split("?")[0]
 const englishTitle = document.title
+const source = channel()
+const referral = ["direct","website"].includes(source) ? "" : "?src=" + source
 for(const [sku,item] of Object.entries(labels))model.add(new Option(item.brand+" "+sku,sku))
 function start(){
   const [tag,sku,mv]=location.hash.slice(1).split("/")
@@ -188,6 +208,7 @@ function updateRow(id,rating,mode,units){
 function render(mv){
   const tag=lang.value,sku=model.value,item=labels[sku],words=translations[tag]
   document.documentElement.lang=tag
+  byId("home").href = tag === "ja" ? "https://www.raymonddeoliveira.com/software/ja" + referral + "#pdprobe" : "./"
   byId("buy").href = checkoutBase + checkoutQuery(tag)
   document.documentElement.dir=tag==="ar"?"rtl":"ltr"
   translated.forEach((id,i)=>{byId(id).textContent=words[i+5]})

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-pVRjqcDKsQn0JXhc06Nhj7X+BHoLBlAZMzG2JJ8Qc1c='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-uMHpvW0k2vB4KF2WzPkLV8STGQMUcd0x5Bc2HqT/OlA='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -147,13 +147,14 @@ translations.en.push(...translated.map(id => byId(id).textContent))
 function checkoutQuery(language){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
-    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory",
+    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
     source = "glama"
   if(source === "direct" && document.referrer){
     const hosts = new Map([["www.google.com","google"],["www.bing.com","bing"],["www.baidu.com","baidu"],
+      ["www.dxzone.com","dxzone"],["www.slunecnice.cz","slunecnice"],
       ["yandex.ru","yandex"],["duckduckgo.com","duckduckgo"],["search.yahoo.com","yahoo"],
       ["search.naver.com","naver"],["search.brave.com","brave"],["chatgpt.com","chatgpt"],["www.perplexity.ai","perplexity"]])
     try {source = hosts.get(new URL(document.referrer).hostname) ?? source}

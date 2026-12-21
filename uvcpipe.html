@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-nnQYEK8E16vTIWdSXoIU/l+JZvAS9rmPC1eTBOOcF6w='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-wxdlyGy40e9PJ1zb9xHL/SmENbqEptSNNRJ6zqQlkWc='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -185,13 +185,14 @@ const commands = {
 function checkoutQuery(language){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
-    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory",
+    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
     source = "glama"
   if(source === "direct" && document.referrer){
     const hosts = new Map([["www.google.com","google"],["www.bing.com","bing"],["www.baidu.com","baidu"],
+      ["www.dxzone.com","dxzone"],["www.slunecnice.cz","slunecnice"],
       ["yandex.ru","yandex"],["duckduckgo.com","duckduckgo"],["search.yahoo.com","yahoo"],
       ["search.naver.com","naver"],["search.brave.com","brave"],["chatgpt.com","chatgpt"],["www.perplexity.ai","perplexity"]])
     try {source = hosts.get(new URL(document.referrer).hostname) ?? source}

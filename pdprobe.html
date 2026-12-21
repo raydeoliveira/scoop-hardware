@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- PDProbe 0.3.3 charger labels. Render the selected USB-C ratings without making requests. -->
+<!-- PDProbe 0.3.4 charger labels. Render the selected USB-C ratings without making requests. -->
 <!-- Static fallback uses the Xiaomi AD652G at 20 V. A fragment selects a language, SKU and millivolts. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-bhkTkDnbkirds3KAzhFi0vwwr8kUT4VtyQZ9V5fiuiA='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-kKHZGoGpp4jLuxE9NzkQ5HB1FiYcpc3b4ZIHUGaIvQg='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -108,7 +108,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <span id="command">pdprobe audit --charger AD652G --at-mv 20000 --json</span></code></pre>
 <p id="host">To see the contract your computer negotiated, run this command.</p>
 <pre dir="ltr"><code>pdprobe audit --device host</code></pre>
-<a id="download" href="https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3">Free CLI</a>
+<a id="download" href="https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.4">Free CLI</a>
 </article>
 <article>
 <h2 id="bench">Running a test bench?</h2>
@@ -119,7 +119,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 </article>
 </div>
 </main>
-<footer><a dir="ltr" href="https://github.com/raydeoliveira/pdprobe">PDProbe 0.3.3 · GitHub</a><a dir="ltr" href="https://glama.ai/mcp/servers/raydeoliveira/pdprobe">MCP · Glama</a></footer>
+<footer><a dir="ltr" href="https://github.com/raydeoliveira/pdprobe">PDProbe 0.3.4 · GitHub</a><a dir="ltr" href="https://glama.ai/mcp/servers/raydeoliveira/pdprobe">MCP · Glama</a></footer>
 <script>
 "use strict"
 // pdprobe audit --charger SKU --at-mv MV --json. Each row holds mode, mA, 3 A mW and 5 A mW.
@@ -149,7 +149,7 @@ translations.en.push(...translated.map(id => byId(id).textContent))
 function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
-    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
+    "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -164,7 +164,8 @@ function channel(){
       "www.perplexity.ai":"perplexity","chatgpt.com":"chatgpt","glama.ai":"glama","github.com":"github",
       "www.dxzone.com":"dxzone","dxzone.com":"dxzone","www.slunecnice.cz":"slunecnice","slunecnice.cz":"slunecnice",
       "www.solution.directory":"solution_directory","solution.directory":"solution_directory",
-      "forest.watch.impress.co.jp":"impress","www.majorgeeks.com":"majorgeeks","freesoft-100.com":"freesoft100"
+      "forest.watch.impress.co.jp":"impress","www.majorgeeks.com":"majorgeeks","freesoft-100.com":"freesoft100",
+      "www.videohelp.com":"videohelp","videohelp.com":"videohelp","forum.videohelp.com":"videohelp"
     }
     try {
       const host = new URL(document.referrer).hostname

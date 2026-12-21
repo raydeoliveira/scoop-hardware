@@ -1,12 +1,12 @@
 <!doctype html>
-<!-- UVCpipe 0.3.2 setup guide. Choose a task and confirm the visible and input paths. -->
+<!-- UVCpipe 0.3.3 setup guide. Choose a task and confirm the visible and input paths. -->
 <!-- No device access. The fragment can select language and task, never a hardware check. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-TOpkFAUFNTWZ08Rsj4G5s55obIAa3tjWjFdbFi7pzpo='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-Su/g9FiHtiXpSWv2nVPlnaC+rLToY0iEaN30+GAajWI='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -101,7 +101,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 </div>
 </section>
 <div class="links">
-<a id="download" href="https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.2">Download UVCpipe 0.3.2</a>
+<a id="download" href="https://github.com/raydeoliveira/uvcpipe/releases/tag/v0.3.3">Download UVCpipe 0.3.3</a>
 <button type="button" id="share" hidden>Copy task link</button>
 </div>
 <input id="link" readonly dir="ltr" hidden aria-label="Link">
@@ -127,7 +127,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 </article>
 </div>
 </main>
-<footer><a dir="ltr" href="https://github.com/raydeoliveira/uvcpipe">UVCpipe 0.3.2 · GitHub</a><a dir="ltr" href="https://glama.ai/mcp/servers/raydeoliveira/uvcpipe">Glama · MCP</a></footer>
+<footer><a dir="ltr" href="https://github.com/raydeoliveira/uvcpipe">UVCpipe 0.3.3 · GitHub</a><a dir="ltr" href="https://glama.ai/mcp/servers/raydeoliveira/uvcpipe">Glama · MCP</a></footer>
 <script>
 "use strict"
 // Only built-in language and task names are shareable. Cable readiness is local to this page.
@@ -165,7 +165,7 @@ const words = {
   demo: ["Try a free simulation","Prueba la simulación gratis","Teste a simulação gratuita","Essayer la simulation gratuite","جرّب المحاكاة مجانًا","免费模拟","無料でシミュレーション"],
   platform: ["Run this in a terminal on an Apple Silicon Mac with macOS 14 or later, or on x86-64 Linux or Windows.","Ejecuta el comando en una terminal en un Mac con chip de Apple y macOS 14 o posterior, o en Linux o Windows x86-64.","Use o terminal em um Mac com chip da Apple e macOS 14 ou mais recente, ou no Linux ou Windows x86-64.","Exécutez cette commande dans un terminal sur un Mac à puce Apple sous macOS 14 ou ultérieur, ou sous Linux ou Windows x86-64.","شغّل الأمر في الطرفية على جهاز Mac بمعالج Apple ونظام macOS 14 أو أحدث، أو على Linux أو Windows بمعمارية x86-64.","可在搭载 Apple 芯片且运行 macOS 14 或更高版本的 Mac，或 x86-64 版 Linux、Windows 上用终端运行。","macOS 14以降のAppleシリコン搭載Mac、またはx86-64版のLinuxかWindowsで、ターミナルを開いて実行してください。"],
   excerpt: ["Part of the simulated result","Fragmento del resultado simulado","Trecho do resultado da simulação","Extrait du résultat simulé","جزء من نتيجة المحاكاة","模拟输出节选","シミュレーション結果の抜粋"],
-  download: ["Download UVCpipe 0.3.2","Descargar UVCpipe 0.3.2","Baixar UVCpipe 0.3.2","Télécharger UVCpipe 0.3.2","تنزيل UVCpipe 0.3.2","下载 UVCpipe 0.3.2","UVCpipe 0.3.2をダウンロード"],
+  download: ["Download UVCpipe 0.3.3","Descargar UVCpipe 0.3.3","Baixar UVCpipe 0.3.3","Télécharger UVCpipe 0.3.3","تنزيل UVCpipe 0.3.3","下载 UVCpipe 0.3.3","UVCpipe 0.3.3をダウンロード"],
   verify: ["Check the cable","Comprueba el cable","Teste o cabo","Vérifier le câble","تحقّق من الكابل","检查线缆","ケーブルの確認"],
   wiring: ["Connect the serial end to the computer running UVCpipe. The HID end goes to the computer you control.","Conecta el extremo serie al equipo que ejecuta UVCpipe y el extremo HID al que quieres controlar.","Ligue a ponta serial ao computador que roda o UVCpipe e a ponta HID ao computador que você quer controlar.","Branchez le côté série sur l’ordinateur qui exécute UVCpipe et le côté HID sur celui que vous voulez contrôler.","صِل الطرف التسلسلي بالجهاز الذي يشغّل UVCpipe وطرف HID بالجهاز الذي تريد التحكم فيه.","串口端接运行 UVCpipe 的电脑，HID 端接要控制的电脑。","ケーブルのシリアル側をUVCpipeを実行するパソコンに、HID側を操作先のパソコンにつなぎます。"],
   test: ["Confirm the serial port before requesting device information. Look for both values on the same real cable.","Confirma el puerto serie antes de pedir los datos del dispositivo. Busca ambos valores en el mismo cable real.","Confirme a porta serial antes de consultar o dispositivo. Confira os dois valores no mesmo cabo físico.","Vérifiez le port série avant de demander les informations de l’appareil. Les deux valeurs doivent concerner le même câble physique.","تأكّد من المنفذ التسلسلي قبل طلب معلومات الجهاز. ابحث عن القيمتين على الكابل الفعلي نفسه.","查询设备信息前先核对串口。下列两个值必须来自同一条实际线缆。","機器情報を取得する前にシリアルポートを確認します。同じケーブルで次の2項目がどちらも true になっていることを確認してください。"],
@@ -186,7 +186,7 @@ const commands = {
 function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
-    "softonic","freesoft100","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
+    "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -201,7 +201,8 @@ function channel(){
       "www.perplexity.ai":"perplexity","chatgpt.com":"chatgpt","glama.ai":"glama","github.com":"github",
       "www.dxzone.com":"dxzone","dxzone.com":"dxzone","www.slunecnice.cz":"slunecnice","slunecnice.cz":"slunecnice",
       "www.solution.directory":"solution_directory","solution.directory":"solution_directory",
-      "forest.watch.impress.co.jp":"impress","www.majorgeeks.com":"majorgeeks","freesoft-100.com":"freesoft100"
+      "forest.watch.impress.co.jp":"impress","www.majorgeeks.com":"majorgeeks","freesoft-100.com":"freesoft100",
+      "www.videohelp.com":"videohelp","videohelp.com":"videohelp","forum.videohelp.com":"videohelp"
     }
     try {
       const host = new URL(document.referrer).hostname

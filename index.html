@@ -24,7 +24,7 @@
 <main>
 <section>
 <h1 id="check-an-hdmi-capture-card-a-3d-display-or-a-print-file">Check an HDMI capture card, a 3D display or a print file</h1>
-<p>On Windows, try a simulated capture card or check a G-code file before it reaches your printer. For 3D glasses, match the format on the display and the <a href="https://raydeoliveira.github.io/glassweave/">stereo test</a>. Cover one eye at a time. Look for L on the left and R on the right.</p>
+<p>On Windows, try a simulated capture card or check a G-code file before it reaches your printer. For 3D glasses, match the format on the display and the <a href="https://raydeoliveira.github.io/glassweave/?src=scoop#en">stereo test</a>. Cover one eye at a time. Look for L on the left and R on the right.</p>
 <p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#en/f2">Can you press F2 with your capture setup?</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#en">Would a 5 A cable help your Xiaomi or Samsung charger?</a></p>
 <p><a href="https://raydeoliveira.github.io/scoop-hardware/mini-pc.html">See a mini PC’s boot screen on your laptop</a></p>
 <div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#en">Try the free examples in your browser</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
@@ -37,7 +37,7 @@ scoop install ray/gcodeguard</code></pre>
 <h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
 <pre class="powershell"><code>uvcpipe probe --sim --json
 uvcpipe view --sim --port 0</code></pre>
-<p>UVCpipe lists simulated devices, including a USB HDMI capture card. Open the local address printed by the viewer to see color bars. Press Ctrl+C to stop. Viewing and capture are free. Sending keystrokes or mouse input requires a CH9329 cable and <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog&amp;utm_term=en">UVCpipe Pro</a>, USD 19 once.</p>
+<p>UVCpipe lists simulated devices, including a USB HDMI capture card. Open the local address printed by the viewer to see color bars. Press Ctrl+C to stop. Viewing and capture are free. Sending keystrokes or mouse input requires a CH9329 cable and <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?reference_id=v1.uvcpipe.scoop.listing.catalog.en&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog&amp;utm_term=en">UVCpipe Pro</a>, USD 19 once.</p>
 <h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>
@@ -64,31 +64,31 @@ claude plugin install spatial-mcp-worker@ray-hardware</code></pre>
 <td><a href="https://github.com/raydeoliveira/spatial-mcp-worker">Check HDMI or USB-C bandwidth</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/spatial-mcp-worker/.mcp.json"><code>spatial-mcp-worker</code></a></td>
 <td><code>https://spatial-mcp-worker.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://spatial-mcp-worker.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.01</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=spatial-bundle&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74?reference_id=v1.spatial-bundle.scoop.listing.catalog.en&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=spatial-bundle&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/rfbench">Calculate VSWR from impedance</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/rfbench/.mcp.json"><code>rfbench</code></a></td>
 <td><code>https://rfbench-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://rfbench-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.02</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=rfbench&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA?reference_id=v1.rfbench.scoop.listing.catalog.en&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=rfbench&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/flightmortem">Estimate drone battery resistance</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/flightmortem/.mcp.json"><code>flightmortem</code></a></td>
 <td><code>https://flightmortem-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://flightmortem-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.015</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=flightmortem&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO?reference_id=v1.flightmortem.scoop.listing.catalog.en&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=flightmortem&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/qasmguard">Check OpenQASM syntax</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qasmguard/.mcp.json"><code>qasmguard</code></a></td>
 <td><code>https://qasmguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://qasmguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.02</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qasmguard&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj?reference_id=v1.qasmguard.scoop.listing.catalog.en&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qasmguard&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/qecguard">Inspect a Stim detector error model</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qecguard/.mcp.json"><code>qecguard</code></a></td>
 <td><code>https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://qecguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.015</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qecguard&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9?reference_id=v1.qecguard.scoop.listing.catalog.en&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qecguard&amp;utm_content=catalog&amp;utm_term=en">Polar</a></td>
 </tr>
 </tbody>
 </table></div>

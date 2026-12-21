@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-6VrJNHrrTj+/zTfUqcMLpMntR4OusZquUUyCfPE8DV4='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-mrNEsak2a/dLW1yaeFPXg31xPh196Hh/tvuxJbbEYRs='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -220,7 +220,7 @@ function channel(){
 function checkoutQuery(language){
   const source = channel()
   const tag = ["en","es","pt-BR","zh-CN","fr","ar","ja"].includes(language) ? language : "en"
-  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=uvcpipe&utm_content=checker&utm_term=" + tag
+  return "?reference_id=v1.uvcpipe." + source + ".referral.checker." + tag + "&utm_source=" + source + "&utm_medium=referral&utm_campaign=uvcpipe&utm_content=checker&utm_term=" + tag
 }
 const englishTitle = document.title
 const source = channel()
@@ -283,6 +283,20 @@ for(const element of [lang,task,video,cable])element.onchange = render
 window.addEventListener("hashchange",start)
 start()
 for(const id of ["lang","options","share"])byId(id).hidden = false
+function markCheckout(event) {
+  if (!event.isTrusted || !navigator.userActivation?.isActive || event.defaultPrevented) return
+  if (event.button !== (event.type === "auxclick" ? 1 : 0)) return
+  const link = event.target.closest("a[href]")
+  if (!link || !link.href.startsWith("https://buy.polar.sh/polar_cl_")) return
+  const original = link.href
+  const url = new URL(original)
+  const ref = url.searchParams.get("reference_id")
+  if (!ref?.startsWith("v1.") || ref.endsWith(".click")) return
+  url.searchParams.set("reference_id", ref + ".click")
+  link.href = url.href
+  setTimeout(() => { if (link.href === url.href) link.href = original }, 0)
+}
+for (const type of ["click","auxclick"]) document.addEventListener(type, markCheckout)
 </script>
 </body>
 </html>

@@ -137,7 +137,7 @@ function render(i){
   get("github").href="https://github.com/raydeoliveira/"+sample.slug
   get("prices").href=new URL("/.well-known/mcp/server-card.json",sample.url)
   const campaign = sample.slug === "spatial-mcp-worker" ? "spatial-bundle" : sample.slug
-  get("polar").href=sample.polar+"?utm_source=scoop&utm_medium=listing&utm_campaign="+campaign+"&utm_content=example&utm_term="+tag
+  get("polar").href=sample.polar+"?reference_id=v1."+campaign+".scoop.listing.example."+tag+"&utm_source=scoop&utm_medium=listing&utm_campaign="+campaign+"&utm_content=example&utm_term="+tag
 }
 function showResult(i,r){
   const value=[r.utilizationPct,r.vswr,r.max_sag_v,r.summary?.errors,r.numErrors][i]
@@ -175,5 +175,19 @@ get("go").onclick=async()=>{
   }
 }
 render(0)
+function markCheckout(event) {
+  if (!event.isTrusted || !navigator.userActivation?.isActive || event.defaultPrevented) return
+  if (event.button !== (event.type === "auxclick" ? 1 : 0)) return
+  const link = event.target.closest("a[href]")
+  if (!link || !link.href.startsWith("https://buy.polar.sh/polar_cl_")) return
+  const original = link.href
+  const url = new URL(original)
+  const ref = url.searchParams.get("reference_id")
+  if (!ref?.startsWith("v1.") || ref.endsWith(".click")) return
+  url.searchParams.set("reference_id", ref + ".click")
+  link.href = url.href
+  setTimeout(() => { if (link.href === url.href) link.href = original }, 0)
+}
+for (const type of ["click","auxclick"]) document.addEventListener(type, markCheckout)
 </script>
 </html>

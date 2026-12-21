@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-kKHZGoGpp4jLuxE9NzkQ5HB1FiYcpc3b4ZIHUGaIvQg='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-kLMpZIKqb80rpR7EmEDI4di80/amOQ5KC+Fk4BLCxFE='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -115,7 +115,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <p id="pro">Compare cables and simulate a 9 V PPS request for free. Pro lets you send the request through a Power-Z KM003C meter to a charger that supports 9 V PPS.</p>
 <pre dir="ltr"><code>pdprobe trigger --device km003c --sim --voltage-mv 9000 --mode pps --dry-run --json</code></pre>
 <pre dir="ltr"><samp>"mode":"pps" … "applied":false</samp></pre>
-<a class="buy" id="buy" href="https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=direct&amp;utm_medium=referral&amp;utm_campaign=pdprobe&amp;utm_content=checker&amp;utm_term=en">PDProbe Pro · US$29 once</a>
+<a class="buy" id="buy" href="https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?reference_id=v1.pdprobe.direct.referral.checker.en&amp;utm_source=direct&amp;utm_medium=referral&amp;utm_campaign=pdprobe&amp;utm_content=checker&amp;utm_term=en">PDProbe Pro · US$29 once</a>
 </article>
 </div>
 </main>
@@ -150,6 +150,7 @@ function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
     "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
+    "programosy","hackaday",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -168,8 +169,10 @@ function channel(){
       "www.videohelp.com":"videohelp","videohelp.com":"videohelp","forum.videohelp.com":"videohelp"
     }
     try {
-      const host = new URL(document.referrer).hostname
+      const {hostname:host,protocol,port} = new URL(document.referrer)
       if(Object.hasOwn(hosts,host)) source = hosts[host]
+      else if(protocol === "https:" && !port && ["programosy.pl","www.programosy.pl"].includes(host)) source = "programosy"
+      else if(protocol === "https:" && !port && ["hackaday.com","www.hackaday.com"].includes(host)) source = "hackaday"
       else if(host === "softonic.com" || host.endsWith(".softonic.com")) source = "softonic"
       else if(host === "uptodown.com" || host.endsWith(".uptodown.com")) source = "uptodown"
     }
@@ -180,7 +183,7 @@ function channel(){
 function checkoutQuery(language){
   const source = channel()
   const tag = ["en","es","pt-BR","zh-CN","fr","ar","ja"].includes(language) ? language : "en"
-  return "?utm_source=" + source + "&utm_medium=referral&utm_campaign=pdprobe&utm_content=checker&utm_term=" + tag
+  return "?reference_id=v1.pdprobe." + source + ".referral.checker." + tag + "&utm_source=" + source + "&utm_medium=referral&utm_campaign=pdprobe&utm_content=checker&utm_term=" + tag
 }
 const checkoutBase = byId("buy").href.split("?")[0]
 const englishTitle = document.title
@@ -249,6 +252,20 @@ voltage.onchange=lang.onchange=()=>render(voltage.value)
 window.addEventListener("hashchange",start)
 start()
 for(const id of ["lang","options","share"])byId(id).hidden=false
+function markCheckout(event) {
+  if (!event.isTrusted || !navigator.userActivation?.isActive || event.defaultPrevented) return
+  if (event.button !== (event.type === "auxclick" ? 1 : 0)) return
+  const link = event.target.closest("a[href]")
+  if (!link || !link.href.startsWith("https://buy.polar.sh/polar_cl_")) return
+  const original = link.href
+  const url = new URL(original)
+  const ref = url.searchParams.get("reference_id")
+  if (!ref?.startsWith("v1.") || ref.endsWith(".click")) return
+  url.searchParams.set("reference_id", ref + ".click")
+  link.href = url.href
+  setTimeout(() => { if (link.href === url.href) link.href = original }, 0)
+}
+for (const type of ["click","auxclick"]) document.addEventListener(type, markCheckout)
 </script>
 </body>
 </html>

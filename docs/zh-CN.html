@@ -24,7 +24,7 @@
 <main>
 <section>
 <h1 id="测试-hdmi-采集卡3d-显示器和打印文件">测试 HDMI 采集卡、3D 显示器和打印文件</h1>
-<p>在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。测试 3D 眼镜时，请在显示器和<a href="https://raydeoliveira.github.io/glassweave/">立体测试页</a>上选择相同的格式。轮流遮住一只眼，左眼应看到 L，右眼应看到 R。</p>
+<p>在 Windows 上可以模拟采集卡，也可以在打印前检查 G 代码。测试 3D 眼镜时，请在显示器和<a href="https://raydeoliveira.github.io/glassweave/?src=scoop#zh-CN">立体测试页</a>上选择相同的格式。轮流遮住一只眼，左眼应看到 L，右眼应看到 R。</p>
 <p><a href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#zh-CN/f2">用现有的采集设备能给另一台电脑发送 F2 键吗？</a> · <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#zh-CN">小米或三星充电器换用 5 A 线能提高充电功率吗？</a></p>
 <p><a href="https://raydeoliveira.github.io/scoop-hardware/mini-pc-zh-CN.html">在笔记本上查看迷你主机的开机画面</a></p>
 <div class="actions"><a href="https://raydeoliveira.github.io/scoop-hardware/try.html#zh-CN">在浏览器中免费试用示例</a> <a href="https://github.com/raydeoliveira/scoop-hardware/releases/latest/download/scoop-hardware.zip">ZIP</a></div>
@@ -37,7 +37,7 @@ scoop install ray/gcodeguard</code></pre>
 <h3 id="uvcpipe"><a href="https://github.com/raydeoliveira/uvcpipe">UVCpipe</a></h3>
 <pre class="powershell"><code>uvcpipe probe --sim --json
 uvcpipe view --sim --port 0</code></pre>
-<p>UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog&amp;utm_term=zh-CN">UVCpipe Pro</a> 许可证，买断价为 19 美元。</p>
+<p>UVCpipe 会列出模拟设备，包括 USB 接口的 HDMI 采集卡。在浏览器中打开终端显示的本机地址即可看到彩条。按 Ctrl+C 停止。预览和抓图免费。发送键盘和鼠标操作需要 CH9329 线缆和 <a href="https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c?reference_id=v1.uvcpipe.scoop.listing.catalog.zh-CN&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=uvcpipe&amp;utm_content=catalog&amp;utm_term=zh-CN">UVCpipe Pro</a> 许可证，买断价为 19 美元。</p>
 <h3 id="gcodeguard"><a href="https://github.com/raydeoliveira/gcodeguard">GCodeGuard</a></h3>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>
@@ -64,31 +64,31 @@ claude plugin install spatial-mcp-worker@ray-hardware</code></pre>
 <td><a href="https://github.com/raydeoliveira/spatial-mcp-worker">计算 HDMI 或 USB-C 带宽</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/spatial-mcp-worker/.mcp.json"><code>spatial-mcp-worker</code></a></td>
 <td><code>https://spatial-mcp-worker.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://spatial-mcp-worker.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.01</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=spatial-bundle&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_KTtCY3iQC4bzjqp93aC6LCog8UZqzZzuDgkAs3BvF74?reference_id=v1.spatial-bundle.scoop.listing.catalog.zh-CN&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=spatial-bundle&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/rfbench">根据阻抗计算电压驻波比</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/rfbench/.mcp.json"><code>rfbench</code></a></td>
 <td><code>https://rfbench-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://rfbench-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.02</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=rfbench&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_mOqAzUHFS8WLUnO5GA1QR7C7933zfjDqIA4h44MLSGA?reference_id=v1.rfbench.scoop.listing.catalog.zh-CN&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=rfbench&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/flightmortem">估算无人机电池内阻</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/flightmortem/.mcp.json"><code>flightmortem</code></a></td>
 <td><code>https://flightmortem-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://flightmortem-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.01 – 0.015</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=flightmortem&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_qBGivPZfy8sSjg81OkKqtWmXZqGorfs4jLAQC4QojVO?reference_id=v1.flightmortem.scoop.listing.catalog.zh-CN&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=flightmortem&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/qasmguard">检查 OpenQASM 语法</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qasmguard/.mcp.json"><code>qasmguard</code></a></td>
 <td><code>https://qasmguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://qasmguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.02</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qasmguard&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_jVwE1kenBe8QH2J2JyEQxsjXMpWUCopxTr42o0i1fJj?reference_id=v1.qasmguard.scoop.listing.catalog.zh-CN&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qasmguard&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
 </tr>
 <tr>
 <td><a href="https://github.com/raydeoliveira/qecguard">检查 Stim 探测器错误模型</a> · <a href="https://github.com/raydeoliveira/scoop-hardware/blob/main/plugins/qecguard/.mcp.json"><code>qecguard</code></a></td>
 <td><code>https://qecguard-mcp.raymond-deoliveira.workers.dev/mcp</code></td>
 <td><a href="https://qecguard-mcp.raymond-deoliveira.workers.dev/.well-known/mcp/server-card.json">0.005 – 0.015</a></td>
-<td><a href="https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9?utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qecguard&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
+<td><a href="https://buy.polar.sh/polar_cl_wR1HjdzKCoTLuPz0At9APGLuKvnQkTBMBJIZj0gNPG9?reference_id=v1.qecguard.scoop.listing.catalog.zh-CN&amp;utm_source=scoop&amp;utm_medium=listing&amp;utm_campaign=qecguard&amp;utm_content=catalog&amp;utm_term=zh-CN">Polar</a></td>
 </tr>
 </tbody>
 </table></div>

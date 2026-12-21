@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-Su/g9FiHtiXpSWv2nVPlnaC+rLToY0iEaN30+GAajWI='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-6VrJNHrrTj+/zTfUqcMLpMntR4OusZquUUyCfPE8DV4='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -187,6 +187,7 @@ function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
     "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
+    "programosy","hackaday",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -205,8 +206,10 @@ function channel(){
       "www.videohelp.com":"videohelp","videohelp.com":"videohelp","forum.videohelp.com":"videohelp"
     }
     try {
-      const host = new URL(document.referrer).hostname
+      const {hostname:host,protocol,port} = new URL(document.referrer)
       if(Object.hasOwn(hosts,host)) source = hosts[host]
+      else if(protocol === "https:" && !port && ["programosy.pl","www.programosy.pl"].includes(host)) source = "programosy"
+      else if(protocol === "https:" && !port && ["hackaday.com","www.hackaday.com"].includes(host)) source = "hackaday"
       else if(host === "softonic.com" || host.endsWith(".softonic.com")) source = "softonic"
       else if(host === "uptodown.com" || host.endsWith(".uptodown.com")) source = "uptodown"
     }

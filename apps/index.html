@@ -37,6 +37,7 @@ h2{font:600 24px/1.25 system-ui;letter-spacing:-.03em}
 .head h2{font-size:clamp(21px,2vw,28px)}.head a{white-space:nowrap}
 .head h2 small{font:500 12px/1.3 ui-monospace,monospace;letter-spacing:0;white-space:nowrap}
 .feature article p{margin-top:8px;font-size:16px}.feature .pro{font-size:14px;color:var(--peach);margin-top:6px}
+.pro a{color:inherit;font:inherit;text-decoration-thickness:1px;text-underline-offset:3px}.pro a:hover{color:var(--ink)}
 .feature article + article{margin-top:19px;padding-top:19px;border-top:1px solid var(--line)}
 .legend{padding:32px 0 13px;border-bottom:1px solid var(--line)}
 .row{display:grid;grid-template-columns:minmax(175px,1.15fr) 3.9fr auto;align-items:center;gap:22px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -71,12 +72,12 @@ select,.save{padding:10px 12px}select{max-width:129px}.head h2{font-size:20px}.f
 <article>
 <div class="head"><h2 dir="ltr">GlassWeave Vista <small>v0.1.0</small></h2><a class="save" data-app="glassweave-vista" href="https://github.com/raydeoliveira/glassweave/releases/download/v0.2.4/GlassWeave-Vista-0.1.0-macos-arm64.zip" aria-label="GlassWeave Vista Mac ZIP" dir="ltr">Mac ZIP <span aria-hidden="true">↓</span></a></div>
 <p data-t="7">Make a photo move with your pointer. Live wallpaper, five-second MP4 loops and interactive cards are free.</p>
-<p class="pro" data-t="8">Optional Pro · US$29 once for camera tracking and Full SBS export.</p>
+<p class="pro"><a data-t="8" href="https://buy.polar.sh/polar_cl_RVXA4XqANyC7aXm12WybluTFQ7u2cxvoClgln2MWxuk?reference_id=v1.glassweave.scoop.referral.gallery.en&amp;utm_source=scoop&amp;utm_medium=referral&amp;utm_campaign=glassweave&amp;utm_content=gallery&amp;utm_term=en">Optional Pro · US$29 once for camera tracking and Full SBS export.</a></p>
 </article>
 <article>
 <div class="head"><h2 dir="ltr">DepthPipe Cinema <small>v0.3.0</small></h2><a class="save" data-app="depthpipe-cinema" href="https://github.com/raydeoliveira/depthpipe/releases/download/v0.3.0/DepthPipe-Cinema-0.3.0-macos-arm64.zip" aria-label="DepthPipe Cinema Mac ZIP" dir="ltr">Mac ZIP <span aria-hidden="true">↓</span></a></div>
 <p data-t="9">Convert 2D movies to 3D on your Mac. Export red/cyan movies for free or test a Pro format with a 10-second clip.</p>
-<p class="pro" data-t="10">Optional Pro · US$29 once for full-length exports in other formats.</p>
+<p class="pro"><a data-t="10" href="https://buy.polar.sh/polar_cl_pM3CJwYQ9ilUfvBxDVLf0iMGnTBJltLssCFFj1YSozm?reference_id=v1.depthpipe.scoop.referral.gallery.en&amp;utm_source=scoop&amp;utm_medium=referral&amp;utm_campaign=depthpipe&amp;utm_content=gallery&amp;utm_term=en">Optional Pro · US$29 once for full-length exports in other formats.</a></p>
 </article>
 </div>
 </section>
@@ -296,9 +297,30 @@ function choose(){
  document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=text[Number(e.dataset.t)]});
  selector.value=language;
  selector.setAttribute("aria-label",text[6]);
+ for(const offer of document.querySelectorAll(".pro a")){
+  const url=new URL(offer.href);
+  const product=url.searchParams.get("utm_campaign");
+  url.searchParams.set("utm_term", language);
+  url.searchParams.set("reference_id", "v1."+product+".scoop.referral.gallery."+language);
+  offer.href=url.href;
+ }
  flight.hash=language;
  document.querySelector("a.demo").hash=language;
 }
+  function markCheckout(event) {
+    if (!event.isTrusted || !navigator.userActivation?.isActive || event.defaultPrevented) return
+    if (event.button !== (event.type === "auxclick" ? 1 : 0)) return
+    const link = event.target.closest("a[href]")
+    if (!link || !link.href.startsWith("https://buy.polar.sh/polar_cl_")) return
+    const original = link.href
+    const url = new URL(original)
+    const ref = url.searchParams.get("reference_id")
+    if (!ref?.startsWith("v1.") || ref.endsWith(".click")) return
+    url.searchParams.set("reference_id", ref + ".click")
+    link.href = url.href
+    setTimeout(() => { if (link.href === url.href) link.href = original }, 0)
+  }
+  for (const type of ["click","auxclick"]) document.addEventListener(type, markCheckout)
 selector.onchange=()=>{location.hash=selector.value};
 window.addEventListener("hashchange",choose);
 choose();

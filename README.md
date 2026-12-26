@@ -6,6 +6,8 @@ On Windows, try a simulated capture card or check a G-code file before it reache
 
 [Can you press F2 with your capture setup?](https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html?src=scoop#en/f2) · [Would a 5 A cable help your Xiaomi or Samsung charger?](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#en)
 
+[Try a live wallpaper and compare a 2D movie with its 3D conversion](https://raydeoliveira.github.io/scoop-hardware/apps/). The guide also covers the Android HDMI viewer and the offline flight comparison.
+
 ## Try the Windows tools with Scoop
 
 On a 64-bit Windows PC with [Scoop](https://scoop.sh/), run these commands in PowerShell. You can skip either install command.

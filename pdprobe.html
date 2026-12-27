@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-MtosXyOusDU7/r/eQzQEDfey8Aw30E2A+V31Hp6jq+s='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-zPsyKPNiQY81auSvMEfqWML7x6YnWmh+apaRw9mK2ig='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -176,6 +176,9 @@ function channel(){
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
     source = "glama"
+  if((source === "direct" || source === "github") &&
+     /^https:\/\/(?:(?:www|mcp-index)\.)?tensorblock\.co\//.test(document.referrer))
+    source = "tensorblock"
   if(source === "direct" && document.referrer){
     const hosts = {
       "www.google.com":"google","www.google.co.uk":"google","www.google.com.br":"google","www.google.es":"google",
@@ -245,7 +248,8 @@ function render(mv){
   document.documentElement.lang=tag
   noticeIds.forEach((id,i)=>{byId(id).textContent=notices[tag][i]})
   byId("home").href = tag === "ja" ? "https://www.raymonddeoliveira.com/software/ja" + referral + "#pdprobe" : "./"
-  byId("buy").href = checkoutBase + checkoutQuery(tag)
+  const locale = {es:"es",fr:"fr",ja:"ja","pt-BR":"pt"}[tag]
+  byId("buy").href = checkoutBase + checkoutQuery(tag) + (locale ? "&locale=" + locale : "")
   document.documentElement.dir=tag==="ar"?"rtl":"ltr"
   translated.forEach((id,i)=>{byId(id).textContent=words[i+5]})
   lang.setAttribute("aria-label",words[0])

@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-JPxNv++Ae0xVZtpO66w/0Qq6IWshfqjEy9wGbnknvO0='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-kDH0MeujDmynMjYwPkMJKOzYUPB0RvqVqnmfPoCNG8s='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -42,6 +42,8 @@ label select{display:block;width:100%;background:#21494c;border-color:#658783;co
 #buy{display:inline-block;padding:11px 18px;background:var(--lime);color:var(--ink);text-decoration:none;border-radius:9px}
 #buy:hover{background:#e5fda0}
 .links{margin-top:15px}
+.zip-switch{display:inline-flex;align-items:center;gap:8px;margin:0;min-height:44px;color:var(--ink);font-weight:600;cursor:pointer}
+.zip-switch input{width:19px;height:19px;min-height:0;margin:0;padding:0;accent-color:var(--green);cursor:pointer}
 button:hover,select:hover{border-color:#99a985}
 #link{width:100%;margin-top:8px;background:white}
 .columns{margin-top:23px;border-top:1px solid var(--rule);padding:24px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,45px)}
@@ -111,6 +113,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 </section>
 <div class="links">
 <a id="download" href="https://github.com/raydeoliveira/uvcpipe#verify-a-download">Download UVCpipe</a>
+<label id="windowsOption" class="zip-switch" hidden><input id="windowsZip" type="checkbox" autocomplete="off"><bdi dir="ltr">Windows ZIP (PowerShell)</bdi></label>
 <button type="button" id="share" hidden>Copy task link</button>
 </div>
 <input id="link" readonly dir="ltr" hidden aria-label="Link">
@@ -131,7 +134,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <h2 id="verify">Check the cable</h2>
 <p id="wiring">Connect the serial end to the computer running UVCpipe. The HID end goes to the computer you control.</p>
 <p id="portHint">Replace SERIAL_PORT with the confirmed CH9329 port. Use the cable’s baud rate. The default is 9600. This asks for device information without pressing a key.</p>
-<pre dir="ltr"><code>uvcpipe probe --port "SERIAL_PORT" --baud 9600 --json</code></pre>
+<pre dir="ltr"><code id="probe">uvcpipe probe --port "SERIAL_PORT" --baud 9600 --json</code></pre>
 <p id="pcHint">In PowerShell, run .\uvcpipe.exe from the extracted folder.</p>
 <p id="test">Check the two connection flags on the same real cable. A simulation has sim set to true.</p>
 <pre dir="ltr"><code>"usb_connected":true,"verified":true,"sim":false</code></pre>
@@ -216,9 +219,9 @@ const byId = id => document.getElementById(id)
 const lang = byId("lang"), task = byId("task"), video = byId("video"), cable = byId("cable")
 const text = id => words[id][languages.indexOf(lang.value)]
 const commands = {
-  boot: "uvcpipe probe --sim --json",
-  f2: "uvcpipe key --keys f2 --sim --dry-run --json",
-  mouse: "uvcpipe mouse --rel 12,0 --sim --dry-run --json"
+  boot: "probe --sim --json",
+  f2: "key --keys f2 --sim --dry-run --json",
+  mouse: "mouse --rel 12,0 --sim --dry-run --json"
 }
 // Only a known listing label goes to checkout. Shared links stay free of query parameters.
 function channel(){
@@ -294,7 +297,9 @@ function render(){
   }
   byId("home").href = tag === "ja" ? "https://www.raymonddeoliveira.com/software/ja" + referral + "#uvcpipe"
     : tag === "en" ? "./" : "docs/" + tag + ".html"
-  byId("guide").href = "https://www.raymonddeoliveira.com/software/uvcpipe" + referral
+  const zip = byId("windowsZip").checked
+  const exe = zip ? ".\\uvcpipe.exe" : "uvcpipe"
+  byId("guide").href = "https://www.raymonddeoliveira.com/software/uvcpipe" + referral + (zip ? "#windows" : "")
   byId("cableRow").hidden = view
   byId("route").textContent = view ? "HDMI → UVC → USB" : "USB → CH9329 → HID"
   byId("decision").textContent = text(view ? "free" : ready ? "pro" : "first")
@@ -303,14 +308,15 @@ function render(){
   const trouble = ["silent","unplugged","bios"].includes(cable.value)
   byId("detail").textContent = text(state === "inspect" && trouble ? cable.value + "Help" : state)
   byId("firmware").hidden = !ready
-  byId("command").textContent = commands[task.value]
+  byId("command").textContent = exe + " " + commands[task.value]
+  byId("probe").textContent = exe + ' probe --port "SERIAL_PORT" --baud 9600 --json'
   byId("sample").textContent = view ? '"device_id":"sim-uvc-0"' : '"tx_packets_written":0,"tx_bytes":0'
   const buy = byId("buy")
   const locale = {es:"es",fr:"fr",ja:"ja","pt-BR":"pt"}[tag]
   if(ready)buy.href = "https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c" + checkoutQuery(tag) + (locale ? "&locale=" + locale : "")
   else buy.removeAttribute("href")
   buy.hidden = byId("existing").hidden = !ready
-  byId("guide").hidden = ready
+  byId("guide").hidden = ready && !zip
   const hash = "#" + tag + "/" + task.value
   const link = byId("link")
   link.value = document.querySelector('link[rel="canonical"]').href + hash
@@ -336,10 +342,10 @@ byId("share").onclick = async () => {
     link.select()
   }
 }
-for(const element of [lang,task,video,cable])element.onchange = render
+for(const element of [lang,task,video,cable,byId("windowsZip")])element.onchange = render
 window.addEventListener("hashchange",start)
 start()
-for(const id of ["lang","options","share"])byId(id).hidden = false
+for(const id of ["lang","options","share","windowsOption"])byId(id).hidden = false
 function markCheckout(event) {
   if (!event.isTrusted || !navigator.userActivation?.isActive || event.defaultPrevented) return
   if (event.button !== (event.type === "auxclick" ? 1 : 0)) return

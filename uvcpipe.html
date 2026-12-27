@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-Sz3mwizqaWV0xECg2837i+FVzZ6YQL3OL71CcT/uHmE='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-JPxNv++Ae0xVZtpO66w/0Qq6IWshfqjEy9wGbnknvO0='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -225,7 +225,7 @@ function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","tensorblock","glama","homebrew","uptodown",
     "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
-    "programosy","hackaday","cnx",
+    "programosy","hackaday","tweakers","cnx",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -251,6 +251,7 @@ function channel(){
       if(Object.hasOwn(hosts,host)) source = hosts[host]
       else if(protocol === "https:" && !port && ["programosy.pl","www.programosy.pl"].includes(host)) source = "programosy"
       else if(protocol === "https:" && !port && ["hackaday.com","www.hackaday.com"].includes(host)) source = "hackaday"
+      else if(protocol === "https:" && !port && ["tweakers.net","www.tweakers.net"].includes(host)) source = "tweakers"
       else if(protocol === "https:" && !port && /^(www\.)?cnx-software\.(cn|com)$/.test(host)) source = "cnx"
       else if(host === "softonic.com" || host.endsWith(".softonic.com")) source = "softonic"
       else if(host === "uptodown.com" || host.endsWith(".uptodown.com")) source = "uptodown"

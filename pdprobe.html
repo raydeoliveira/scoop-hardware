@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-zPsyKPNiQY81auSvMEfqWML7x6YnWmh+apaRw9mK2ig='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-gcLDM8Zg5uSbotR2eYTPH7WPVXtrsNUUQ1yxUrn5Row='">
 <title>3 A vs 5 A USB-C cables for Xiaomi and Samsung chargers · PDProbe</title>
 <meta name="description" content="Compare USB-C power limits for two Xiaomi and four Samsung chargers. Check a 3 A or 5 A cable, shared ports and PPS voltages offline.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html">
@@ -171,7 +171,7 @@ function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","tensorblock","glama","homebrew","uptodown",
     "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
-    "programosy","hackaday",
+    "programosy","hackaday","androidauthority",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -197,6 +197,7 @@ function channel(){
       if(Object.hasOwn(hosts,host)) source = hosts[host]
       else if(protocol === "https:" && !port && ["programosy.pl","www.programosy.pl"].includes(host)) source = "programosy"
       else if(protocol === "https:" && !port && ["hackaday.com","www.hackaday.com"].includes(host)) source = "hackaday"
+      else if(protocol === "https:" && !port && ["androidauthority.com","www.androidauthority.com"].includes(host)) source = "androidauthority"
       else if(host === "softonic.com" || host.endsWith(".softonic.com")) source = "softonic"
       else if(host === "uptodown.com" || host.endsWith(".uptodown.com")) source = "uptodown"
     }

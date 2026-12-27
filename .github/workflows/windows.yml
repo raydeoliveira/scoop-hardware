@@ -36,6 +36,12 @@ jobs:
           Copy-Item -Recurse packages/bucket "$env:SCOOP/buckets/ray/bucket"
           & $scoop install ray/uvcpipe ray/gcodeguard
           if ($LASTEXITCODE -ne 0) { throw "Scoop failed" }
+          $video = uvcpipe probe --video-only --sim --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$video.ok -or $video.data.uvc_devices[0].device_id -ne 'sim-uvc-0' -or
+              $null -eq $video.data.hid_devices -or $video.data.hid_devices.Count -ne 0) { throw 'Video-only probe failed' }
+          $preview = uvcpipe key --keys f2 --sim --dry-run --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$preview.ok -or !$preview.data.dry_run -or
+              $preview.data.tx_bytes -ne 0) { throw 'F2 preview failed' }
           $probe = uvcpipe probe --sim --json | ConvertFrom-Json
           if (!$probe.ok -or $probe.data.uvc_devices[0].device_id -ne 'sim-uvc-0') { throw 'Probe failed' }
           $sample = Join-Path (& $scoop prefix gcodeguard) 'examples\wrong-printer.gcode'
@@ -87,6 +93,12 @@ jobs:
             & $winget install --manifest $path --disable-interactivity --scope user
             if ($LASTEXITCODE -ne 0) { throw "Install failed for $app" }
           }
+          $video = uvcpipe probe --video-only --sim --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$video.ok -or $video.data.uvc_devices[0].device_id -ne 'sim-uvc-0' -or
+              $null -eq $video.data.hid_devices -or $video.data.hid_devices.Count -ne 0) { throw 'Video-only probe failed' }
+          $preview = uvcpipe key --keys f2 --sim --dry-run --json | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or !$preview.ok -or !$preview.data.dry_run -or
+              $preview.data.tx_bytes -ne 0) { throw 'F2 preview failed' }
           $probe = uvcpipe probe --sim --json | ConvertFrom-Json
           if (!$probe.ok) { throw 'UVCpipe probe failed' }
           gcodeguard machines

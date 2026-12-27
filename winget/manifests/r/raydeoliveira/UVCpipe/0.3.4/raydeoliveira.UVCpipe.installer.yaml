@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.28.0.schema.json
+
+PackageIdentifier: raydeoliveira.UVCpipe
+PackageVersion: 0.3.4
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+- RelativeFilePath: uvcpipe-0.3.4-windows-x86_64\uvcpipe.exe
+  PortableCommandAlias: uvcpipe
+Commands:
+- uvcpipe
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/raydeoliveira/uvcpipe/releases/download/v0.3.4/uvcpipe-0.3.4-windows-x86_64.zip
+  InstallerSha256: B60C2979F4596B135CE3429F86E21B14DC7541502BA49371B67C7D9612DFF410
+ManifestType: installer
+ManifestVersion: 1.28.0

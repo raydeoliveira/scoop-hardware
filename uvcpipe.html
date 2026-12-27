@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-mrNEsak2a/dLW1yaeFPXg31xPh196Hh/tvuxJbbEYRs='">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'unsafe-inline'; script-src 'sha256-QsKO3BHFKo27yczgZ+/BRN7lJgyMvICICKIVuWQQvM8='">
 <title>USB HDMI capture card or CH9329 for BIOS setup? · UVCpipe</title>
 <meta name="description" content="See a boot screen for free with a USB HDMI capture card. Check what you need to send F2 or move the mouse on a second computer with UVCpipe.">
 <link rel="canonical" href="https://raydeoliveira.github.io/scoop-hardware/uvcpipe.html">
@@ -85,6 +85,9 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <select id="cable">
 <option id="none" value="none">I don’t have one</option>
 <option id="check" value="check">I still need to check it</option>
+<option id="silent" value="silent">No reply from the cable</option>
+<option id="unplugged" value="unplugged">USB disconnected</option>
+<option id="bios" value="bios">Picture, but no input in BIOS</option>
 <option id="verified" value="verified">Both checks passed on my real cable</option>
 </select></label>
 </div>
@@ -93,6 +96,7 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <div id="route" dir="ltr">HDMI → UVC → USB</div>
 <h2 id="decision">Video is free</h2>
 <p id="detail">Connect the other computer’s HDMI output to the card. Plug its USB end into your computer and allow camera access.</p>
+<p id="firmware" hidden></p>
 <div class="actions">
 <a id="buy" hidden>UVCpipe Pro · $19 once</a>
 <a id="existing" hidden href="https://github.com/raydeoliveira/uvcpipe#preview-a-key-before-buying-pro">Already have a key?</a>
@@ -121,8 +125,11 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 <article>
 <h2 id="verify">Check the cable</h2>
 <p id="wiring">Connect the serial end to the computer running UVCpipe. The HID end goes to the computer you control.</p>
-<p id="test">Confirm the serial port before requesting device information. Look for both values on the same real cable.</p>
-<pre dir="ltr"><code>"usb_connected":true,"verified":true</code></pre>
+<p id="portHint">Replace SERIAL_PORT with the confirmed CH9329 port. Use the cable’s baud rate. The default is 9600. This asks for device information without pressing a key.</p>
+<pre dir="ltr"><code>uvcpipe probe --port "SERIAL_PORT" --baud 9600 --json</code></pre>
+<p id="pcHint">In PowerShell, run .\uvcpipe.exe from the extracted folder.</p>
+<p id="test">Check the two connection flags on the same real cable. A simulation has sim set to true.</p>
+<pre dir="ltr"><code>"usb_connected":true,"verified":true,"sim":false</code></pre>
 <a id="instructions" href="https://github.com/raydeoliveira/uvcpipe#preview-a-key-before-buying-pro">How to verify a CH9329</a>
 </article>
 </div>
@@ -133,6 +140,16 @@ footer{border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
 // Only built-in language and task names are shareable. Cable readiness is local to this page.
 const languages = ["en","es","pt-BR","fr","ar","zh-CN","ja"]
 const words = {
+  silent: ["No reply from the cable","El cable no responde","O cabo não responde","Le câble ne répond pas","الكابل لا يستجيب","线缆无响应","ケーブルが応答しない"],
+  unplugged: ["USB disconnected","USB desconectado","USB desconectado","USB débranché","اتصال USB مقطوع","USB 未连接","USB が未接続"],
+  bios: ["Picture, but no input in BIOS","Veo la BIOS, pero no acepta teclas","A BIOS aparece, mas não aceita teclas","Le BIOS s’affiche mais ne réagit pas","تظهر شاشة BIOS ولا تستجيب","BIOS 有画面，按键无效","BIOS でキーが効かない"],
+  silentHelp: ["Check the serial port and the cable’s configured baud rate. Close other serial apps. A license won’t fix a missing connection.","Comprueba el puerto serie y la velocidad configurada en el cable. Cierra otras aplicaciones que usen el puerto. Una licencia no arregla la conexión.","Confira a porta serial e a taxa de transmissão do cabo. Feche os outros programas que usam a porta. A licença não corrige a conexão.","Vérifiez le port série et le débit réglé sur le câble. Fermez les autres applications qui utilisent le port. La licence ne rétablira pas la connexion.","تحقّق من المنفذ التسلسلي وسرعة الاتصال المضبوطة على الكابل. أغلق التطبيقات الأخرى التي تستخدم المنفذ. شراء ترخيص لن يحلّ مشكلة الاتصال.","请核对串口和线缆的波特率，关闭占用该串口的程序。购买许可证无法解决连接问题。","シリアルポートとケーブルのボーレートを確認し、ポートを使用中のアプリを閉じてください。ライセンスを購入しても接続の問題は解決しません。"],
+  unpluggedHelp: ["The bridge replied. Plug its HID end into a USB data port on the computer you want to control. Check the cable again before buying.","El puente respondió. Conecta el extremo HID a un puerto USB de datos del equipo que quieres controlar. Repite la prueba antes de comprar.","A ponte respondeu. Ligue a ponta HID a uma porta USB de dados do computador que você quer controlar. Teste de novo antes de comprar.","Le pont a répondu. Branchez la fiche HID sur un port USB de données de l’ordinateur à piloter. Refaites le test avant d’acheter.","استجاب المحوّل. صِل طرف HID بمنفذ USB يدعم نقل البيانات على الجهاز المراد التحكّم فيه. أعد الاختبار قبل الشراء.","转接器有响应。请将 HID 端接到目标电脑支持数据传输的 USB 接口，购买前再测一次。","ブリッジは応答しています。操作したいパソコンのデータ通信用 USB ポートに HID 側を挿し、購入前に再確認してください。"],
+  biosHelp: ["Try a wired keyboard on that same USB port. Check the setup key and when to press it. A successful cable check can’t tell you whether the BIOS will accept F2. Hold off on Pro.","Prueba un teclado con cable en ese mismo puerto USB. Comprueba qué tecla abre la BIOS y cuándo pulsarla. El cable puede responder aunque la BIOS ignore F2. Espera antes de comprar Pro.","Teste um teclado com fio na mesma porta USB. Confira qual tecla abre a BIOS e quando apertá-la. Mesmo com o cabo funcionando, a BIOS pode ignorar F2. Espere antes de comprar o Pro.","Essayez un clavier filaire sur le même port USB. Vérifiez la touche d’accès au BIOS et le moment où il faut appuyer. Le câble peut répondre même si le BIOS ignore F2. Attendez avant d’acheter Pro.","جرّب لوحة مفاتيح سلكية على منفذ USB نفسه. تحقّق من مفتاح الدخول إلى إعدادات BIOS وتوقيت الضغط عليه. نجاح اختبار الكابل لا يضمن استجابة BIOS لمفتاح F2. انتظر قبل شراء Pro.","先在同一个 USB 接口上试试有线键盘，确认进入 BIOS 的按键和按键时机。线缆检测通过也不代表 BIOS 会响应 F2。先别买 Pro。","同じ USB ポートで有線キーボードを試し、BIOS に入るキーと押すタイミングを確認してください。ケーブルが応答しても BIOS が F2 を受け付けるとは限りません。Pro の購入はそれまでお待ちください。"],
+  portHint: ["Replace SERIAL_PORT with the confirmed CH9329 port. Use the cable’s baud rate. The default is 9600. This asks for device information without pressing a key.","Sustituye SERIAL_PORT por el puerto confirmado del CH9329. Usa la velocidad del cable, 9600 por defecto. La consulta pide información sin pulsar teclas.","Troque SERIAL_PORT pela porta confirmada do CH9329. Use a velocidade do cabo. O padrão é 9600. A consulta pede informações sem enviar teclas.","Remplacez SERIAL_PORT par le port confirmé du CH9329. Utilisez le débit du câble, 9600 par défaut. La commande demande des informations sans envoyer de frappe.","استبدل SERIAL_PORT بالمنفذ الذي تأكّدت أنه يخص CH9329. استخدم سرعة الكابل، والقيمة الافتراضية هي 9600. يطلب الأمر معلومات الجهاز دون إرسال ضغطات مفاتيح.","确认 CH9329 对应的串口后，用它替换 SERIAL_PORT。波特率应与线缆设置一致，默认值为 9600。此命令只查询设备信息，不发送按键。","CH9329 のポートを確認し、SERIAL_PORT をその名前に置き換えます。ボーレートはケーブルの設定に合わせます。既定値は 9600 です。機器情報を問い合わせるだけで、キー入力は送りません。"],
+  pcHint: ["In PowerShell, run .\\uvcpipe.exe from the extracted folder.","En PowerShell, ejecuta .\\uvcpipe.exe desde la carpeta descomprimida.","No PowerShell, execute .\\uvcpipe.exe na pasta extraída.","Dans PowerShell, lancez .\\uvcpipe.exe depuis le dossier extrait.","في PowerShell شغّل ‎.\\uvcpipe.exe‎ من المجلد بعد فك الضغط.","在 PowerShell 中，进入解压后的目录，使用 .\\uvcpipe.exe 运行命令。","PowerShell では展開先のフォルダから .\\uvcpipe.exe を実行します。"],
+  firmware: ["The cable replied. BIOS support still depends on the target computer. I haven’t tested live input on a physical CH9329.","La respuesta del cable no garantiza que la BIOS acepte teclas. No he probado la entrada real con un CH9329 físico.","A resposta do cabo não garante que a BIOS aceite as teclas. Ainda não testei o envio com um CH9329 físico.","La réponse du câble ne garantit pas que le BIOS accepte les frappes. Je n’ai pas testé la saisie sur un CH9329 physique.","استجابة الكابل لا تضمن قبول BIOS لضغطات المفاتيح. لم أختبر إرسال الأوامر على جهاز CH9329 فعلي.","线缆有响应不代表 BIOS 会接受按键。我尚未用实体 CH9329 测试实际输入。","ケーブルが応答しても BIOS がキー入力を受け付けるとは限りません。実機の CH9329 での入力は未検証です。"],
+
   title: ["Is the capture card enough?","¿Basta con la capturadora?","A placa de captura é suficiente?","La carte de capture suffit-elle ?","هل تكفي بطاقة الالتقاط؟","有采集卡就够了吗？","キャプチャーボードだけで足りますか？"],
   intro: ["UVCpipe shows another computer’s boot screen for free through a USB HDMI capture card.","Con una capturadora HDMI por USB, UVCpipe te muestra gratis la pantalla de arranque de otro equipo.","Com uma placa de captura HDMI via USB, o UVCpipe mostra de graça a tela de inicialização de outro computador.","Avec une carte de capture HDMI sur USB, UVCpipe affiche gratuitement l’écran de démarrage d’un autre ordinateur.","يعرض UVCpipe شاشة إقلاع كمبيوتر آخر مجانًا عبر بطاقة التقاط HDMI موصولة بمنفذ USB.","用 USB HDMI 采集卡连接另一台电脑，UVCpipe 可以免费显示它的开机画面。","USB接続のHDMIキャプチャーボードがあれば、UVCpipeで別のパソコンの起動画面を無料で表示できます。"],
   goal: ["What do you want to do?","¿Qué quieres hacer?","O que você quer fazer?","Que voulez-vous faire ?","ماذا تريد أن تفعل؟","你想做什么？","何をしたいですか？"],
@@ -168,7 +185,7 @@ const words = {
   download: ["Download UVCpipe 0.3.3","Descargar UVCpipe 0.3.3","Baixar UVCpipe 0.3.3","Télécharger UVCpipe 0.3.3","تنزيل UVCpipe 0.3.3","下载 UVCpipe 0.3.3","UVCpipe 0.3.3をダウンロード"],
   verify: ["Check the cable","Comprueba el cable","Teste o cabo","Vérifier le câble","تحقّق من الكابل","检查线缆","ケーブルの確認"],
   wiring: ["Connect the serial end to the computer running UVCpipe. The HID end goes to the computer you control.","Conecta el extremo serie al equipo que ejecuta UVCpipe y el extremo HID al que quieres controlar.","Ligue a ponta serial ao computador que roda o UVCpipe e a ponta HID ao computador que você quer controlar.","Branchez le côté série sur l’ordinateur qui exécute UVCpipe et le côté HID sur celui que vous voulez contrôler.","صِل الطرف التسلسلي بالجهاز الذي يشغّل UVCpipe وطرف HID بالجهاز الذي تريد التحكم فيه.","串口端接运行 UVCpipe 的电脑，HID 端接要控制的电脑。","ケーブルのシリアル側をUVCpipeを実行するパソコンに、HID側を操作先のパソコンにつなぎます。"],
-  test: ["Confirm the serial port before requesting device information. Look for both values on the same real cable.","Confirma el puerto serie antes de pedir los datos del dispositivo. Busca ambos valores en el mismo cable real.","Confirme a porta serial antes de consultar o dispositivo. Confira os dois valores no mesmo cabo físico.","Vérifiez le port série avant de demander les informations de l’appareil. Les deux valeurs doivent concerner le même câble physique.","تأكّد من المنفذ التسلسلي قبل طلب معلومات الجهاز. ابحث عن القيمتين على الكابل الفعلي نفسه.","查询设备信息前先核对串口。下列两个值必须来自同一条实际线缆。","機器情報を取得する前にシリアルポートを確認します。同じケーブルで次の2項目がどちらも true になっていることを確認してください。"],
+  test: ["Check these values on the same real cable. A simulation has sim set to true.", "Busca estos valores en el mismo cable real. Una simulación indica sim = true.", "Confira estes valores no mesmo cabo físico. Na simulação, sim = true.", "Vérifiez ces valeurs sur le même câble physique. En simulation, sim = true.", "تحقّق من هذه القيم للكابل الفعلي نفسه. في المحاكاة تكون قيمة sim هي true.", "请核对同一根实体线缆的这些值。模拟结果会显示 sim = true。", "同じ実物のケーブルで以下の値を確認してください。シミュレーションでは sim = true になります。"],
   instructions: ["How to verify a CH9329","Cómo comprobar un CH9329","Como testar o CH9329","Comment vérifier le CH9329","طريقة التحقق من CH9329","如何验证 CH9329","CH9329の確認手順"],
   language: ["Language","Idioma","Idioma","Langue","اللغة","语言","言語"],
   pro: ["Live input requires Pro","El control en directo requiere Pro","O controle ao vivo exige o Pro","Le contrôle en direct nécessite Pro","التحكم المباشر يتطلب Pro","实际操控需要 Pro","キーやマウスの操作にはProが必要です"],
@@ -187,7 +204,7 @@ function channel(){
   const codes = new URLSearchParams(location.search).getAll("src")
   const known = ["github","scoop","website","awesome_mac","hardware","homelab","glama","homebrew","uptodown",
     "softonic","freesoft100","videohelp","impress","majorgeeks","solution_directory","directory","dxzone","slunecnice",
-    "programosy","hackaday",
+    "programosy","hackaday","cnx",
     "google","bing","baidu","yandex","duckduckgo","naver","yahoo","brave","chatgpt","perplexity","search"]
   let source = codes.length === 1 && known.includes(codes[0]) ? codes[0] : "direct"
   if((source === "direct" || source === "github") && document.referrer.startsWith("https://glama.ai/"))
@@ -210,6 +227,7 @@ function channel(){
       if(Object.hasOwn(hosts,host)) source = hosts[host]
       else if(protocol === "https:" && !port && ["programosy.pl","www.programosy.pl"].includes(host)) source = "programosy"
       else if(protocol === "https:" && !port && ["hackaday.com","www.hackaday.com"].includes(host)) source = "hackaday"
+      else if(protocol === "https:" && !port && /^(www\.)?cnx-software\.(cn|com)$/.test(host)) source = "cnx"
       else if(host === "softonic.com" || host.endsWith(".softonic.com")) source = "softonic"
       else if(host === "uptodown.com" || host.endsWith(".uptodown.com")) source = "uptodown"
     }
@@ -246,11 +264,14 @@ function render(){
   byId("decision").textContent = text(view ? "free" : ready ? "pro" : "first")
   const state = view ? {unknown:"camera",uvc:"watch",screen:"monitor"}[video.value]
     : !visible ? "blind" : cable.value === "none" ? "need" : ready ? task.value + "Ready" : "inspect"
-  byId("detail").textContent = text(state)
+  const trouble = ["silent","unplugged","bios"].includes(cable.value)
+  byId("detail").textContent = text(state === "inspect" && trouble ? cable.value + "Help" : state)
+  byId("firmware").hidden = !ready
   byId("command").textContent = commands[task.value]
   byId("sample").textContent = view ? '"device_id":"sim-uvc-0"' : '"tx_packets_written":0,"tx_bytes":0'
   const buy = byId("buy")
-  if(ready)buy.href = "https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c" + checkoutQuery(tag)
+  const locale = {es:"es",fr:"fr",ja:"ja","pt-BR":"pt"}[tag]
+  if(ready)buy.href = "https://buy.polar.sh/polar_cl_ZYe4DgatGrujYxoXUQ80f2zwwuM71Jspoxdew1Iac1c" + checkoutQuery(tag) + (locale ? "&locale=" + locale : "")
   else buy.removeAttribute("href")
   buy.hidden = byId("existing").hidden = !ready
   byId("guide").hidden = ready

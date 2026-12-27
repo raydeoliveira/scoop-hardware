@@ -42,6 +42,8 @@ uvcpipe view --sim --port 0</code></pre>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>
 <p>O arquivo de exemplo foi fatiado para uma MK4S. Ao conferir os limites de uma Ender-3, o GCodeGuard encontra um erro e dois avisos. O código de saída 1 indica que ele detectou a incompatibilidade. O arquivo fica no computador e o programa não se conecta à impressora.</p>
+<h2 id="samsung-usb-c">Um cabo de 5 A faz diferença no carregador Samsung de 25 W?</h2>
+<p>Com a saída fixa de 9 V, o <a href="https://www.samsung.com/br/mobile-accessories/25w-power-adapter-black-ep-t2510nbpgbr/">Samsung EP-T2510NBPGBR</a> fornece até 2,77 A. O limite é de 24,93 W tanto com o cabo de 3 A quanto com o de 5 A. A potência real depende do celular. <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#pt-BR/EP-T2510NBPGBR/9000">Comparar os dois cabos a 9 V</a></p>
 <h2 id="conecte-um-serviço-ao-seu-agente">Conecte um serviço ao seu agente</h2>
 <p>Instale apenas o plug-in que você vai usar. O exemplo adiciona a calculadora de vídeo ao Claude Code ou Codex. Em outros clientes, copie o endereço da coluna HTTP e escolha Streamable HTTP.</p>
 <p><strong>Codex</strong></p>

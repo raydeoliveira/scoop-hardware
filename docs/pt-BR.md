@@ -34,6 +34,10 @@ gcodeguard check $sample --machine ender3 --json
 
 O arquivo de exemplo foi fatiado para uma MK4S. Ao conferir os limites de uma Ender-3, o GCodeGuard encontra um erro e dois avisos. O código de saída 1 indica que ele detectou a incompatibilidade. O arquivo fica no computador e o programa não se conecta à impressora.
 
+## Um cabo de 5 A faz diferença no carregador Samsung de 25 W?
+
+Com a saída fixa de 9 V, o [Samsung EP-T2510NBPGBR](https://www.samsung.com/br/mobile-accessories/25w-power-adapter-black-ep-t2510nbpgbr/) fornece até 2,77 A. O limite é de 24,93 W tanto com o cabo de 3 A quanto com o de 5 A. A potência real depende do celular. [Comparar os dois cabos a 9 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#pt-BR/EP-T2510NBPGBR/9000)
+
 ## Conecte um serviço ao seu agente
 
 Instale apenas o plug-in que você vai usar. O exemplo adiciona a calculadora de vídeo ao Claude Code ou Codex. Em outros clientes, copie o endereço da coluna HTTP e escolha Streamable HTTP.

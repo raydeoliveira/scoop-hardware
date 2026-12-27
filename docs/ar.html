@@ -42,6 +42,8 @@ uvcpipe view --sim --port 0</code></pre>
 <pre class="powershell"><code>$sample = Join-Path (scoop prefix gcodeguard) &#39;examples\wrong-printer.gcode&#39;
 gcodeguard check $sample --machine ender3 --json</code></pre>
 <p>أُعد ملف المثال لطابعة MK4S. عند فحصه وفق حدود حركة طابعة Ender-3 سترى خطأ واحدًا وتحذيرين. يعني رمز الخروج 1 أن GCodeGuard اكتشف عدم التطابق. يبقى الملف على جهازك ولا يتصل البرنامج بالطابعة.</p>
+<h2 id="samsung-usb-c">هل يفيد كابل 5 أمبير مع شاحن سامسونج بقدرة 45 واط؟</h2>
+<p>في وضع <bdi dir="ltr">PPS</bdi> عند 11 فولت، تصل قدرة <a href="https://www.samsung.com/ae/mobile-accessories/45w-power-adapter-black-ep-t4510xbegae/">شاحن سامسونج <bdi dir="ltr">EP-T4510XBEGAE</bdi></a> إلى 33 واط مع كابل 3 أمبير. ومع كابل 5 أمبير، يرتفع الحد الأقصى إلى <bdi dir="ltr">44.55</bdi> واط. وتختلف قدرة الشحن الفعلية حسب هاتفك. <a href="https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#ar/EP-T4510XBEGAE/11000">قارن بين الكابلين عند 11 فولت</a></p>
 <h2 id="ربط-خدمة-بوكيل-الذكاء-الاصطناعي">ربط خدمة بوكيل الذكاء الاصطناعي</h2>
 <p>ثبّت الإضافة التي تحتاج إليها فقط. يضيف المثال حاسبة عرض النطاق الترددي إلى Claude Code أو Codex. في التطبيقات الأخرى انسخ الرابط من عمود HTTP واختر Streamable HTTP.</p>
 <p><strong>Codex</strong></p>

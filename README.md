@@ -36,6 +36,10 @@ gcodeguard check $sample --machine ender3 --json
 
 Check a file sliced for an MK4S against an Ender-3. Expect one error and two warnings. Exit code 1 means GCodeGuard caught the mismatch. The file stays on your PC. The program never connects to the printer.
 
+## Does a 5 A cable help with Samsung’s 45 W charger?
+
+At 11 V over PPS, a 3 A cable limits the [Samsung EP-T4510XBEGWW](https://www.samsung.com/africa_en/business/mobile-accessories/45w-power-adapter-ep-t4510xbegww/) to 33 W. A 5 A cable raises that ceiling to 44.55 W. Your phone decides how much power to draw. [Compare both cables at 11 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=scoop#en/EP-T4510XBEGWW/11000)
+
 ## Connect one service to an agent
 
 Install just the plugin you need. The example adds the display calculator to Claude Code or Codex. In other clients, copy the URL from the HTTP column and choose Streamable HTTP.
